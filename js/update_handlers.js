@@ -1,0 +1,669 @@
+  //Function to update game when in 'tickle' mode
+function tickleUpdate() {
+    //If pointer on foot and is moving, start displaying laugh and call tickleFoot handler function
+    if (leftTickled && (Math.abs(dx) > 1 || Math.abs(dy) > 1 || tool === 'toothbrush')) {
+      if (toetied) {
+        if (tool === 'brush' && desperation < 800) {
+          desperation = 800;
+        }
+        if (oiled) {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeftToetiedOiled', 'tickleLeftTiedOiled');
+        }
+        else {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeftToetied', 'tickleLeftTied');
+        }
+      }
+      else if (tool === 'hands') {
+        if (oiled) {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeftOiled', 'tickleLeftOiled');
+        }
+        else {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeft', 'tickleLeft');
+        }
+      }
+      else if (tool === 'brush') {
+        if (desperation < 800 && !oiled) {
+          desperation = 800;
+        }
+        if (oiled) {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeftOiled', 'tickleLeftBrushOiled');
+        }
+        else {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeft', 'tickleLeftBrush');
+        }
+      }
+      else if (tool === 'feather') {
+        if (oiled) {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeftOiled', 'tickleLeftFeatherOiled');
+        }
+        else {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeft', 'tickleLeftFeather');
+        }
+      }
+      else if (tool === 'toothbrush') {
+        if (oiled) {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeftOiled', 'tickleLeftToothbrushOiled');
+        }
+        else {
+          tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'scrunchLeft', 'tickleLeftToothbrush');
+        }
+      }
+    }
+    else if (rightTickled && (Math.abs(dx) > 1 || Math.abs(dy) > 1 || tool === 'toothbrush')) {
+      if (toetied) {
+        if (tool === 'brush' && desperation < 800) {
+          desperation = 800;
+        }
+        if (oiled) {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRightToetiedOiled', 'tickleRightTiedOiled');
+        }
+        else {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRightToetied', 'tickleRightTied');
+        }
+      }
+      else if (tool === 'hands') {
+        if (oiled) {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRightOiled', 'tickleRightOiled');
+        }
+        else {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRight', 'tickleRight');
+        }
+      }
+      else if (tool === 'brush') {
+        if (desperation < 800 && !oiled) {
+          desperation = 800;
+        }
+        if (oiled) {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRightOiled', 'tickleRightBrushOiled');
+        }
+        else {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRight', 'tickleRightBrush');
+        }
+      }
+      else if (tool === 'feather') {
+        if (oiled) {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRightOiled', 'tickleRightFeatherOiled');
+        }
+        else {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRight', 'tickleRightFeather');
+        }
+      }
+      else if (tool === 'toothbrush') {
+        if (oiled) {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRightOiled', 'tickleRightToothbrushOiled');
+        }
+        else {
+          tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'scrunchRight', 'tickleRightToothbrush');
+        }
+      }
+    }
+    //If pointer is stationary on a foot and was previously being tickled, start timer to determine if pointer is truly stationary
+    //If so, display tease reaction and corresponding speech line
+    else if ((leftTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 ) && !teaseTimerSet) || (rightTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 )) && !teaseTimerSet) {
+      if (toetied) {
+        if (tool === 'brush' && desperation < 800) {
+          desperation = 800;
+        }
+        if (oiled) {
+          scrunchFoot('scrunchLeftToetiedOiled', 'scrunchRightToetiedOiled');
+        }
+        else {
+          scrunchFoot('scrunchLeftToetied', 'scrunchRightToetied');
+        }
+      }
+      else {
+        if (oiled) {
+          scrunchFoot('scrunchLeftOiled', 'scrunchRightOiled');
+        }
+        else {
+          scrunchFoot('scrunchLeft', 'scrunchRight');
+        }
+      }
+    }
+    //If pointer is stationary on foot, and was previously stationary, play idle animation
+    else if (leftTickled) {
+      if (still) {
+        vibrateObject(leftFoot, leftCenter);
+      }
+      if (!toetied) {
+        rotateObject(rightFoot, rightCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
+        rotateObject(upper, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
+      }
+    }
+    else if (rightTickled) {
+      if (still) {
+        vibrateObject(rightFoot, rightCenter);
+      }
+      if (!toetied) {
+        rotateObject(leftFoot, leftCenter, .0003, idleCollided, leftFootIdleDirection, 5, 100);
+        rotateObject(upper, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
+      }
+    }
+    //Else, pointer is not on foot and is not being tickled
+    else if (givenBreak){
+      if (laughAnimPlaying) {
+        upper.anims.remove('laughing4');
+        upper.anims.remove('laughing3');
+        upper.anims.remove('laughing2');
+        upper.anims.remove('laughing1');
+        laughAnimPlaying = false;
+      }
+      teaseTimer.remove();
+      wasTeased = false;
+      tickleState1 = false;
+      tickleState2 = false;
+      speechText.setFontSize(26)
+      speechText.setColor('#960018');
+      //Remove desperation over time
+      if (desperation > 0) {
+        desperation -= 2;
+      }
+      if (broken && desperation > 1300) {
+        speechText.setText(currBreathe);
+        if (desperation >= 1300 && desperation <= 1302) {
+          speechText.setText(getRandomText(reactiontext3));
+          //Reset speech to default "..." after 3 seconds
+          reactionTimer = scene.time.addEvent({
+            delay: 3000,
+            callback: function() {
+              speechText.setText('...');
+            },
+            callbackScope: scene
+          });
+          //Load next speech text to be displayed when massaged/tickled
+          if (mode == 'massage') {
+            currLaugh = getRandomLaugh(massagetext);
+          }
+          else {
+            currLaugh = getRandomLaugh(laughtext4);
+          }
+        }
+        if (!breatheAnimPlaying) {
+          if ( tool === 'toothbrush') {
+            upper.anims.play('breatheTransition4t');
+            upper.anims.chain('tiredBreathe3');
+          }
+          else if (tool === 'feather') {
+            upper.anims.play('breatheTransition4f');
+            upper.anims.chain('tiredBreathe3');
+          }
+          else {
+            upper.anims.play('tiredBreathe3')
+          }
+          breatheAnimPlaying = true;
+        }
+      }
+      //If depseration is > 3000, start playing tired reaction and display corresponding text
+      else if (desperation > 3000) {
+        speechText.setText(currBreathe);
+        if (desperation >= 3000 && desperation <= 3002) {
+          if (mode == 'massage') {
+            currLaugh = getRandomLaugh(massagetext);
+          }
+          else {
+            currLaugh = getRandomLaugh(laughtext3);
+          }
+          //Set breathing speech line
+          currBreathe = getRandomText(tiredtext);
+          reactionTimerSet = false;
+        }
+        //Play breathing animation
+        if (!breatheAnimPlaying) {
+          if ( tool === 'hands' || tool === 'brush' || tool === 'toothbrush') {
+            upper.anims.play('breatheTransition2');
+            upper.anims.chain('tiredBreathe2');
+          }
+          else {
+            upper.anims.play('tiredBreathe2')
+          }
+          breatheAnimPlaying = true;
+        }
+        if (desperation == 3001 || desperation == 3002) {
+          breatheAnimPlaying = false;
+          willBreatheTransition = true;
+        }
+      }
+      //If desperation > 1300, start playing corresponding tired animation
+      else if (desperation > 1300) {
+        speechText.setText(currBreathe);
+        if (desperation >= 1300 && desperation <= 1302) {
+          if (broken) {
+            speechText.setText(getRandomText(reactiontext4));
+          }
+          else if (maxDesperation > 3200) {
+            speechText.setText(getRandomText(reactiontext3));
+          }
+          else if (maxDesperation > 1500) {
+            speechText.setText(getRandomText(reactiontext2));
+          }
+          else {
+            if (pleasure > 1000) {
+              speechText.setText(getRandomText(calmreactiontext1));
+            }
+            else {
+              speechText.setText(getRandomText(reactiontext1));
+            }
+          }
+          //Reset speech to default "..." after 3 seconds
+          reactionTimer = scene.time.addEvent({
+            delay: 3000,
+            callback: function() {
+              speechText.setText('...');
+            },
+            callbackScope: scene
+          });
+          //Load next speech text to be displayed when massaged/tickled
+          if (mode == 'massage') {
+            currLaugh = getRandomLaugh(massagetext);
+          }
+          else {
+            currLaugh = getRandomLaugh(laughtext1);
+          }
+        }
+        if ( !breatheAnimPlaying ) {
+          upper.anims.remove('tiredBreathe2');
+          if ( willBreatheTransition || tool === 'hands' || tool === 'feather') {
+            upper.anims.play('breatheTransition1');
+            upper.anims.chain('tiredBreathe1');
+            willBreatheTransition = false;
+          }
+          else {
+            upper.anims.play('breatheTransition1b');
+            upper.anims.chain('tiredBreathe1');
+          }
+          breatheAnimPlaying = true;
+        }
+      }
+      //Else if desperation < 1500, play idling animations
+      else {
+        if (broken) {
+          if (!idleAnimPlaying && !idleUpperSet) {
+            upper.anims.play('reaction5_ts');
+            upper.anims.chain('reaction5o');
+            upper.anims.chain('reaction5_te').on("animationcomplete", () => {upper.setTexture('idle4')});
+            idleUpperSet = true;
+            wasTired = false;
+          }
+          if (!reactionTimerSet) {
+            speechText.setText(getRandomText(reactiontext4));
+            //Reset speech after 3 seconds
+            reactionTimer = scene.time.addEvent({
+              delay: 3000,
+              callback: function() {
+                speechText.setText('...');
+              },
+              callbackScope: scene
+            });
+          }
+        }
+        //Idle condition 1 when maxDesperation < 1500
+        else if( maxDesperation < 1500 ) {
+          if ( !idleUpperSet && !idleAnimPlaying ) {
+            if (pleasure > 1000) {
+              if (tool === "brush") {
+                  upper.anims.play('laughTransition4b');
+                  upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+              }
+              else if (tool === 'feather') {
+                upper.anims.playReverse('laughTransition1f');
+                upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+              }
+              else {
+                upper.anims.play('reaction4b');
+                upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+              }
+            }
+            else {
+              if (tool === 'brush' || tool === "toothbrush") {
+                upper.anims.play('laughTransition1b');
+                upper.anims.chain('reaction1c');
+                upper.anims.chain('reaction1o').on("animationcomplete", () => {upper.setTexture('idle1')});
+              }
+              else if (tool === 'feather') {
+                upper.anims.play('teaseTransition1f');
+                upper.anims.chain('reaction1c');
+                upper.anims.chain('reaction1o').on("animationcomplete", () => {upper.setTexture('idle1')});
+              }
+              else {
+                if (wasTired) {
+                  upper.anims.play('laughTransition1b');
+                  upper.anims.chain('reaction1c');
+                  upper.anims.chain('reaction1o').on("animationcomplete", () => {upper.setTexture('idle1')});
+                }
+                else {
+                  upper.anims.play('reaction1c');
+                  upper.anims.chain('reaction1o').on("animationcomplete", () => {upper.setTexture('idle1')});
+                }
+              }
+            }
+            idleUpperSet = true;
+            wasTired = false;
+          }
+          //Timer to play reaction speech directly after being tickled/massaged
+          if (!reactionTimerSet) {
+            if (pleasure > 1000) {
+              speechText.setText(getRandomText(calmreactiontext1));
+            }
+            else {
+              speechText.setText(getRandomText(reactiontext1));
+            }
+            //Reset speech after 3 seconds
+            reactionTimer = scene.time.addEvent({
+              delay: 3000,
+              callback: function() {
+                speechText.setText('...');
+              },
+              callbackScope: scene
+            });
+          }
+        }
+        //Idle condition 2 when maxDesperation > 1500
+        else if (maxDesperation < 3200)  {
+          if (!idleAnimPlaying && !idleUpperSet) {
+            if (tool === 'brush' || tool === 'toothbrush') {
+              upper.anims.play('laughTransition1b');
+              upper.anims.chain('reaction2c');
+              upper.anims.chain('reaction2o').on("animationcomplete", () => {upper.setTexture('idle2')});
+            }
+            else if (tool === 'feather') {
+              upper.anims.play('teaseTransition1f');
+              upper.anims.chain('reaction2c');
+              upper.anims.chain('reaction2o').on("animationcomplete", () => {upper.setTexture('idle2')});
+            }
+            else {
+              if (wasTired) {
+                upper.anims.play('laughTransition1b');
+                upper.anims.chain('reaction2c');
+                upper.anims.chain('reaction2o').on("animationcomplete", () => {upper.setTexture('idle2')});
+              }
+              else {
+                upper.anims.play('reaction2c');
+                upper.anims.chain('reaction2o').on("animationcomplete", () => {upper.setTexture('idle2')});
+              }
+            }
+            wasTired = false;
+            idleUpperSet = true;
+          }
+          //Timer to play reaction speech directly after being tickled/massaged
+          if (!reactionTimerSet) {
+            speechText.setText(getRandomText(reactiontext2));
+            //Reset speech after 3 seconds
+            reactionTimer = scene.time.addEvent({
+              delay: 3000,
+              callback: function() {
+                speechText.setText('...');
+              },
+              callbackScope: scene
+            });
+          }
+        }
+        //Idle condition 3 when maxDesperation > 3200
+        else {
+          if (!idleAnimPlaying && !idleUpperSet) {
+            if (tool === 'brush' || tool == 'toothbrush') {
+              upper.anims.play('laughTransition1b');
+              upper.anims.chain('reaction3c');
+              upper.anims.chain('reaction3o').on("animationcomplete", () => {upper.setTexture('idle3')});
+            }
+            else if (tool === 'feather') {
+              upper.anims.play('teaseTransition1f');
+              upper.anims.chain('reaction3c');
+              upper.anims.chain('reaction3o').on("animationcomplete", () => {upper.setTexture('idle3')});
+            }
+            else {
+              if (wasTired) {
+                upper.anims.play('laughTransition1b');
+                upper.anims.chain('reaction3c');
+                upper.anims.chain('reaction3o').on("animationcomplete", () => {upper.setTexture('idle3')});
+              }
+              else {
+                upper.anims.play('reaction3c');
+                upper.anims.chain('reaction3o').on("animationcomplete", () => {upper.setTexture('idle3')});
+              }
+            }
+            wasTired = false;
+            idleUpperSet = true;
+          }
+          if (!reactionTimerSet) {
+            speechText.setText(getRandomText(reactiontext3));
+            reactionTimer = scene.time.addEvent({
+              delay: 3000,
+              callback: function() {
+                speechText.setText('...');
+              },
+              callbackScope: scene
+            });
+          }
+        }
+        //Stop breathing animation
+        if (breatheAnimPlaying) {
+          upper.anims.remove('tiredBreathe1');
+          breatheAnimPlaying = false;
+          idleUpperSet = false;
+        }
+        //Start playing idle speech if no reaction speech being played
+        if (!(reactionTimer.getProgress() < 1)) {
+          if (!idleSpeechTimerSet) {
+            currQuote = "..."
+            idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters2);
+            idleSpeechTimerSet = true;
+          }
+          speechText.setText(currQuote);
+        }
+      }
+      //Upper body and feet idle movement
+      rotateObject(upper, upperCenter, .00005, shakeCollided, shakeDirection, 1, 200);
+      if (!toetied) {
+        rotateObject(leftFoot, leftCenter, .0003, idleCollided, leftFootIdleDirection, 5, 100);
+        rotateObject(rightFoot, rightCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
+      }
+      reactionTimerSet = true;
+      laughTimer.remove();
+      laughTimerSet = false;
+    }
+    //Update max desperation
+    if (desperation > maxDesperation) {
+      maxDesperation = desperation;
+    }
+  }
+
+//Function to update game when in 'massage' mode
+function massageUpdate() {
+    //If pointer on foot and is moving, play massage reaction animation and set appropriate speech text
+    if (leftTickled && ( Math.abs(dx) > 1 || Math.abs(dy) > 1 )) {
+      if (toetied) {
+        if (oiled) {
+          massageFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'rubLeftTiedOiled', 'scrunchLeftToetiedOiled');
+        }
+        else {
+          massageFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'rubLeftTied', 'scrunchLeftToetied');
+        }
+      }
+      else {
+        if (oiled) {
+          massageFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'rubLeftOiled', 'rubLeftScrunchOiled');
+        }
+        else {
+          massageFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, 'rubLeft', 'rubLeftScrunch');
+        }
+      }
+    }
+    else if (rightTickled && ( Math.abs(dx) > 1 || Math.abs(dy) > 1 )) {
+      if (toetied) {
+        if (oiled) {
+          massageFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'rubRightTiedOiled', 'scrunchRightToetiedOiled');
+        }
+        else {
+          massageFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'rubRightTied', 'scrunchRightToetied');
+        }
+      }
+      else {
+        if (oiled) {
+          massageFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'rubRightOiled', 'rubRightScrunchOiled');
+        }
+        else {
+          massageFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, 'rubRight', 'rubRightScrunch');
+        }
+      }
+    }
+    //If pointer is stationary on a foot and was previously being tickled, start timer to determine if pointer is truly stationary
+    //If so, set massage tease reaction and text
+    else if ((leftTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 ) && !teaseTimerSet) || (rightTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 )) && !teaseTimerSet) {
+      if (toetied) {
+        if (oiled) {
+          scrunchFootMassage('rubLeftTiedOiled', 'rubRightTiedOiled', 'moan', 'massagetease');
+        }
+        else {
+          scrunchFootMassage('rubLeftTied', 'rubRightTied', 'moan', 'massagetease');
+        }
+      }
+      else {
+        if (oiled) {
+          scrunchFootMassage('rubLeftOiled', 'rubRightOiled', 'moan', 'massagetease');
+        }
+        else {
+          scrunchFootMassage('rubLeft', 'rubRight', 'moan', 'massagetease');
+        }
+      }
+    }
+    //If pointer is stationary on foot, and was previously stationary, play idle animation
+    else if (leftTickled && !toetied) {
+      rotateObject(rightFoot, rightCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
+      rotateObject(upper, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
+    }
+    else if (rightTickled && !toetied) {
+      rotateObject(leftFoot, leftCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
+      rotateObject(upper, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
+    }
+    //Else, pointer is not on foot
+    else if (givenBreak) {
+      if (laughAnimPlaying) {
+        upper.anims.remove('moan');
+        laughAnimPlaying = false;
+      }
+      wasTeased = false;
+      teaseTimer.remove();
+      //Decrease desperation over time
+      if (desperation > 0) {
+        desperation -= 2;
+      }
+      if( broken ) {
+        if (!idleUpperSet && !idleAnimPlaying) {
+          if (pleasure > 1000) {
+            upper.anims.play('reaction4b');
+            upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+          }
+          else {
+            upper.anims.play('betweenTransition1c_s');
+            upper.anims.chain('reaction4_broken');
+            upper.anims.chain('betweenTransition1c_e').on("animationcomplete", () => {upper.setTexture('idle4')});
+          }
+          idleUpperSet = true;
+          idleAnimPlaying = true;
+        }
+        if (!reactionTimerSet) {
+          speechText.setText('... ...');
+          reactionTimer = scene.time.addEvent({
+            delay: 3000,
+            //Reset text after 3 seconds
+            callback: function() {
+              speechText.setText('...');
+            },
+            callbackScope: scene
+          });
+        }
+      }
+      //Idle reaction 1 when maxDesperation < 1500
+      else if( maxDesperation < 1500 ) {
+        if (!idleUpperSet && !idleAnimPlaying) {
+          if (pleasure > 1000) {
+            upper.anims.play('reaction4b');
+            upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+          }
+          else {
+            upper.anims.play('reaction4b');
+            upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1')});
+          }
+          idleUpperSet = true;
+          idleAnimPlaying = true;
+        }
+        //Play reaction text immediately after being massaged
+        if (!reactionTimerSet) {
+          if (pleasure > 1000) {
+            speechText.setText(getRandomText(massagereactiontext));
+          }
+          else {
+            speechText.setText(getRandomText(massagereactiontext3));
+          }
+          reactionTimer = scene.time.addEvent({
+            delay: 3000,
+            //Reset text after 3 seconds
+            callback: function() {
+              speechText.setText('...');
+            },
+            callbackScope: scene
+          });
+        }
+      }
+      //Idle reaction 2 when maxDesperation > 1500
+      else if (maxDesperation < 3200)  {
+        if (!idleUpperSet && !idleAnimPlaying) {
+          upper.anims.play('reaction4b');
+          upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle2')});;
+          idleUpperSet = true;
+          idleAnimPlaying = true;
+        }
+        //Play reaction text immediately after being massaged
+        if (!reactionTimerSet) {
+          speechText.setText(getRandomText(massagereactiontext2));
+          reactionTimer = scene.time.addEvent({
+            delay: 3000,
+            //Reset text after 3 seconds
+            callback: function() {
+              speechText.setText('...');
+            },
+            callbackScope: scene
+          });
+        }
+      }
+      //Idle reaction 3 when maxDesperation > 3200
+      else {
+        if (!idleUpperSet && !idleAnimPlaying) {
+          upper.anims.play('reaction4b');
+          upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle3')});;
+          idleUpperSet = true;
+          idleAnimPlaying = true;
+        }
+        //Play reaction text immediately after being massaged
+        if (!reactionTimerSet) {
+          speechText.setText(getRandomText(massagereactiontext2));
+          reactionTimer = scene.time.addEvent({
+            //Reset text after 3 seconds
+            delay: 3000,
+            callback: function() {
+              speechText.setText('...');
+            },
+            callbackScope: scene
+          });
+        }
+      }
+      //If no reaction text being played, start displaying idle speech
+      if (!(reactionTimer.getProgress() < 1)) {
+        if (!idleSpeechTimerSet) {
+          currQuote = "..."
+          idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters2);
+          idleSpeechTimerSet = true;
+        }
+        speechText.setText(currQuote);
+      }
+      //Play idling animations
+      rotateObject(upper, upperCenter, .00005, shakeCollided, shakeDirection, 1, 200);
+      if (!toetied) {
+        rotateObject(leftFoot, leftCenter, .0003, idleCollided, leftFootIdleDirection, 5, 100);
+        rotateObject(rightFoot, rightCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
+      }
+      reactionTimerSet = true;
+      laughTimer.remove();
+      laughTimerSet = false;
+    }
+  }

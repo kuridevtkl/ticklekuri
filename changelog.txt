@@ -1,0 +1,60 @@
+changelog :
+
+v0.7 (10/14/2021)
+Two new tools added: Toothbrush and baby oil
+- New animation set for using toothbrush
+- New speech for using toothbrush
+Added a special *hidden* interaction
+Redid arms and hands for Kuri
+Touched up and corrected assets
+Added button to hide/show speech
+
+v0.6 (3-5-2021)
+Added 2 new animation sets
+Smoothed out transitions between animation states
+Added background
+Added loading screen
+Redesigned buttons
+Changed font
+Hid creator information under info button
+
+v0.5 (2-25-2021)
+Complete sprite and animation overhaul for Kuri
+Added new animations for idle speech, reactions and blinking
+Fixed coloring on toetied sprites
+Tweaked some idle speech lines
+Now loading JS packages locally rather than from CDN
+
+v0.4.2 (2-19-2021)
+Fixed support for iOS
+Fixed font styling for iOS
+
+v0.4.1 (2-7-2021)
+Mobile support added
+
+v0.4 (1-9-2021)
+Feet assets received visual and animation overhaul
+Two new tools added: Brush and Feather
+Added new speech
+
+v0.3.1 (8-19-2020)
+Major visual overhaul
+
+v0.3 (7-22-2020)
+Added laughing animations
+Added out-of-breath animations
+Added toe wiggle animation on tickle
+Added foot scrunch animation on hold
+Added animation on rub
+
+v0.2 (6-30-2020)
+Added idling and reaction speech
+Added varied laughter
+Added new interaction: Rub
+Tweaked and added some new assets
+
+v0.1 (6-22-2020)
+Game released!
+Added interactions with left and right foot
+Added basic idling animations
+Added basic speech

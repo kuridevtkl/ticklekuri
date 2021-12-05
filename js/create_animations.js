@@ -1,0 +1,1044 @@
+function createAnimations(game) {
+  game.anims.create({
+    key: "tickleLeft",
+    frames: game.anims.generateFrameNumbers("leftFoot", { start: 0, end: 4 }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleLeftFeather",
+    frames: game.anims.generateFrameNumbers("leftFoot", { start: 5, end: 9 }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleLeftBrush",
+    frames: game.anims.generateFrameNumbers("leftFoot", { start: 10, end: 13 }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleLeftToothbrush",
+    frames: game.anims.generateFrameNumbers("leftFoot", { start: 15, end: 19 }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleLeftTied",
+    frames: game.anims.generateFrameNumbers("leftFootTied", {
+      start: 0,
+      end: 7,
+    }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "tickleRight",
+    frames: game.anims.generateFrameNumbers("rightFoot", { start: 0, end: 4 }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleRightFeather",
+    frames: game.anims.generateFrameNumbers("rightFoot", { start: 5, end: 9 }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleRightBrush",
+    frames: game.anims.generateFrameNumbers("rightFoot", {
+      start: 10,
+      end: 13,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleRightToothbrush",
+    frames: game.anims.generateFrameNumbers("rightFoot", {
+      start: 15,
+      end: 19,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleRightTied",
+    frames: game.anims.generateFrameNumbers("rightFootTied", {
+      start: 0,
+      end: 7,
+    }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubLeft",
+    frames: game.anims.generateFrameNumbers("leftFoot", { start: 5, end: 9 }),
+    frameRate: 8,
+    yoyo: true,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubRight",
+    frames: game.anims.generateFrameNumbers("rightFoot", { start: 5, end: 9 }),
+    frameRate: 8,
+    yoyo: true,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubLeftTied",
+    frames: game.anims.generateFrameNumbers("leftFootTied", {
+      start: 0,
+      end: 7,
+    }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubRightTied",
+    frames: game.anims.generateFrameNumbers("rightFootTied", {
+      start: 0,
+      end: 7,
+    }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubLeftScrunch",
+    frames: game.anims.generateFrameNumbers("leftFoot", { start: 2, end: 4 }),
+    frameRate: 10,
+  });
+
+  game.anims.create({
+    key: "rubRightScrunch",
+    frames: game.anims.generateFrameNumbers("rightFoot", { start: 2, end: 4 }),
+    frameRate: 10,
+  });
+
+  game.anims.create({
+    key: "scrunchLeft",
+    frames: game.anims.generateFrameNumbers("leftFoot", { start: 10, end: 14 }),
+  });
+
+  game.anims.create({
+    key: "scrunchRight",
+    frames: game.anims.generateFrameNumbers("rightFoot", {
+      start: 10,
+      end: 14,
+    }),
+  });
+
+  game.anims.create({
+    key: "scrunchLeftToetied",
+    frames: game.anims.generateFrameNumbers("leftFootTied", {
+      start: 0,
+      end: 0,
+    }),
+  });
+
+  game.anims.create({
+    key: "scrunchRightToetied",
+    frames: game.anims.generateFrameNumbers("rightFootTied", {
+      start: 0,
+      end: 0,
+    }),
+  });
+
+  game.anims.create({
+    key: "tiredBreathe1",
+    frames: game.anims.generateFrameNumbers("tired", { start: 0, end: 7 }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "tiredBreathe2",
+    frames: game.anims.generateFrameNumbers("tired2", { start: 0, end: 7 }),
+    frameRate: 14,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "tiredBreathe3",
+    frames: game.anims.generateFrameNumbers("tired3", { start: 0, end: 7 }),
+    frameRate: 18,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing1",
+    frames: game.anims.generateFrameNumbers("laugh1", { start: 0, end: 7 }),
+    frameRate: 16,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing2",
+    frames: game.anims.generateFrameNumbers("laugh2", { start: 0, end: 7 }),
+    frameRate: 20,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing3",
+    frames: game.anims.generateFrameNumbers("laugh3", { start: 0, end: 7 }),
+    frameRate: 24,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing4",
+    frames: game.anims.generateFrameNumbers("laugh4", { start: 0, end: 7 }),
+    frameRate: 28,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing1b",
+    frames: game.anims.generateFrameNumbers("laugh1b", { start: 0, end: 7 }),
+    frameRate: 18,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing2b",
+    frames: game.anims.generateFrameNumbers("laugh2b", { start: 0, end: 7 }),
+    frameRate: 22,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing3b",
+    frames: game.anims.generateFrameNumbers("laugh3b", { start: 0, end: 7 }),
+    frameRate: 26,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing4b",
+    frames: game.anims.generateFrameNumbers("laugh4b", { start: 0, end: 7 }),
+    frameRate: 30,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing1f",
+    frames: game.anims.generateFrameNumbers("laugh1f", { start: 0, end: 7 }),
+    frameRate: 12,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing2f",
+    frames: game.anims.generateFrameNumbers("laugh2f", { start: 0, end: 7 }),
+    frameRate: 16,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing3f",
+    frames: game.anims.generateFrameNumbers("laugh3f", { start: 0, end: 7 }),
+    frameRate: 20,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing4f",
+    frames: game.anims.generateFrameNumbers("laugh4f", { start: 0, end: 7 }),
+    frameRate: 24,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing1t",
+    frames: game.anims.generateFrameNumbers("laugh1t", { start: 0, end: 7 }),
+    frameRate: 18,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing2t",
+    frames: game.anims.generateFrameNumbers("laugh2t", { start: 0, end: 7 }),
+    frameRate: 22,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing3t",
+    frames: game.anims.generateFrameNumbers("laugh3t", { start: 0, end: 7 }),
+    frameRate: 26,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing4t",
+    frames: game.anims.generateFrameNumbers("laugh4t", { start: 0, end: 7 }),
+    frameRate: 30,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "moan",
+    frames: game.anims.generateFrameNumbers("massage", { start: 0, end: 7 }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "blink1",
+    frames: game.anims.generateFrameNumbers("blink1", { start: 0, end: 3 }),
+    yoyo: true,
+    frameRate: 20,
+  });
+
+  game.anims.create({
+    key: "blink1c",
+    frames: game.anims.generateFrameNumbers("blink1c", { start: 0, end: 3 }),
+    yoyo: true,
+    frameRate: 20,
+  });
+
+  game.anims.create({
+    key: "blink2",
+    frames: game.anims.generateFrameNumbers("blink2", { start: 0, end: 3 }),
+    yoyo: true,
+    frameRate: 20,
+  });
+
+  game.anims.create({
+    key: "blink3",
+    frames: game.anims.generateFrameNumbers("blink3", { start: 0, end: 3 }),
+    yoyo: true,
+    frameRate: 20,
+  });
+
+  game.anims.create({
+    key: "blink4",
+    frames: game.anims.generateFrameNumbers("blink4", { start: 0, end: 3 }),
+    yoyo: true,
+    frameRate: 20,
+  });
+
+  game.anims.create({
+    key: "talking1_1",
+    frames: game.anims.generateFrameNumbers("talking1_1", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking1_2",
+    frames: game.anims.generateFrameNumbers("talking1_2", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking1_3",
+    frames: game.anims.generateFrameNumbers("talking1_3", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking2_1",
+    frames: game.anims.generateFrameNumbers("talking2_1", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking2_2",
+    frames: game.anims.generateFrameNumbers("talking2_2", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking2_3",
+    frames: game.anims.generateFrameNumbers("talking2_3", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking3_1",
+    frames: game.anims.generateFrameNumbers("talking3_1", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking3_2",
+    frames: game.anims.generateFrameNumbers("talking3_2", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking3_3",
+    frames: game.anims.generateFrameNumbers("talking3_3", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking4_1",
+    frames: game.anims.generateFrameNumbers("talking4_1", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking4_2",
+    frames: game.anims.generateFrameNumbers("talking4_2", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking4_3",
+    frames: game.anims.generateFrameNumbers("talking4_3", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking5_1",
+    frames: game.anims.generateFrameNumbers("talking5_1", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking5_2",
+    frames: game.anims.generateFrameNumbers("talking5_2", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "talking5_3",
+    frames: game.anims.generateFrameNumbers("talking5_3", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction1c",
+    frames: game.anims.generateFrameNumbers("reaction1c", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction1o",
+    frames: game.anims.generateFrameNumbers("reaction1o", { start: 0, end: 2 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "reaction2c",
+    frames: game.anims.generateFrameNumbers("reaction2c", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction2o",
+    frames: game.anims.generateFrameNumbers("reaction2o", { start: 0, end: 2 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "reaction3c",
+    frames: game.anims.generateFrameNumbers("reaction3c", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction3o",
+    frames: game.anims.generateFrameNumbers("reaction3o", { start: 0, end: 2 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "reaction4b",
+    frames: game.anims.generateFrameNumbers("reaction4b", { start: 0, end: 1 }),
+    frameRate: 30,
+  });
+
+  game.anims.create({
+    key: "reaction4o",
+    frames: game.anims.generateFrameNumbers("reaction4o", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction4_broken",
+    frames: game.anims.generateFrameNumbers("reaction4_broken", { start: 0, end: 0 }),
+    frameRate: 7,
+    repeat: 18,
+  });
+
+  game.anims.create({
+    key: "reaction5o",
+    frames: game.anims.generateFrameNumbers("reaction5o", { start: 0, end: 4 }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction5_ts",
+    frames: game.anims.generateFrameNumbers("reaction5_transition_s", { start: 0, end: 1 }),
+    frameRate: 30,
+  });
+
+  game.anims.create({
+    key: "reaction5_te",
+    frames: game.anims.generateFrameNumbers("reaction5_transition_e", { start: 0, end: 1 }),
+    frameRate: 30,
+  });
+
+  game.anims.create({
+    key: "reaction_toetie",
+    frames: game.anims.generateFrameNumbers("toetie_reaction", {
+      start: 0,
+      end: 4,
+    }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction_toetie_b",
+    frames: game.anims.generateFrameNumbers("toetie_reaction_b", {
+      start: 0,
+      end: 4,
+    }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction_toetie_broken",
+    frames: game.anims.generateFrameNumbers("toetie_reaction_broken", {
+      start: 0,
+      end: 4,
+    }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction_toerelease",
+    frames: game.anims.generateFrameNumbers("toerelease_reaction", {
+      start: 0,
+      end: 4,
+    }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction_toerelease_broken",
+    frames: game.anims.generateFrameNumbers("toerelease_reaction_broken", {
+      start: 0,
+      end: 4,
+    }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "breatheTransition1",
+    frames: game.anims.generateFrameNumbers("breatheTransition1", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "breatheTransition1b",
+    frames: game.anims.generateFrameNumbers("breatheTransition1b", {
+      start: 0,
+      end: 3,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "breatheTransition4t",
+    frames: game.anims.generateFrameNumbers("breatheTransition4t", {
+      start: 0,
+      end: 2,
+    }),
+    frameRate: 35,
+  });
+
+  game.anims.create({
+    key: "breatheTransition4f",
+    frames: game.anims.generateFrameNumbers("breatheTransition4f", {
+      start: 0,
+      end: 2,
+    }),
+    frameRate: 35,
+  });
+
+  game.anims.create({
+    key: "teaseTransition1f",
+    frames: game.anims.generateFrameNumbers("teaseTransition1f", {
+      start: 0,
+      end: 0,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "teaseTransition2",
+    frames: game.anims.generateFrameNumbers("teaseTransition2", {
+      start: 0,
+      end: 0,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "teaseTransition2b",
+    frames: game.anims.generateFrameNumbers("teaseTransition2b", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "teaseTransition2f",
+    frames: game.anims.generateFrameNumbers("teaseTransition2f", {
+      start: 0,
+      end: 0,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "teaseTransition4f",
+    frames: game.anims.generateFrameNumbers("breatheTransition4f", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 35,
+  });
+
+  game.anims.create({
+    key: "teaseTransition4t",
+    frames: game.anims.generateFrameNumbers("breatheTransition4t", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 35,
+  });
+
+  game.anims.create({
+    key: "teaseTransition4b",
+    frames: game.anims.generateFrameNumbers("teaseTransition4b", {
+      start: 0,
+      end: 0,
+    }),
+    frameRate: 35,
+  });
+
+  game.anims.create({
+    key: "breatheTransition2",
+    frames: game.anims.generateFrameNumbers("breatheTransition2", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "betweenTransition1f",
+    frames: game.anims.generateFrameNumbers("betweenTransition1f", {
+      start: 0,
+      end: 0,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "betweenTransition1c_s",
+    frames: game.anims.generateFrameNumbers("betweenTransition1c", {
+      start: 0,
+      end: 0,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "betweenTransition1c_e",
+    frames: game.anims.generateFrameNumbers("betweenTransition1c", {
+      start: 0,
+      end: 3,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "betweenTransition3t",
+    frames: game.anims.generateFrameNumbers("betweenTransition3t", {
+      start: 0,
+      end: 4,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "betweenTransition3b",
+    frames: game.anims.generateFrameNumbers("betweenTransition3b", {
+      start: 0,
+      end: 3,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughTransition1",
+    frames: game.anims.generateFrameNumbers("blink2", { start: 1, end: 2 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughTransition1f",
+    frames: game.anims.generateFrameNumbers("laughTransition1f", {
+      start: 0,
+      end: 2,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughTransition1b",
+    frames: game.anims.generateFrameNumbers("laughTransition1b", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughTransition1-broken",
+    frames: game.anims.generateFrameNumbers("laughTransition1-broken", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughTransition1b-broken",
+    frames: game.anims.generateFrameNumbers("laughTransition1b-broken", {
+      start: 0,
+      end: 3,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughTransition1br",
+    frames: game.anims.generateFrameNumbers("laughTransition1br", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughTransition4b",
+    frames: game.anims.generateFrameNumbers("laughTransition4b", {
+      start: 0,
+      end: 0,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughTransition1t",
+    frames: game.anims.generateFrameNumbers("laughTransition1t", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughTransition2t",
+    frames: game.anims.generateFrameNumbers("laughTransition2t", {
+      start: 0,
+      end: 4,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "moanTransition",
+    frames: game.anims.generateFrameNumbers("blink1c", { start: 1, end: 2 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "moanTransition_broken",
+    frames: game.anims.generateFrameNumbers("blink4", { start: 1, end: 2 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "toetieTransition",
+    frames: game.anims.generateFrameNumbers("toetieTransition", {
+      start: 0,
+      end: 1,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "toetieTransitionb",
+    frames: game.anims.generateFrameNumbers("toetieTransition", {
+      start: 2,
+      end: 2,
+    }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "tickleLeftOiled",
+    frames: game.anims.generateFrameNumbers("leftFootOiled", {
+      start: 0,
+      end: 4,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleLeftFeatherOiled",
+    frames: game.anims.generateFrameNumbers("leftFootOiled", {
+      start: 5,
+      end: 9,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleLeftBrushOiled",
+    frames: game.anims.generateFrameNumbers("leftFootOiled", {
+      start: 10,
+      end: 13,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleLeftToothbrushOiled",
+    frames: game.anims.generateFrameNumbers("leftFootOiled", {
+      start: 15,
+      end: 19,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleLeftTiedOiled",
+    frames: game.anims.generateFrameNumbers("leftFootTiedOiled", {
+      start: 0,
+      end: 7,
+    }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubLeftOiled",
+    frames: game.anims.generateFrameNumbers("leftFootOiled", {
+      start: 5,
+      end: 9,
+    }),
+    frameRate: 8,
+    yoyo: true,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubLeftTiedOiled",
+    frames: game.anims.generateFrameNumbers("leftFootTiedOiled", {
+      start: 0,
+      end: 7,
+    }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubLeftScrunchOiled",
+    frames: game.anims.generateFrameNumbers("leftFootOiled", {
+      start: 2,
+      end: 4,
+    }),
+    frameRate: 10,
+  });
+
+  game.anims.create({
+    key: "scrunchLeftOiled",
+    frames: game.anims.generateFrameNumbers("leftFootOiled", {
+      start: 10,
+      end: 14,
+    }),
+  });
+
+  game.anims.create({
+    key: "scrunchLeftToetiedOiled",
+    frames: game.anims.generateFrameNumbers("leftFootTiedOiled", {
+      start: 0,
+      end: 0,
+    }),
+  });
+
+  game.anims.create({
+    key: "tickleRightOiled",
+    frames: game.anims.generateFrameNumbers("rightFootOiled", {
+      start: 0,
+      end: 4,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleRightFeatherOiled",
+    frames: game.anims.generateFrameNumbers("rightFootOiled", {
+      start: 5,
+      end: 9,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleRightBrushOiled",
+    frames: game.anims.generateFrameNumbers("rightFootOiled", {
+      start: 10,
+      end: 13,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleRightToothbrushOiled",
+    frames: game.anims.generateFrameNumbers("rightFootOiled", {
+      start: 15,
+      end: 19,
+    }),
+    frameRate: 10,
+    repeat: -1,
+    yoyo: true,
+  });
+
+  game.anims.create({
+    key: "tickleRightTiedOiled",
+    frames: game.anims.generateFrameNumbers("rightFootTiedOiled", {
+      start: 0,
+      end: 7,
+    }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubRightOiled",
+    frames: game.anims.generateFrameNumbers("rightFootOiled", {
+      start: 5,
+      end: 9,
+    }),
+    frameRate: 8,
+    yoyo: true,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubRightTiedOiled",
+    frames: game.anims.generateFrameNumbers("rightFootTiedOiled", {
+      start: 0,
+      end: 7,
+    }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "rubRightScrunchOiled",
+    frames: game.anims.generateFrameNumbers("rightFootOiled", {
+      start: 2,
+      end: 4,
+    }),
+    frameRate: 10,
+  });
+
+  game.anims.create({
+    key: "scrunchRightOiled",
+    frames: game.anims.generateFrameNumbers("rightFootOiled", {
+      start: 10,
+      end: 14,
+    }),
+  });
+
+  game.anims.create({
+    key: "scrunchRightToetiedOiled",
+    frames: game.anims.generateFrameNumbers("rightFootTiedOiled", {
+      start: 0,
+      end: 0,
+    }),
+  });
+
+  game.anims.create({
+    key: "rotateToothbrush",
+    frames: game.anims.generateFrameNumbers("toothbrush", { start: 0, end: 1 }),
+    frameRate: 16,
+    repeat: -1,
+  });
+}

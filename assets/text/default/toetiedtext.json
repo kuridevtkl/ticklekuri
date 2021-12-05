@@ -1,0 +1,19 @@
+{
+	"defaultSpeech": [
+		"Wh~what?? No!! Untie them!!!!",
+		"Hnnn!! I~I can't move!",
+		"N~no!! Not my toes!!!",
+		"St~stop, release them!!",
+		"Gh... can't move!!",
+		"T~too tight!",
+		"W~wait! Don't do that!!!",
+		"W~wait! D~don't tie them back! Stop!!!",
+		"No~nonono! D~don't tie my toes up!!!",
+		"D~don't stretch them back like that! Stop it!!!",
+		"Wh~what are you doing??"
+	],
+	
+	"toetiedSpeech": [],
+	"oiledSpeech": []
+
+}
