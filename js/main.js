@@ -2,7 +2,7 @@ var config = {
   type: Phaser.AUTO,
   width: 1100,
   height: 750,
-  "transparent": true,
+  'transparent': true,
   scene: {
     preload: preload,
     create: create,
@@ -19,31 +19,11 @@ function preload ()
     sizeButtons();
     removeLoadScreen();
   });
-  //Static assets
-  this.load.image('textbox', 'assets/static/textbox.png');
-  this.load.image('stocks', 'assets/static/stocks.png');
-  this.load.image('textboxtriangle', 'assets/static/triangle.png');
-  //Feet assets
-  this.load.spritesheet('leftFoot', 'assets/feet/leftFoot.png', {frameWidth: 154, frameHeight: 285});
-  this.load.spritesheet('rightFoot', 'assets/feet/rightFoot.png', {frameWidth: 155, frameHeight: 285});
-  this.load.spritesheet('leftFootTied', 'assets/feet/leftFootTied.png', {frameWidth: 155, frameHeight: 285});
-  this.load.spritesheet('rightFootTied', 'assets/feet/rightFootTied.png', {frameWidth: 155, frameHeight: 285});
-  this.load.image('stockTiesLeft', 'assets/feet/stockTiesLeft.png');
-  this.load.image('stockTiesRight', 'assets/feet/stockTiesRight.png');
 
-  this.load.spritesheet('rightFootOiled', 'assets/feet/rightFootOiled.png', {frameWidth: 155, frameHeight: 285});
-  this.load.spritesheet('rightFootTiedOiled', 'assets/feet/rightFootTiedOiled.png', {frameWidth: 155, frameHeight: 285});
-  this.load.spritesheet('leftFootOiled', 'assets/feet/leftFootOiled.png', {frameWidth: 155, frameHeight: 285});
-  this.load.spritesheet('leftFootTiedOiled', 'assets/feet/leftFootTiedOiled.png', {frameWidth: 155, frameHeight: 285});
-  //Idle assets
-  this.load.image('idle1', 'assets/kuri/idle/idle1.png');
-  this.load.image('idle2', 'assets/kuri/idle/idle2.png');
-  this.load.image('idle3', 'assets/kuri/idle/idle3.png');
-  this.load.image('idle4', 'assets/kuri/idle/idle4.png');
-  this.load.image('idle1calm', 'assets/kuri/idle/idle1calm.png');
+  loadAssets(this);
+
   //Being tickled/rubbed assets
   this.load.spritesheet('massage', 'assets/kuri/laugh/massage.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh1', 'assets/kuri/laugh/laugh1.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laugh2', 'assets/kuri/laugh/laugh2.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laugh3', 'assets/kuri/laugh/laugh3.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laugh4', 'assets/kuri/laugh/laugh4.png', {frameWidth: 490, frameHeight: 760});
@@ -69,16 +49,12 @@ function preload ()
   this.load.image('tease3', 'assets/kuri/tease/tease3.png');
   this.load.image('tease4', 'assets/kuri/tease/tease4.png');
   this.load.image('massagetease', 'assets/kuri/tease/massagetease.png');
+
   //Tired and catching breath assets
   this.load.spritesheet('tired', 'assets/kuri/breathe/tired.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('tired2', 'assets/kuri/breathe/tired2.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('tired3', 'assets/kuri/breathe/tired3.png', {frameWidth: 490, frameHeight: 760});
-  //Blink assets
-  this.load.spritesheet('blink1', 'assets/kuri/blink/blink1.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('blink1c', 'assets/kuri/blink/blink1c.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('blink2', 'assets/kuri/blink/blink2.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('blink3', 'assets/kuri/blink/blink3.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('blink4', 'assets/kuri/blink/blink4.png', {frameWidth: 490, frameHeight: 760});
+
   //Talking assets
   this.load.spritesheet('reaction1c', 'assets/kuri/speech/reaction1_closed.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('reaction1o', 'assets/kuri/speech/reaction1_open.png', {frameWidth: 490, frameHeight: 760});
@@ -102,26 +78,6 @@ function preload ()
   this.load.spritesheet('toerelease_reaction', 'assets/kuri/speech/toerelease_reaction.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('toetie_reaction_broken', 'assets/kuri/speech/toetie_reaction_broken.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('toerelease_reaction_broken', 'assets/kuri/speech/toerelease_reaction_broken.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('talking1_1', 'assets/kuri/speech/talking1_1.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking1_2', 'assets/kuri/speech/talking1_2.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking1_3', 'assets/kuri/speech/talking1_3.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('talking2_1', 'assets/kuri/speech/talking2_1.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking2_2', 'assets/kuri/speech/talking2_2.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking2_3', 'assets/kuri/speech/talking2_3.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('talking3_1', 'assets/kuri/speech/talking3_1.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking3_2', 'assets/kuri/speech/talking3_2.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking3_3', 'assets/kuri/speech/talking3_3.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('talking4_1', 'assets/kuri/speech/talking4_1.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking4_2', 'assets/kuri/speech/talking4_2.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking4_3', 'assets/kuri/speech/talking4_3.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('talking5_1', 'assets/kuri/speech/talking5_1.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking5_2', 'assets/kuri/speech/talking5_2.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('talking5_3', 'assets/kuri/speech/talking5_3.png', {frameWidth: 490, frameHeight: 760});
 
   this.load.spritesheet('breatheTransition1', 'assets/kuri/transition/breatheTransition1.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('breatheTransition1b', 'assets/kuri/transition/breatheTransition1b.png', {frameWidth: 490, frameHeight: 760});
@@ -224,7 +180,16 @@ function preload ()
 function create ()
 {
   scene = this;
-  upper = this.add.sprite(560, 275, 'idle1').setScale(0.735)
+
+  upperContainer = this.add.container(560, 275);
+  upper = this.add.sprite(0, 0, 'kuri_base').setScale(0.735);
+  mouth = this.add.sprite(0, -8, 'idle1_mouth').setScale(0.735);
+  eyes = this.add.sprite(0, -8, 'idle1_eyes').setScale(0.735);
+
+  upperContainer.add(upper);
+  upperContainer.add(mouth);
+  upperContainer.add(eyes);
+
   textbox = this.add.image(555, 40, 'textbox');
   textboxTriangle = this.add.image(555, 76.5, 'textboxtriangle').setScale(.75);
   stockTiesLeft = this.add.image(413, 510, 'stockTiesLeft');
@@ -275,23 +240,23 @@ function create ()
   blinkTimer = this.time.addEvent({
     delay: 6000,
     callback: function(){
-      if (givenBreak && speechText.text === "...") {
+      if (givenBreak && speechText.text === '...') {
         if ( broken ) {
-          upper.anims.play('blink4');
+          playEyesExpression('blink4')
         }
         else if ( maxDesperation < 1500 ) {
           if (pleasure > 1000) {
-            upper.anims.play('blink1c');
+            playEyesExpression('blink1c');
           }
           else {
-            upper.anims.play('blink1');
+            playEyesExpression('blink1');
           }
         }
         else if ( maxDesperation < 3200 ) {
-          upper.anims.play('blink2');
+          playEyesExpression('blink2');
         }
         else {
-          upper.anims.play('blink3');
+          playEyesExpression('blink3');
         }
         idleAnimPlaying = false;
       }
@@ -388,11 +353,11 @@ function create ()
   //Alternating timers to set idle speech text every 7 seconds
   //Will get appropriate text depending on maxDesperation and whether Kuri was massaged for long enough
   currQuote = getRandomText(starttext);
-  upper.anims.play('talking1_' + Phaser.Math.Between(1, 3)).on('animationcomplete', () => {upper.setTexture('idle1')});
+  playTalkingExpression(1, Phaser.Math.Between(1,3), () => setStaticExpression('idle1_eyes', 'idle1_mouth'));
   idleSpeechTimerParameters1 = {
     delay: 3000,
     callback: function() {
-      currQuote = "...";
+      currQuote = '...';
       idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters2);
     },
     callbackScope: this
@@ -407,29 +372,29 @@ function create ()
       if (broken) {
         currQuote = getRandomText(idletext4);
         if ( !breatheAnimPlaying )
-          upper.anims.play('talking5_' + Phaser.Math.Between(1, 3)).on('animationcomplete', () => {upper.setTexture('idle4')});
+          playTalkingExpression(4, Phaser.Math.Between(1,3), () => setStaticExpression('idle4_eyes', 'idle1_mouth'));
       }
       else if (maxDesperation < 1500) {
         if (pleasure > 1000) {
           currQuote = getRandomText(massageidletext);
           if ( !breatheAnimPlaying )
-            upper.anims.play('talking4_' + Phaser.Math.Between(1, 3)).on('animationcomplete', () => {upper.setTexture('idle1calm')});
+            playTalkingExpression('1c', Phaser.Math.Between(1,3), () => setStaticExpression('idle1c_eyes', 'idle1c_mouth'));
         }
         else {
           currQuote = getRandomText(idletext1);
           if ( !breatheAnimPlaying )
-            upper.anims.play('talking1_' + Phaser.Math.Between(1, 3)).on('animationcomplete', () => {upper.setTexture('idle1')});
+            playTalkingExpression(1, Phaser.Math.Between(1,3), () => setStaticExpression('idle1_eyes', 'idle1_mouth'));
         }
       }
       else if (maxDesperation < 3200) {
         currQuote = getRandomText(idletext2);
         if ( !breatheAnimPlaying )
-          upper.anims.play('talking2_' + Phaser.Math.Between(1, 3)).on('animationcomplete', () => {upper.setTexture('idle2')});
+          playTalkingExpression(2, Phaser.Math.Between(1,3), () => setStaticExpression('idle2_eyes', 'idle1_mouth'));
       }
       else {
         currQuote = getRandomText(idletext3);
         if ( !breatheAnimPlaying )
-          upper.anims.play('talking3_' + Phaser.Math.Between(1, 3)).on('animationcomplete', () => {upper.setTexture('idle3')});
+          playTalkingExpression(3, Phaser.Math.Between(1,3), () => setStaticExpression('idle3_eyes', 'idle1_mouth'));
       }
       idleAnimPlaying = false;
       idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
@@ -477,12 +442,12 @@ function create ()
   //Speech and laugh text
   speechText = this.add.text(0, 0, '...',
   {
-    fontFamily: "custom, Helvetica",
+    fontFamily: 'custom, Helvetica',
     fontSize: 26,
-    color: "#960018",
-    stroke: "#000000",
+    color: '#960018',
+    stroke: '#000000',
     strokeThickness: 0,
-    align: "center",
+    align: 'center',
     wordWrap: { width: 475, useAdvancedWrap: true }
   });
 
@@ -615,5 +580,5 @@ function update()
     tickleUpdate();
   }
   Phaser.Display.Align.In.Center(speechText, textbox);
-  //console.log(mode + " " + desperation + " " + maxDesperation + " " + pleasure);
+  //console.log(mode + ' ' + desperation + ' ' + maxDesperation + ' ' + pleasure);
 }

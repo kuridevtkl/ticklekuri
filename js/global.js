@@ -8,6 +8,9 @@ var stockTiesRight;
 
 //Upperbody sprite declaration and rotate point
 var upper;
+var mouth;
+var eyes;
+var upperContainer;
 var upperCenter = {x: 560, y: 475};
 var idleUpperSet = true;
 var canBlink = false;

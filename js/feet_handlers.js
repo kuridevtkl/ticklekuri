@@ -230,11 +230,12 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     if(!laughAnimPlaying) {
       if (tool === 'hands') {
         if (idleAnimPlaying || wasTeased) {
-          upper.anims.play('laughing1');
+          playFullExpression("move1", "laughing1_eyes", "laughing1_mouth");
         }
         else {
-          upper.anims.play('laughTransition1');
-          upper.anims.chain('laughing1');
+          //upper.anims.play('laughTransition1');
+          //upper.anims.chain('laughing1');
+          playFullExpression("move1", "laughing1_eyes", "laughing1_mouth");
         }
       }
       else if (tool === 'brush') {
@@ -272,7 +273,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
   //Display laugh
   speechText.setText(currLaugh);
   //Animate objects
-  rotateObject(upper, upperCenter, shakeSpeed, shakeCollided, shakeDirection, 1, 200);
+  rotateObject(upperContainer, upperCenter, shakeSpeed, shakeCollided, shakeDirection, 1, 200);
   if (!toetied) {
     rotateObject(foot, footCenter, rotateSpeed, footCollided, footRotationDirection, 20, 100);
     rotateObject(altFoot, altFootCenter, .0002, idleCollided, altRotationDirection, 5, 100);
@@ -435,7 +436,7 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   }
   speechText.setText(currLaugh);
   //Rotate objects
-  rotateObject(upper, upperCenter, shakeSpeed, shakeCollided, shakeDirection, 1, 200);
+  rotateObject(upperContainer, upperCenter, shakeSpeed, shakeCollided, shakeDirection, 1, 200);
   if (!toetied) {
     rotateObject(foot, footCenter, rotateSpeed, footCollided, footRotationDirection, 10, 100);
     rotateObject(altFoot, altFootCenter, .0002, idleCollided, altRotationDirection, 5, 100);
