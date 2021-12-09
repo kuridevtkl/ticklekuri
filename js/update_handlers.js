@@ -142,9 +142,7 @@ function tickleUpdate() {
     //Else, pointer is not on foot and is not being tickled
     else if (givenBreak){
       if (laughAnimPlaying) {
-        upper.anims.remove();
-        eyes.anims.remove();
-        mouth.anims.remove();
+        removeFaceAnims();
         laughAnimPlaying = false;
       }
       teaseTimer.remove();
@@ -179,15 +177,15 @@ function tickleUpdate() {
         }
         if (!breatheAnimPlaying) {
           if ( tool === 'toothbrush') {
-            upper.anims.play('breatheTransition4t');
-            upper.anims.chain('tiredBreathe3');
+            //upper.anims.play('breatheTransition4t');
+            playFullExpression('tired3_eyes', 'tired3_mouth', 18);
           }
           else if (tool === 'feather') {
-            upper.anims.play('breatheTransition4f');
-            upper.anims.chain('tiredBreathe3');
+            //upper.anims.play('breatheTransition4f');
+            playFullExpression('tired3_eyes', 'tired3_mouth', 18);
           }
           else {
-            upper.anims.play('tiredBreathe3')
+            playFullExpression('tired3_eyes', 'tired3_mouth', 18);
           }
           breatheAnimPlaying = true;
         }
@@ -209,11 +207,11 @@ function tickleUpdate() {
         //Play breathing animation
         if (!breatheAnimPlaying) {
           if ( tool === 'hands' || tool === 'brush' || tool === 'toothbrush') {
-            upper.anims.play('breatheTransition2');
-            upper.anims.chain('tiredBreathe2');
+            //upper.anims.play('breatheTransition2');
+            playFullExpression('tired2_eyes', 'tired2_mouth', 14);
           }
           else {
-            upper.anims.play('tiredBreathe2')
+            playFullExpression('tired2_eyes', 'tired2_mouth', 14);
           }
           breatheAnimPlaying = true;
         }
@@ -260,15 +258,15 @@ function tickleUpdate() {
           }
         }
         if ( !breatheAnimPlaying ) {
-          upper.anims.remove('tiredBreathe2');
+          removeFaceAnims();
           if ( willBreatheTransition || tool === 'hands' || tool === 'feather') {
-            upper.anims.play('breatheTransition1');
-            upper.anims.chain('tiredBreathe1');
+            //upper.anims.play('breatheTransition1');
+            playFullExpression('tired1_eyes', 'tired1_mouth', 10);
             willBreatheTransition = false;
           }
           else {
-            upper.anims.play('breatheTransition1b');
-            upper.anims.chain('tiredBreathe1');
+            //upper.anims.play('breatheTransition1b');
+            playFullExpression('tired1_eyes', 'tired1_mouth', 10);
           }
           breatheAnimPlaying = true;
         }
@@ -448,7 +446,7 @@ function tickleUpdate() {
         }
         //Stop breathing animation
         if (breatheAnimPlaying) {
-          upper.anims.remove('tiredBreathe1');
+          removeFaceAnims();
           breatheAnimPlaying = false;
           idleUpperSet = false;
         }
@@ -522,18 +520,18 @@ function massageUpdate() {
     else if ((leftTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 ) && !teaseTimerSet) || (rightTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 )) && !teaseTimerSet) {
       if (toetied) {
         if (oiled) {
-          scrunchFootMassage('rubLeftTiedOiled', 'rubRightTiedOiled', 'moan', 'massagetease');
+          scrunchFootMassage('rubLeftTiedOiled', 'rubRightTiedOiled');
         }
         else {
-          scrunchFootMassage('rubLeftTied', 'rubRightTied', 'moan', 'massagetease');
+          scrunchFootMassage('rubLeftTied', 'rubRightTied');
         }
       }
       else {
         if (oiled) {
-          scrunchFootMassage('rubLeftOiled', 'rubRightOiled', 'moan', 'massagetease');
+          scrunchFootMassage('rubLeftOiled', 'rubRightOiled');
         }
         else {
-          scrunchFootMassage('rubLeft', 'rubRight', 'moan', 'massagetease');
+          scrunchFootMassage('rubLeft', 'rubRight');
         }
       }
     }
@@ -549,7 +547,7 @@ function massageUpdate() {
     //Else, pointer is not on foot
     else if (givenBreak) {
       if (laughAnimPlaying) {
-        upper.anims.remove('moan');
+        removeFaceAnims();
         laughAnimPlaying = false;
       }
       wasTeased = false;

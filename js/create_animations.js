@@ -1,72 +1,12 @@
+const defaultFrames = [2, 3, 4, 3, 2, 1, 0 ,1];
+
 function createAnimations(game) {
-  let defaultFrames = [2, 3, 4, 3, 2, 1, 0 ,1];
+  createMoveAnims(game);
   createFootAnims(game);
+  createLaughingAnims(game);
   createBlinkingAnims(game);
   createTalkingAnims(game);
-
-  game.anims.create({
-    key: "move1",
-    frames: game.anims.generateFrameNumbers("kuri_move", { frames: defaultFrames}),
-    frameRate: 16,
-    repeat: -1
-  });
-
-  game.anims.create({
-    key: "tiredBreathe1",
-    frames: game.anims.generateFrameNumbers("tired", { start: 0, end: 7 }),
-    frameRate: 10,
-    repeat: -1,
-  });
-
-  game.anims.create({
-    key: "tiredBreathe2",
-    frames: game.anims.generateFrameNumbers("tired2", { start: 0, end: 7 }),
-    frameRate: 14,
-    repeat: -1,
-  });
-
-  game.anims.create({
-    key: "tiredBreathe3",
-    frames: game.anims.generateFrameNumbers("tired3", { start: 0, end: 7 }),
-    frameRate: 18,
-    repeat: -1,
-  });
-
-  game.anims.create({
-    key:"laughing1_eyes",
-    frames: game.anims.generateFrameNumbers("laugh1_eyes", { frames: defaultFrames }),
-    frameRate: 16,
-    repeat: -1,
-  });
-
-  game.anims.create({
-    key:"laughing1_mouth",
-    frames: game.anims.generateFrameNumbers("laugh1_mouth", { frames: defaultFrames }),
-    frameRate: 16,
-    repeat: -1,
-  });
-
-
-  game.anims.create({
-    key: "laughing2",
-    frames: game.anims.generateFrameNumbers("laugh2", { start: 0, end: 7 }),
-    frameRate: 20,
-    repeat: -1,
-  });
-
-  game.anims.create({
-    key: "laughing3",
-    frames: game.anims.generateFrameNumbers("laugh3", { start: 0, end: 7 }),
-    frameRate: 24,
-    repeat: -1,
-  });
-
-  game.anims.create({
-    key: "laughing4",
-    frames: game.anims.generateFrameNumbers("laugh4", { start: 0, end: 7 }),
-    frameRate: 28,
-    repeat: -1,
-  });
+  createBreatheAnims(game);
 
   game.anims.create({
     key: "laughing1b",
@@ -756,6 +696,106 @@ function createAnimations(game) {
   });
 }
 
+function createMoveAnims(game) {
+  game.anims.create({
+    key: "upper_10",
+    frames: game.anims.generateFrameNumbers("kuri_move", { frames: defaultFrames}),
+    frameRate: 10,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "upper_14",
+    frames: game.anims.generateFrameNumbers("kuri_move", { frames: defaultFrames}),
+    frameRate: 14,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "upper_16",
+    frames: game.anims.generateFrameNumbers("kuri_move", { frames: defaultFrames}),
+    frameRate: 16,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "upper_18",
+    frames: game.anims.generateFrameNumbers("kuri_move", { frames: defaultFrames}),
+    frameRate: 18,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "upper_20",
+    frames: game.anims.generateFrameNumbers("kuri_move", { frames: defaultFrames}),
+    frameRate: 20,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "upper_24",
+    frames: game.anims.generateFrameNumbers("kuri_move", { frames: defaultFrames}),
+    frameRate: 24,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "upper_28",
+    frames: game.anims.generateFrameNumbers("kuri_move", { frames: defaultFrames}),
+    frameRate: 28,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "nose_10",
+    frames: game.anims.generateFrameNumbers("kuri_nose_move", { frames: defaultFrames}),
+    frameRate: 10,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "nose_14",
+    frames: game.anims.generateFrameNumbers("kuri_nose_move", { frames: defaultFrames}),
+    frameRate: 14,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "nose_16",
+    frames: game.anims.generateFrameNumbers("kuri_nose_move", { frames: defaultFrames}),
+    frameRate: 16,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "nose_18",
+    frames: game.anims.generateFrameNumbers("kuri_nose_move", { frames: defaultFrames}),
+    frameRate: 18,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "nose_20",
+    frames: game.anims.generateFrameNumbers("kuri_nose_move", { frames: defaultFrames}),
+    frameRate: 20,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "nose_24",
+    frames: game.anims.generateFrameNumbers("kuri_nose_move", { frames: defaultFrames}),
+    frameRate: 24,
+    repeat: -1
+  });
+
+  game.anims.create({
+    key: "nose_28",
+    frames: game.anims.generateFrameNumbers("kuri_nose_move", { frames: defaultFrames}),
+    frameRate: 28,
+    repeat: -1
+  });
+}
+
 function createFootAnims(game) {
   game.anims.create({
     key: "tickleLeft",
@@ -962,6 +1002,65 @@ function createBlinkingAnims(game) {
   });
 }
 
+function createLaughingAnims(game) {
+  game.anims.create({
+    key:"laughing1_eyes",
+    frames: game.anims.generateFrameNumbers("laugh1_eyes", { frames: defaultFrames }),
+    frameRate: 16,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key:"laughing1_mouth",
+    frames: game.anims.generateFrameNumbers("laugh1_mouth", { frames: defaultFrames }),
+    frameRate: 16,
+    repeat: -1,
+  });
+
+
+  game.anims.create({
+    key: "laughing2_eyes",
+    frames: game.anims.generateFrameNumbers("laugh2_eyes", { frames: defaultFrames }),
+    frameRate: 20,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing2_mouth",
+    frames: game.anims.generateFrameNumbers("laugh2_mouth", { frames: defaultFrames }),
+    frameRate: 20,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing3_eyes",
+    frames: game.anims.generateFrameNumbers("laugh3_eyes", { frames: defaultFrames }),
+    frameRate: 24,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing3_mouth",
+    frames: game.anims.generateFrameNumbers("laugh3_mouth", { frames: defaultFrames }),
+    frameRate: 24,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing4_eyes",
+    frames: game.anims.generateFrameNumbers("laugh4_eyes", { frames: defaultFrames }),
+    frameRate: 28,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "laughing4_mouth",
+    frames: game.anims.generateFrameNumbers("laugh4_mouth", { frames: defaultFrames }),
+    frameRate: 28,
+    repeat: -1,
+  });
+}
+
 function createTalkingAnims(game) {
   game.anims.create({
     key: "talking1-1_mouth",
@@ -1066,5 +1165,49 @@ function createTalkingAnims(game) {
     frames: game.anims.generateFrameNumbers("talking4_mouth", { frames: [4, 3, 0, 1, 6] }),
     frameRate: 7,
     repeat: 3,
+  });
+}
+
+function createBreatheAnims(game) {
+  game.anims.create({
+    key: "tired1_eyes",
+    frames: game.anims.generateFrameNumbers("tired1_eyes", { frames: defaultFrames }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "tired2_eyes",
+    frames: game.anims.generateFrameNumbers("tired2_eyes", { frames: defaultFrames }),
+    frameRate: 14,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "tired3_eyes",
+    frames: game.anims.generateFrameNumbers("tired3_eyes", { frames: defaultFrames }),
+    frameRate: 18,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "tired1_mouth",
+    frames: game.anims.generateFrameNumbers("tired1_mouth", { frames: defaultFrames }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "tired2_mouth",
+    frames: game.anims.generateFrameNumbers("tired2_mouth", { frames: defaultFrames }),
+    frameRate: 14,
+    repeat: -1,
+  });
+
+  game.anims.create({
+    key: "tired3_mouth",
+    frames: game.anims.generateFrameNumbers("tired3_mouth", { frames: defaultFrames }),
+    frameRate: 18,
+    repeat: -1,
   });
 }

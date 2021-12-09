@@ -24,9 +24,6 @@ function preload ()
 
   //Being tickled/rubbed assets
   this.load.spritesheet('massage', 'assets/kuri/laugh/massage.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh2', 'assets/kuri/laugh/laugh2.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh3', 'assets/kuri/laugh/laugh3.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh4', 'assets/kuri/laugh/laugh4.png', {frameWidth: 490, frameHeight: 760});
 
   this.load.spritesheet('laugh1b', 'assets/kuri/laugh/laugh1b.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laugh2b', 'assets/kuri/laugh/laugh2b.png', {frameWidth: 490, frameHeight: 760});
@@ -42,18 +39,6 @@ function preload ()
   this.load.spritesheet('laugh2t', 'assets/kuri/laugh/laugh2t.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laugh3t', 'assets/kuri/laugh/laugh3t.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laugh4t', 'assets/kuri/laugh/laugh4t.png', {frameWidth: 490, frameHeight: 760});
-  
-  //Being teased assets
-  this.load.image('tease', 'assets/kuri/tease/tease.png');
-  this.load.image('tease2', 'assets/kuri/tease/tease2.png');
-  this.load.image('tease3', 'assets/kuri/tease/tease3.png');
-  this.load.image('tease4', 'assets/kuri/tease/tease4.png');
-  this.load.image('massagetease', 'assets/kuri/tease/massagetease.png');
-
-  //Tired and catching breath assets
-  this.load.spritesheet('tired', 'assets/kuri/breathe/tired.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('tired2', 'assets/kuri/breathe/tired2.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('tired3', 'assets/kuri/breathe/tired3.png', {frameWidth: 490, frameHeight: 760});
 
   //Talking assets
   this.load.spritesheet('reaction1c', 'assets/kuri/speech/reaction1_closed.png', {frameWidth: 490, frameHeight: 760});
@@ -185,10 +170,12 @@ function create ()
   upper = this.add.sprite(0, 0, 'kuri_base').setScale(0.735);
   mouth = this.add.sprite(0, -8, 'idle1_mouth').setScale(0.735);
   eyes = this.add.sprite(0, -8, 'idle1_eyes').setScale(0.735);
+  nose = this.add.sprite(0, -8, 'kuri_nose').setScale(0.735);
 
   upperContainer.add(upper);
   upperContainer.add(mouth);
   upperContainer.add(eyes);
+  upperContainer.add(nose);
 
   textbox = this.add.image(555, 40, 'textbox');
   textboxTriangle = this.add.image(555, 76.5, 'textboxtriangle').setScale(.75);
@@ -367,7 +354,7 @@ function create ()
     delay: 7000,
     callback: function() {
       if ( !breatheAnimPlaying ) {
-        upper.anims.remove();
+        removeFaceAnims();
       }
       if (broken) {
         currQuote = getRandomText(idletext4);

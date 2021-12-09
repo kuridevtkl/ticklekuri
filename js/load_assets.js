@@ -2,8 +2,10 @@ function loadAssets(game) {
     loadBase(game);
     loadIdle(game);
     loadBlinking(game);
-    
+
     loadLaughing(game);
+    loadTeasing(game);
+    loadBreathing(game);
     loadTalking(game);
 
     loadStatic(game);
@@ -11,8 +13,10 @@ function loadAssets(game) {
 }
 
 function loadBase(game) {
-    game.load.image('kuri_base', 'assets/kuri/kuri_base.png');
-    game.load.spritesheet('kuri_move', 'assets/kuri/kuri_move.png', {frameWidth: 490, frameHeight: 760});
+    game.load.image('kuri_base', 'assets/kuri/base/kuri_base.png');
+    game.load.image('kuri_nose', 'assets/kuri/base/kuri_nose.png');
+    game.load.spritesheet('kuri_move', 'assets/kuri/base/kuri_move.png', {frameWidth: 490, frameHeight: 760});
+    game.load.spritesheet('kuri_nose_move', 'assets/kuri/base/kuri_nose_move.png', {frameWidth: 200, frameHeight: 175});
 }
 
 function loadStatic(game) {
@@ -57,6 +61,32 @@ function loadBlinking(game) {
 function loadLaughing(game) {
     game.load.spritesheet('laugh1_eyes', 'assets/kuri/laugh/laugh1_eyes.png', {frameWidth: 200, frameHeight: 175});
     game.load.spritesheet('laugh1_mouth', 'assets/kuri/laugh/laugh1_mouth.png', {frameWidth: 200, frameHeight: 175});
+
+    game.load.spritesheet('laugh2_eyes', 'assets/kuri/laugh/laugh2_eyes.png', {frameWidth: 200, frameHeight: 175});
+    game.load.spritesheet('laugh2_mouth', 'assets/kuri/laugh/laugh2_mouth.png', {frameWidth: 200, frameHeight: 175});
+
+    game.load.spritesheet('laugh3_eyes', 'assets/kuri/laugh/laugh3_eyes.png', {frameWidth: 200, frameHeight: 175});
+    game.load.spritesheet('laugh3_mouth', 'assets/kuri/laugh/laugh3_mouth.png', {frameWidth: 200, frameHeight: 175});
+
+    game.load.spritesheet('laugh4_eyes', 'assets/kuri/laugh/laugh4_eyes.png', {frameWidth: 200, frameHeight: 175});
+    game.load.spritesheet('laugh4_mouth', 'assets/kuri/laugh/laugh4_mouth.png', {frameWidth: 200, frameHeight: 175});
+}
+
+function loadTeasing(game) {
+    game.load.image('tease1_eyes', 'assets/kuri/tease/tease1_eyes.png');
+    game.load.image('tease1_mouth', 'assets/kuri/tease/tease1_mouth.png');
+
+    game.load.image('tease1c_eyes', 'assets/kuri/tease/tease1c_eyes.png');
+    game.load.image('tease1c_mouth', 'assets/kuri/tease/tease1c_mouth.png');
+
+    game.load.image('tease2_eyes', 'assets/kuri/tease/tease2_eyes.png');
+    game.load.image('tease2_mouth', 'assets/kuri/tease/tease2_mouth.png');
+
+    game.load.image('tease3_eyes', 'assets/kuri/tease/tease3_eyes.png');
+    game.load.image('tease3_mouth', 'assets/kuri/tease/tease3_mouth.png');
+
+    game.load.image('tease4_eyes', 'assets/kuri/tease/tease4_eyes.png');
+    game.load.image('tease4_mouth', 'assets/kuri/tease/tease4_mouth.png');
 }
 
 function loadTalking(game) {
@@ -87,7 +117,14 @@ function loadTalking(game) {
 }
 
 function loadBreathing(game) {
+    game.load.spritesheet('tired1_eyes', 'assets/kuri/breathe/tired1_eyes.png', {frameWidth: 200, frameHeight: 175});
+    game.load.spritesheet('tired1_mouth', 'assets/kuri/breathe/tired1_mouth.png', {frameWidth: 200, frameHeight: 175});
 
+    game.load.spritesheet('tired2_eyes', 'assets/kuri/breathe/tired2_eyes.png', {frameWidth: 200, frameHeight: 175});
+    game.load.spritesheet('tired2_mouth', 'assets/kuri/breathe/tired2_mouth.png', {frameWidth: 200, frameHeight: 175});
+
+    game.load.spritesheet('tired3_eyes', 'assets/kuri/breathe/tired3_eyes.png', {frameWidth: 200, frameHeight: 175});
+    game.load.spritesheet('tired3_mouth', 'assets/kuri/breathe/tired3_mouth.png', {frameWidth: 200, frameHeight: 175});
 }
 
 function loadTransitions(game) {

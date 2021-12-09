@@ -10,6 +10,7 @@ var stockTiesRight;
 var upper;
 var mouth;
 var eyes;
+var nose;
 var upperContainer;
 var upperCenter = {x: 560, y: 475};
 var idleUpperSet = true;
