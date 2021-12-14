@@ -593,7 +593,7 @@ function massageUpdate() {
           }
           else {
             upper.anims.play('reaction4b');
-            upper.anims.chain('reaction4o').on("animationcomplete", () => {setStaticExpression("kuriBase", "idle1eyes", "idle1mouth")});
+            upper.anims.chain('reaction4o').on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
           }
           idleUpperSet = true;
           idleAnimPlaying = true;

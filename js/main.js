@@ -22,24 +22,6 @@ function preload ()
 
   loadAssets(this);
 
-  //Being tickled/rubbed assets
-  this.load.spritesheet('massage', 'assets/kuri/laugh/massage.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('laugh1b', 'assets/kuri/laugh/laugh1b.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh2b', 'assets/kuri/laugh/laugh2b.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh3b', 'assets/kuri/laugh/laugh3b.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh4b', 'assets/kuri/laugh/laugh4b.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('laugh1f', 'assets/kuri/laugh/laugh1f.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh2f', 'assets/kuri/laugh/laugh2f.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh3f', 'assets/kuri/laugh/laugh3f.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh4f', 'assets/kuri/laugh/laugh4f.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('laugh1t', 'assets/kuri/laugh/laugh1t.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh2t', 'assets/kuri/laugh/laugh2t.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh3t', 'assets/kuri/laugh/laugh3t.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laugh4t', 'assets/kuri/laugh/laugh4t.png', {frameWidth: 490, frameHeight: 760});
-
   //Talking assets
   this.load.spritesheet('reaction1c', 'assets/kuri/speech/reaction1_closed.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('reaction1o', 'assets/kuri/speech/reaction1_open.png', {frameWidth: 490, frameHeight: 760});
@@ -52,17 +34,9 @@ function preload ()
   this.load.spritesheet('reaction4o', 'assets/kuri/speech/reaction1c_open.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('reaction4_broken', 'assets/kuri/speech/reaction1c_broken.png', {frameWidth: 490, frameHeight: 760});
 
-
   this.load.spritesheet('reaction5o', 'assets/kuri/speech/reaction4_open.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('reaction5_transition_s', 'assets/kuri/speech/reaction4_transition_start.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('reaction5_transition_e', 'assets/kuri/speech/reaction4_transition_end.png', {frameWidth: 490, frameHeight: 760});
-
-
-  this.load.spritesheet('toetie_reaction', 'assets/kuri/speech/toetie_reaction.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('toetie_reaction_b', 'assets/kuri/speech/toetie_reaction_b.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('toerelease_reaction', 'assets/kuri/speech/toerelease_reaction.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('toetie_reaction_broken', 'assets/kuri/speech/toetie_reaction_broken.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('toerelease_reaction_broken', 'assets/kuri/speech/toerelease_reaction_broken.png', {frameWidth: 490, frameHeight: 760});
 
   this.load.spritesheet('breatheTransition1', 'assets/kuri/transition/breatheTransition1.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('breatheTransition1b', 'assets/kuri/transition/breatheTransition1b.png', {frameWidth: 490, frameHeight: 760});
@@ -94,72 +68,6 @@ function preload ()
   this.load.image('feather', 'assets/tools/feather.png');
   this.load.image('feather2', 'assets/tools/feather2.png');
   this.load.spritesheet('toothbrush', 'assets/tools/toothbrush.png', {frameWidth: 85, frameHeight: 225});
-
-  //Speech and laugh text assets
-  this.load.json('teasetext', 'assets/text/default/teasetext.json');
-  this.load.json('teasetext2', 'assets/text/default/teasetext2.json');
-  this.load.json('teasetext3', 'assets/text/default/teasetext3.json');
-  this.load.json('massageteasetext', 'assets/text/massage/massageteasetext.json');
-
-  this.load.json('tiredtext', 'assets/text/default/tiredtext.json');
-  this.load.json('tiredtext2', 'assets/text/default/tiredtext2.json');
-
-  this.load.json('laughtext1', 'assets/text/hands/laughtext1.json');
-  this.load.json('laughtext2', 'assets/text/hands/laughtext2.json');
-  this.load.json('laughtext3', 'assets/text/hands/laughtext3.json');
-  this.load.json('laughtext4', 'assets/text/hands/laughtext4.json');
-  this.load.json('massagetext', 'assets/text/massage/massagetext.json');
-
-  this.load.json('reactiontext1', 'assets/text/hands/reactiontext1.json');
-  this.load.json('reactiontext2', 'assets/text/hands/reactiontext2.json');
-  this.load.json('reactiontext3', 'assets/text/hands/reactiontext3.json');
-  this.load.json('reactiontext4', 'assets/text/hands/reactiontext4.json');
-  this.load.json('calmreactiontext1', 'assets/text/massage/calmreactiontext1.json');
-  this.load.json('massagereactiontext', 'assets/text/massage/massagereactiontext.json');
-  this.load.json('massagereactiontext2', 'assets/text/massage/massagereactiontext2.json');
-  this.load.json('massagereactiontext3', 'assets/text/massage/massagereactiontext3.json');
-
-  this.load.json('idletext1', 'assets/text/idle/idletext1.json');
-  this.load.json('idletext2', 'assets/text/idle/idletext2.json');
-  this.load.json('idletext3', 'assets/text/idle/idletext3.json');
-  this.load.json('idletext4', 'assets/text/idle/idletext4.json');
-  this.load.json('massageidletext', 'assets/text/massage/massageidletext.json');
-
-  this.load.json('starttext', 'assets/text/default/starttext.json');
-  this.load.json('toetiedtext', 'assets/text/default/toetiedtext.json');
-  this.load.json('releasetoetext', 'assets/text/default/toereleasetext.json')
-
-  this.load.json('oiledtext', 'assets/text/default/oiledtext.json');
-  this.load.json('oiledremovetext', 'assets/text/default/oiledremovetext.json')
-
-  this.load.json('usetoothbrushtext', 'assets/text/default/usetoothbrushtext.json')
-
-  this.load.json('brush_laughtext1', 'assets/text/brush/laughtext1.json');
-  this.load.json('brush_laughtext2', 'assets/text/brush/laughtext2.json');
-  this.load.json('brush_laughtext3', 'assets/text/brush/laughtext3.json');
-  this.load.json('brush_laughtext4', 'assets/text/brush/laughtext4.json');
-  this.load.json('brush_reactiontext1', 'assets/text/brush/reactiontext1.json');
-  this.load.json('brush_reactiontext2', 'assets/text/brush/reactiontext2.json');
-  this.load.json('brush_reactiontext3', 'assets/text/brush/reactiontext3.json');
-  this.load.json('brush_reactiontext4', 'assets/text/brush/reactiontext4.json');
-
-  this.load.json('feather_laughtext1', 'assets/text/feather/laughtext1.json');
-  this.load.json('feather_laughtext2', 'assets/text/feather/laughtext2.json');
-  this.load.json('feather_laughtext3', 'assets/text/feather/laughtext3.json');
-  this.load.json('feather_laughtext4', 'assets/text/feather/laughtext4.json');
-  this.load.json('feather_reactiontext1', 'assets/text/feather/reactiontext1.json');
-  this.load.json('feather_reactiontext2', 'assets/text/feather/reactiontext2.json');
-  this.load.json('feather_reactiontext3', 'assets/text/feather/reactiontext3.json');
-  this.load.json('feather_reactiontext4', 'assets/text/feather/reactiontext4.json');
-
-  this.load.json('toothbrush_laughtext1', 'assets/text/toothbrush/laughtext1.json');
-  this.load.json('toothbrush_laughtext2', 'assets/text/toothbrush/laughtext2.json');
-  this.load.json('toothbrush_laughtext3', 'assets/text/toothbrush/laughtext3.json');
-  this.load.json('toothbrush_laughtext4', 'assets/text/toothbrush/laughtext4.json');
-  this.load.json('toothbrush_reactiontext1', 'assets/text/toothbrush/reactiontext1.json');
-  this.load.json('toothbrush_reactiontext2', 'assets/text/toothbrush/reactiontext2.json');
-  this.load.json('toothbrush_reactiontext3', 'assets/text/toothbrush/reactiontext3.json');
-  this.load.json('toothbrush_reactiontext4', 'assets/text/toothbrush/reactiontext4.json');
 }
 
 function create ()

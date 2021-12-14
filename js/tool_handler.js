@@ -157,26 +157,7 @@ function toggleToothbrush() {
     idleSpeechTimerSet = true;
     speechText.setText(currQuote);
 
-    if ( broken && desperation < 1300 ) {
-      upper.anims.play('reaction_toetie_broken');
-    }
-    else if( desperation < 1300 ) {
-      if (wasMassaged && (pleasure > 1000)) {
-        upper.anims.play('reaction_toetie_b');
-      }
-      else {
-        if (toolReaction) {
-          upper.anims.play('reaction_toetie');
-        }
-        else if (idleAnimPlaying) {
-          upper.anims.play('toetieTransition');
-          upper.anims.chain('reaction_toetie');
-        }
-        else {
-          upper.anims.play('reaction_toetie');
-        }
-      }
-    }
+    playSurprisedReaction();
   }
   else {
     tool = 'hands';
@@ -202,21 +183,7 @@ function toggleTies() {
     idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
     idleSpeechTimerSet = true;
     speechText.setText(currQuote);
-    if ( broken && desperation < 1300 ) {
-      upper.anims.play('reaction_toerelease_broken');
-    }
-    else if ( desperation < 1300 ) {
-      if (toolReaction) {
-        upper.anims.play('reaction_toerelease');
-      }
-      else if (idleAnimPlaying) {
-        upper.anims.play('toetieTransitionb');
-        upper.anims.chain('reaction_toerelease');
-      }
-      else {
-        upper.anims.play('reaction_toerelease');
-      }
-    }
+    playRelievedReaction()
     if (oiled) {
       leftFoot.setTexture('leftFootOiled');
       rightFoot.setTexture('rightFootOiled');
@@ -243,26 +210,7 @@ function toggleTies() {
     idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
     idleSpeechTimerSet = true;
     speechText.setText(currQuote);
-    if ( broken && desperation < 1300 ) {
-      upper.anims.play('reaction_toetie_broken');
-    }
-    else if( desperation < 1300 ) {
-      if (wasMassaged && (pleasure > 1000)) {
-        upper.anims.play('reaction_toetie_b');
-      }
-      else {
-        if (toolReaction) {
-          upper.anims.play('reaction_toetie');
-        }
-        else if (idleAnimPlaying) {
-          upper.anims.play('toetieTransition');
-          upper.anims.chain('reaction_toetie');
-        }
-        else {
-          upper.anims.play('reaction_toetie');
-        }
-      }
-    }
+    playSurprisedReaction();
 
     stockTiesLeft.visible = true;
     stockTiesRight.visible = true;
@@ -287,21 +235,7 @@ function toggleOil() {
     idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
     idleSpeechTimerSet = true;
     speechText.setText(currQuote);
-    if ( broken && desperation < 1300 ) {
-      upper.anims.play('reaction_toerelease_broken');
-    }
-    else if ( desperation < 1300 ) {
-      if (toolReaction) {
-        upper.anims.play('reaction_toerelease');
-      }
-      else if (idleAnimPlaying) {
-        upper.anims.play('toetieTransitionb');
-        upper.anims.chain('reaction_toerelease');
-      }
-      else {
-        upper.anims.play('reaction_toerelease');
-      }
-    }
+    playRelievedReaction()
 
     if (toetied) {
       leftFoot.setTexture('leftFootTied');
@@ -320,26 +254,7 @@ function toggleOil() {
     idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
     idleSpeechTimerSet = true;
     speechText.setText(currQuote);
-    if ( broken && desperation < 1300 ) {
-      upper.anims.play('reaction_toetie_broken');
-    }
-    else if( desperation < 1300 ) {
-      if (wasMassaged && (pleasure > 1000)) {
-        upper.anims.play('reaction_toetie_b');
-      }
-      else {
-        if (toolReaction) {
-          upper.anims.play('reaction_toetie');
-        }
-        else if (idleAnimPlaying) {
-          upper.anims.play('toetieTransition');
-          upper.anims.chain('reaction_toetie');
-        }
-        else {
-          upper.anims.play('reaction_toetie');
-        }
-      }
-    }
+    playSurprisedReaction();
 
     if (toetied) {
       leftFoot.setTexture('leftFootTiedOiled');
@@ -413,5 +328,48 @@ function toggleSpeech() {
   }
   else { 
     $('#speechButton .modeText').html('Speech:&nbsp&nbspOff');
+  }
+}
+
+function playSurprisedReaction() {
+  if ( broken && desperation < 1300 ) {
+    playReactionExpression('kuri_base', 'surprised_broken_eyes', 'reaction_surprised_mouth');
+  }
+  else if( desperation < 1300 ) {
+    if (wasMassaged && (pleasure > 1000)) {
+      playReactionExpression('kuri_base', 'surprised_blush_eyes', 'reaction_surprised_mouth');
+    }
+    else {
+      if (toolReaction) {
+        playReactionExpression('kuri_base', 'surprised_eyes', 'reaction_surprised_mouth');
+      }
+      else if (idleAnimPlaying) {
+        //upper.anims.play('toetieTransition');
+        //upper.anims.chain('reaction_toetie');
+        playReactionExpression('kuri_base', 'surprised_eyes', 'reaction_surprised_mouth');
+      }
+      else {
+        playReactionExpression('kuri_base', 'surprised_eyes', 'reaction_surprised_mouth');
+      }
+    }
+  }
+}
+
+function playRelievedReaction() {
+  if ( broken && desperation < 1300 ) {
+    playReactionExpression('kuri_base', 'talking4-1_eyes', 'reaction_relieved_mouth');
+  }
+  else if ( desperation < 1300 ) {
+    if (toolReaction) {
+      playReactionExpression('kuri_base', 'talking1c-1_eyes', 'reaction_relieved_mouth');
+    }
+    else if (idleAnimPlaying) {
+      //upper.anims.play('toetieTransitionb');
+      //upper.anims.chain('reaction_toerelease');
+      playReactionExpression('kuri_base', 'talking1c-1_eyes', 'reaction_relieved_mouth');
+    }
+    else {
+      playReactionExpression('kuri_base', 'talking1c-1_eyes', 'reaction_relieved_mouth');
+    }
   }
 }

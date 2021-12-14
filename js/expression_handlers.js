@@ -28,6 +28,12 @@ function playTalkingExpression(talkingLevel, talkingVariant, completeCallback) {
         .on('animationcomplete', completeCallback);
 }
 
+function playReactionExpression(baseImage, eyesImage, mouthAnim) {
+    mouth.anims.play(mouthAnim);
+    upper.setTexture(baseImage);
+    eyes.setTexture(eyesImage);
+}
+
 function removeFaceAnims() {
     upper.anims.remove();
     nose.anims.remove();
