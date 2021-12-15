@@ -56,12 +56,10 @@ function preload ()
   this.load.spritesheet('betweenTransition3b', 'assets/kuri/transition/betweenTransition3b.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laughTransition1f', 'assets/kuri/transition/laughTransition1f.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laughTransition1b', 'assets/kuri/transition/laughTransition1b.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laughTransition1br', 'assets/kuri/transition/laughTransition1br.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laughTransition1-broken', 'assets/kuri/transition/laughTransition1-broken.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laughTransition1b-broken', 'assets/kuri/transition/laughTransition1b-broken.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laughTransition4b', 'assets/kuri/transition/laughTransition4b.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('toetieTransition', 'assets/kuri/transition/toetieTransition.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laughTransition1t', 'assets/kuri/transition/laughTransition1t.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laughTransition2t', 'assets/kuri/transition/laughTransition2t.png', {frameWidth: 490, frameHeight: 760});
 
   this.load.image('brush', 'assets/tools/brush.png');
@@ -79,11 +77,14 @@ function create ()
   mouth = this.add.sprite(0, -8, 'idle1_mouth').setScale(0.735);
   eyes = this.add.sprite(0, -8, 'idle1_eyes').setScale(0.735);
   nose = this.add.sprite(0, -8, 'kuri_nose').setScale(0.735);
+  annoyed = this.add.sprite(-60, -100, 'annoyed').setScale(0.735);
 
   upperContainer.add(upper);
   upperContainer.add(mouth);
   upperContainer.add(eyes);
   upperContainer.add(nose);
+  upperContainer.add(annoyed);
+  annoyed.visible = false;
 
   textbox = this.add.image(555, 40, 'textbox');
   textboxTriangle = this.add.image(555, 76.5, 'textboxtriangle').setScale(.75);
@@ -248,7 +249,7 @@ function create ()
   //Alternating timers to set idle speech text every 7 seconds
   //Will get appropriate text depending on maxDesperation and whether Kuri was massaged for long enough
   currQuote = getRandomText(starttext);
-  playTalkingExpression(1, Phaser.Math.Between(1,3), () => setStaticExpression('idle1_eyes', 'idle1_mouth'));
+  playTalkingExpression(1, Phaser.Math.Between(1,3));
   idleSpeechTimerParameters1 = {
     delay: 3000,
     callback: function() {
@@ -267,29 +268,29 @@ function create ()
       if (broken) {
         currQuote = getRandomText(idletext4);
         if ( !breatheAnimPlaying )
-          playTalkingExpression(4, Phaser.Math.Between(1,3), () => setStaticExpression('idle4_eyes', 'idle1_mouth'));
+          playTalkingExpression(4, Phaser.Math.Between(1,3));
       }
       else if (maxDesperation < 1500) {
         if (pleasure > 1000) {
           currQuote = getRandomText(massageidletext);
           if ( !breatheAnimPlaying )
-            playTalkingExpression('1c', Phaser.Math.Between(1,3), () => setStaticExpression('idle1c_eyes', 'idle1c_mouth'));
+            playTalkingExpression('1c', Phaser.Math.Between(1,3));
         }
         else {
           currQuote = getRandomText(idletext1);
           if ( !breatheAnimPlaying )
-            playTalkingExpression(1, Phaser.Math.Between(1,3), () => setStaticExpression('idle1_eyes', 'idle1_mouth'));
+            playTalkingExpression(1, Phaser.Math.Between(1,3));
         }
       }
       else if (maxDesperation < 3200) {
         currQuote = getRandomText(idletext2);
         if ( !breatheAnimPlaying )
-          playTalkingExpression(2, Phaser.Math.Between(1,3), () => setStaticExpression('idle2_eyes', 'idle1_mouth'));
+          playTalkingExpression(2, Phaser.Math.Between(1,3));
       }
       else {
         currQuote = getRandomText(idletext3);
         if ( !breatheAnimPlaying )
-          playTalkingExpression(3, Phaser.Math.Between(1,3), () => setStaticExpression('idle3_eyes', 'idle1_mouth'));
+          playTalkingExpression(3, Phaser.Math.Between(1,3));
       }
       idleAnimPlaying = false;
       idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);

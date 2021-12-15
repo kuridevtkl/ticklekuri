@@ -1,132 +1,133 @@
 //Feet sprite declaration and rotate point
-var leftFoot;
-var rightFoot;
-var leftCenter = {x: 410, y: 650};
-var rightCenter = {x: 710, y: 650};
-var stockTiesLeft;
-var stockTiesRight;
+let leftFoot;
+let rightFoot;
+let leftCenter = {x: 410, y: 650};
+let rightCenter = {x: 710, y: 650};
+let stockTiesLeft;
+let stockTiesRight;
 
 //Upperbody sprite declaration and rotate point
-var upper;
-var mouth;
-var eyes;
-var nose;
-var upperContainer;
-var upperCenter = {x: 560, y: 475};
-var idleUpperSet = true;
-var canBlink = false;
-var idleAnimPlaying = false;
-var teaseAnimPlaying = false;
-var willBreatheTransition = false;
-var wasTired = false;
-var toolReaction = false;
+let upper;
+let mouth;
+let eyes;
+let nose;
+let annoyed;
+let upperContainer;
+let upperCenter = {x: 560, y: 475};
+let idleUpperSet = true;
+let canBlink = false;
+let idleAnimPlaying = false;
+let teaseAnimPlaying = false;
+let willBreatheTransition = false;
+let wasTired = false;
+let toolReaction = false;
 
 //Mode conditional
-var mode = 'tickle';
-var tool = 'hands';
-var selectedTool = 'hands';
-var toetied = false;
-var oiled = false;
-var toggleButton;
-var wasMassaged = false;
-var wasTeased = false;
-var textSet = false;
-var tickleState1 = false;
-var tickleState2 = false;
-var tickleState3 = false;
-var broken = false;
+let mode = 'tickle';
+let tool = 'hands';
+let selectedTool = 'hands';
+let toetied = false;
+let oiled = false;
+let toggleButton;
+let wasMassaged = false;
+let wasTeased = false;
+let textSet = false;
+let tickleState1 = false;
+let tickleState2 = false;
+let tickleState3 = false;
+let broken = false;
 
 //Tickling event conditionals
-var leftTickled = false;
-var rightTickled = false;
-var givenBreak = true;
-var footAnimPlaying = false;
-var breatheAnimPlaying = false;
-var laughAnimPlaying = false;
-var breakTimer;
+let leftTickled = false;
+let rightTickled = false;
+let givenBreak = true;
+let footAnimPlaying = false;
+let breatheAnimPlaying = false;
+let laughAnimPlaying = false;
+let breakTimer;
 
 //Tickled feet movement conditionals and timer
-var footRotationDirection = {bool: true};
-var footCollided = {bool: false};
-var footRotateTimer;
-var collideTimer;
-var holdTimer;
+let footRotationDirection = {bool: true};
+let footCollided = {bool: false};
+let footRotateTimer;
+let collideTimer;
+let holdTimer;
 
 //Reaction timer and conditionals
-var reactionTimer;
-var teaseTimer;
-var breatheTimer;
-var teaseTimerSet = true;
-var reactionTimerSet = true;
+let reactionTimer;
+let teaseTimer;
+let breatheTimer;
+let teaseTimerSet = true;
+let reactionTimerSet = true;
 
 //Idle feet movement and breathing timer
-var idleTimer;
-var idleDirectionTimer;
-var leftFootIdleDirection = {bool: true};
-var rightFootIdleDirection = {bool: false};
-var idleDirection = {bool: true};
-var idleCollided = {bool: false};
-var currAngle;
-var still = false;
+let idleTimer;
+let idleDirectionTimer;
+let leftFootIdleDirection = {bool: true};
+let rightFootIdleDirection = {bool: false};
+let idleDirection = {bool: true};
+let idleCollided = {bool: false};
+let currAngle;
+let still = false;
 
 //Upperbody movement conditionals and timer
-var shakeDirection = {bool: true};
-var shakeCollided = {bool: false};
-var shakeTimer;
-var shakeCollideTimer;
+let shakeDirection = {bool: true};
+let shakeCollided = {bool: false};
+let shakeTimer;
+let shakeCollideTimer;
 
 //Speech text
-var speech;
-var idleSpeechTimer;
-var idleSpeechTimerSet = true;
-var idleSpeechTimerParameters1;
-var idleSpeechTimerParameters2;
-var currQuote;
-var speechPause = false;
-var textbox;
-var textboxTriangle;
-var laughTimer;
-var laughTimerSet = false;
-var laughTimerParameters;
-var currLaugh;
-var currBreathe;
+let speech;
+let idleSpeechTimer;
+let idleSpeechTimerSet = true;
+let idleSpeechTimerParameters1;
+let idleSpeechTimerParameters2;
+let currQuote;
+let speechPause = false;
+let textbox;
+let textboxTriangle;
+let laughTimer;
+let laughTimerSet = false;
+let laughTimerParameters;
+let currLaugh;
+let currBreathe;
 
-//Variables to store speech arrays
-var laughtext1;
-var laughtext2;
-var laughtext3;
-var laughtext4;
-var massagetext;
-var reactiontext1;
-var reactiontext2;
-var reactiontext3;
-var reactiontext4;
-var calmreactiontext1;
-var massagereactiontext;
-var massagereactiontext2;
-var massagereactiontext3;
-var teasetext;
-var teasetext2;
-var teasetext3;
-var massageteasetext;
-var tiredtext;
-var tiredtext2;
-var idletext1;
-var idletext2;
-var idletext3;
-var idletext4;
-var massageidletext;
-var starttext;
-var toetiedtext;
+//letiables to store speech arrays
+let laughtext1;
+let laughtext2;
+let laughtext3;
+let laughtext4;
+let massagetext;
+let reactiontext1;
+let reactiontext2;
+let reactiontext3;
+let reactiontext4;
+let calmreactiontext1;
+let massagereactiontext;
+let massagereactiontext2;
+let massagereactiontext3;
+let teasetext;
+let teasetext2;
+let teasetext3;
+let massageteasetext;
+let tiredtext;
+let tiredtext2;
+let idletext1;
+let idletext2;
+let idletext3;
+let idletext4;
+let massageidletext;
+let starttext;
+let toetiedtext;
 
 //Desperation and pleasure score
-var desperation = 0;
-var pleasure = 0;
-var maxDesperation = 0;
-var minDesperation = 0;
+let desperation = 0;
+let pleasure = 0;
+let maxDesperation = 0;
+let minDesperation = 0;
 
 //Mouse coordinates
-var x1, y1, x2, y2, dx, dy;
+let x1, y1, x2, y2, dx, dy;
 
-var screenHeight = window.screen.height;
-var screenWidth = window.screen.width;
+let screenHeight = window.screen.height;
+let screenWidth = window.screen.width;

@@ -304,9 +304,11 @@ function tickleUpdate() {
                     .on("animationcomplete", () => {setStaticExpression("idle1c_eyes", "idle1c_mouth")});
               }
               else if (tool === 'feather') {
+                /*
                 upper.anims.playReverse('laughTransition1f');
                 upper.anims.chain('reaction4o')
                   .on("animationcomplete", () => {setStaticExpression("idle1c_eyes", "idle1c_mouth")});
+                */
               }
               else {
                 upper.anims.play('reaction4b');
@@ -322,10 +324,12 @@ function tickleUpdate() {
                   .on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
               }
               else if (tool === 'feather') {
+                /*
                 upper.anims.play('teaseTransition1f');
                 upper.anims.chain('reaction1c');
                 upper.anims.chain('reaction1o')
                   .on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
+                  */
               }
               else {
                 if (wasTired) {
@@ -372,10 +376,12 @@ function tickleUpdate() {
                 .on("animationcomplete", () => {setStaticExpression("idle2_eyes", "idle1_mouth")});
             }
             else if (tool === 'feather') {
+              /*
               upper.anims.play('teaseTransition1f');
               upper.anims.chain('reaction2c');
               upper.anims.chain('reaction2o')
                 .on("animationcomplete", () => {setStaticExpression("idle2_eyes", "idle1_mouth")});
+              */
             }
             else {
               if (wasTired) {
@@ -415,9 +421,11 @@ function tickleUpdate() {
               upper.anims.chain('reaction3o').on("animationcomplete", () => {setStaticExpression("idle3_eyes", "idle1_mouth")});
             }
             else if (tool === 'feather') {
+              /*
               upper.anims.play('teaseTransition1f');
               upper.anims.chain('reaction3c');
               upper.anims.chain('reaction3o').on("animationcomplete", () => {setStaticExpression("idle3_eyes", "idle1_mouth")});
+              */
             }
             else {
               if (wasTired) {

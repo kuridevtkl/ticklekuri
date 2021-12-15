@@ -332,24 +332,25 @@ function toggleSpeech() {
 }
 
 function playSurprisedReaction() {
+  let idleSprites = getIdleSprites();
   if ( broken && desperation < 1300 ) {
-    playReactionExpression('kuri_base', 'surprised_broken_eyes', 'reaction_surprised_mouth');
+    playReactionExpression('surprised_broken_eyes', 'reaction_surprised_mouth');
   }
   else if( desperation < 1300 ) {
     if (wasMassaged && (pleasure > 1000)) {
-      playReactionExpression('kuri_base', 'surprised_blush_eyes', 'reaction_surprised_mouth');
+      playReactionExpression('surprised_blush_eyes', 'reaction_surprised_mouth');
     }
     else {
       if (toolReaction) {
-        playReactionExpression('kuri_base', 'surprised_eyes', 'reaction_surprised_mouth');
+        playReactionExpression('surprised_eyes', 'reaction_surprised_mouth');
       }
       else if (idleAnimPlaying) {
         //upper.anims.play('toetieTransition');
         //upper.anims.chain('reaction_toetie');
-        playReactionExpression('kuri_base', 'surprised_eyes', 'reaction_surprised_mouth');
+        playReactionExpression('surprised_eyes', 'reaction_surprised_mouth');
       }
       else {
-        playReactionExpression('kuri_base', 'surprised_eyes', 'reaction_surprised_mouth');
+        playReactionExpression('surprised_eyes', 'reaction_surprised_mouth');
       }
     }
   }
@@ -357,19 +358,19 @@ function playSurprisedReaction() {
 
 function playRelievedReaction() {
   if ( broken && desperation < 1300 ) {
-    playReactionExpression('kuri_base', 'talking4-1_eyes', 'reaction_relieved_mouth');
+    playReactionExpression('talking4-1_eyes', 'reaction_relieved_mouth');
   }
   else if ( desperation < 1300 ) {
     if (toolReaction) {
-      playReactionExpression('kuri_base', 'talking1c-1_eyes', 'reaction_relieved_mouth');
+      playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');
     }
     else if (idleAnimPlaying) {
       //upper.anims.play('toetieTransitionb');
       //upper.anims.chain('reaction_toerelease');
-      playReactionExpression('kuri_base', 'talking1c-1_eyes', 'reaction_relieved_mouth');
+      playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');
     }
     else {
-      playReactionExpression('kuri_base', 'talking1c-1_eyes', 'reaction_relieved_mouth');
+      playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');
     }
   }
 }

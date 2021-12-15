@@ -7,6 +7,7 @@ function createAnimations(game) {
   createBlinkingAnims(game);
   createTalkingAnims(game);
   createBreatheAnims(game);
+  createTransitionAnims(game);
   createReactionAnims(game);
 
   game.anims.create({
@@ -43,15 +44,6 @@ function createAnimations(game) {
       end: 2,
     }),
     frameRate: 35,
-  });
-
-  game.anims.create({
-    key: "teaseTransition1f",
-    frames: game.anims.generateFrameNumbers("teaseTransition1f", {
-      start: 0,
-      end: 0,
-    }),
-    frameRate: 40,
   });
 
   game.anims.create({
@@ -163,21 +155,6 @@ function createAnimations(game) {
   });
 
   game.anims.create({
-    key: "laughTransition1",
-    frames: game.anims.generateFrameNumbers("blink2", { start: 1, end: 2 }),
-    frameRate: 40,
-  });
-
-  game.anims.create({
-    key: "laughTransition1f",
-    frames: game.anims.generateFrameNumbers("laughTransition1f", {
-      start: 0,
-      end: 2,
-    }),
-    frameRate: 40,
-  });
-
-  game.anims.create({
     key: "laughTransition1b",
     frames: game.anims.generateFrameNumbers("laughTransition1b", {
       start: 0,
@@ -205,28 +182,10 @@ function createAnimations(game) {
   });
 
   game.anims.create({
-    key: "laughTransition1br",
-    frames: game.anims.generateFrameNumbers("laughTransition1br", {
-      start: 0,
-      end: 1,
-    }),
-    frameRate: 40,
-  });
-
-  game.anims.create({
     key: "laughTransition4b",
     frames: game.anims.generateFrameNumbers("laughTransition4b", {
       start: 0,
       end: 0,
-    }),
-    frameRate: 40,
-  });
-
-  game.anims.create({
-    key: "laughTransition1t",
-    frames: game.anims.generateFrameNumbers("laughTransition1t", {
-      start: 0,
-      end: 1,
     }),
     frameRate: 40,
   });
@@ -1229,6 +1188,38 @@ function createBreatheAnims(game) {
     frames: game.anims.generateFrameNumbers("tired3_mouth", { frames: defaultFrames }),
     frameRate: 18,
     repeat: -1,
+  });
+}
+
+function createTransitionAnims(game) {
+  game.anims.create({
+    key: "tease1f_transition",
+    frames: game.anims.generateFrameNumbers("tease1f_transition", { start: 0, end: 0 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughing1_transition",
+    frames: game.anims.generateFrameNumbers("blink2", { start: 1, end: 2 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughing1b_transition",
+    frames: game.anims.generateFrameNumbers("laugh1b_transition", { start: 0, end: 1 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughing1f_transition",
+    frames: game.anims.generateFrameNumbers("laugh1f_transition", { start: 0, end: 2 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "laughing1t_transition",
+    frames: game.anims.generateFrameNumbers("laugh1t_transition", { start: 0, end: 1 }),
+    frameRate: 40,
   });
 }
 

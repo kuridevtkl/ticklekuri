@@ -14,24 +14,42 @@ function playFullExpression(eyesAnim, mouthAnim, speed) {
     mouth.anims.play(mouthAnim);
 }
 
+function playChainedExpression(eyesTransition, eyesAnim, mouthAnim, speed) {
+    const upperAnim = 'upper_' + speed;
+    const noseAnim = 'nose_' + speed;
+    eyes.anims.play(eyesTransition).on('animationcomplete', () => {
+        upper.anims.play(upperAnim);
+        nose.anims.play(noseAnim);
+        mouth.anims.play(mouthAnim);
+        eyes.anims.play(eyesAnim);
+        eyes.removeListener('animationcomplete');
+    });
+}
+
 function playEyesExpression(eyesAnim) {
     eyes.anims.play(eyesAnim);
 }
 
-function playTalkingExpression(talkingLevel, talkingVariant, completeCallback) {
+function playTalkingExpression(talkingLevel, talkingVariant) {
+    const idleSprites = getIdleSprites();
     const eyesImage = 'talking' + talkingLevel + '-' + talkingVariant + '_eyes';
     const mouthAnim = 'talking' + talkingLevel + '-' + talkingVariant + '_mouth';
 
     eyes.anims.remove();
     eyes.setTexture(eyesImage);
-    mouth.anims.play(mouthAnim) 
-        .on('animationcomplete', completeCallback);
+    mouth.anims.play(mouthAnim).on('animationcomplete', () => {
+        setStaticExpression(idleSprites[0], idleSprites[1]);
+        mouth.removeListener('animationcomplete');
+    });
 }
 
-function playReactionExpression(baseImage, eyesImage, mouthAnim) {
-    mouth.anims.play(mouthAnim);
-    upper.setTexture(baseImage);
+function playReactionExpression(eyesImage, mouthAnim) {
+    const idleSprites = getIdleSprites();
     eyes.setTexture(eyesImage);
+    mouth.anims.play(mouthAnim).on('animationcomplete', () => {
+        setStaticExpression(idleSprites[0], idleSprites[1]);
+        mouth.removeListener('animationcomplete');
+    });
 }
 
 function removeFaceAnims() {
@@ -40,3 +58,21 @@ function removeFaceAnims() {
     eyes.anims.remove();
     mouth.anims.remove();
 }
+
+function getIdleSprites() {
+    if (broken) {
+      return ['idle4_eyes', 'idle4_mouth'];
+    }
+    else if (pleasure > 1000) {
+      return ['idle1c_eyes', 'idle1c_mouth'];
+    }
+    else if (maxDesperation < 1500) {
+      return ['idle1_eyes', 'idle1_mouth'];
+    }
+    else if (maxDepseration < 3200) {
+      return ['idle2_eyes', 'idle2_mouth'];
+    }
+    else {
+      return ['idle3_eyes', 'idle3_mouth'];
+    }
+  }
