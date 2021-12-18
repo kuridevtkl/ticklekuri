@@ -260,13 +260,11 @@ function tickleUpdate() {
         if ( !breatheAnimPlaying ) {
           removeFaceAnims();
           if ( willBreatheTransition || tool === 'hands' || tool === 'feather') {
-            //upper.anims.play('breatheTransition1');
-            playFullExpression('tired1_eyes', 'tired1_mouth', 10);
+            playChainedExpression('breathe1_transition', 'tired1_eyes', 'tired1_mouth', 10);
             willBreatheTransition = false;
           }
           else {
-            //upper.anims.play('breatheTransition1b');
-            playFullExpression('tired1_eyes', 'tired1_mouth', 10);
+            playChainedExpression('breathe1b_transition', 'tired1_eyes', 'tired1_mouth', 10);
           }
           breatheAnimPlaying = true;
         }
@@ -318,10 +316,12 @@ function tickleUpdate() {
             }
             else {
               if (tool === 'brush' || tool === "toothbrush") {
+                /*
                 upper.anims.play('laughTransition1b');
                 upper.anims.chain('reaction1c');
                 upper.anims.chain('reaction1o')
                   .on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
+                  */
               }
               else if (tool === 'feather') {
                 /*
@@ -333,10 +333,12 @@ function tickleUpdate() {
               }
               else {
                 if (wasTired) {
+                  /*
                   upper.anims.play('laughTransition1b');
                   upper.anims.chain('reaction1c');
                   upper.anims.chain('reaction1o')
                     .on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
+                    */
                 }
                 else {
                   upper.anims.play('reaction1c');
@@ -370,10 +372,12 @@ function tickleUpdate() {
         else if (maxDesperation < 3200)  {
           if (!idleAnimPlaying && !idleUpperSet) {
             if (tool === 'brush' || tool === 'toothbrush') {
+              /*
               upper.anims.play('laughTransition1b');
               upper.anims.chain('reaction2c');
               upper.anims.chain('reaction2o')
                 .on("animationcomplete", () => {setStaticExpression("idle2_eyes", "idle1_mouth")});
+                */
             }
             else if (tool === 'feather') {
               /*
@@ -385,10 +389,12 @@ function tickleUpdate() {
             }
             else {
               if (wasTired) {
+                /*
                 upper.anims.play('laughTransition1b');
                 upper.anims.chain('reaction2c');
                 upper.anims.chain('reaction2o')
                   .on("animationcomplete", () => {setStaticExpression("idle2_eyes", "idle1_mouth")});
+                  */
               }
               else {
                 upper.anims.play('reaction2c');
@@ -416,9 +422,11 @@ function tickleUpdate() {
         else {
           if (!idleAnimPlaying && !idleUpperSet) {
             if (tool === 'brush' || tool == 'toothbrush') {
+              /*
               upper.anims.play('laughTransition1b');
               upper.anims.chain('reaction3c');
               upper.anims.chain('reaction3o').on("animationcomplete", () => {setStaticExpression("idle3_eyes", "idle1_mouth")});
+              */
             }
             else if (tool === 'feather') {
               /*
@@ -429,9 +437,11 @@ function tickleUpdate() {
             }
             else {
               if (wasTired) {
+                /*
                 upper.anims.play('laughTransition1b');
                 upper.anims.chain('reaction3c');
                 upper.anims.chain('reaction3o').on("animationcomplete", () => {setStaticExpression("idle3_eyes", "idle1_mouth")});
+                */
               }
               else {
                 upper.anims.play('reaction3c');
