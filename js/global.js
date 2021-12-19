@@ -16,7 +16,7 @@ let upperContainer;
 let upperCenter = {x: 560, y: 475};
 let idleUpperSet = true;
 let canBlink = false;
-let idleAnimPlaying = false;
+let idleAnimPlaying = true;
 let teaseAnimPlaying = false;
 let willBreatheTransition = false;
 let wasTired = false;

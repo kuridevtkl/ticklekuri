@@ -318,38 +318,17 @@ function tickleUpdate() {
               }
             }
             else {
-              if (tool === 'brush' || tool === "toothbrush") {
-                /*
-                upper.anims.play('laughTransition1b');
-                upper.anims.chain('reaction1c');
-                upper.anims.chain('reaction1o')
-                  .on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
-                  */
+              if (wasTired) {
+                playReactionChainedBoth('reaction_close_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
+              }
+              else if (tool === 'brush' || tool === "toothbrush") {
+                playReactionChainedBoth('reaction_close_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
               }
               else if (tool === 'feather') {
-                /*
-                upper.anims.play('teaseTransition1f');
-                upper.anims.chain('reaction1c');
-                upper.anims.chain('reaction1o')
-                  .on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
-                  */
+                playReactionChainedBoth('tease1f_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
               }
               else {
-                if (wasTired) {
-                  /*
-                  upper.anims.play('laughTransition1b');
-                  upper.anims.chain('reaction1c');
-                  upper.anims.chain('reaction1o')
-                    .on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
-                    */
-                }
-                else {
-                  /*
-                  upper.anims.play('reaction1c');
-                  upper.anims.chain('reaction1o')
-                    .on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
-                  */
-                }
+                playReactionChainedEnd('reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
               }
             }
             idleUpperSet = true;

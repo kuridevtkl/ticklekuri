@@ -169,7 +169,7 @@ function create ()
       if (shakeCollided.bool) {
         shakeCollideTimer = this.time.addEvent({
           delay: 2000,
-          callback: function(){shakeCollided.bool = false;},
+          callback: function() {shakeCollided.bool = false;},
           callbackScope: this
         });
       }
@@ -205,6 +205,7 @@ function create ()
   //Will get appropriate text depending on maxDesperation and whether Kuri was massaged for long enough
   currQuote = getRandomText(starttext);
   playTalkingExpression(1, Phaser.Math.Between(1,3));
+  idleAnimPlaying = false;
   idleSpeechTimerParameters1 = {
     delay: 3000,
     callback: function() {
@@ -247,7 +248,6 @@ function create ()
         if ( !breatheAnimPlaying )
           playTalkingExpression(3, Phaser.Math.Between(1,3));
       }
-      idleAnimPlaying = false;
       idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
     },
     callbackScope: this
@@ -301,17 +301,7 @@ function create ()
     align: 'center',
     wordWrap: { width: 475, useAdvancedWrap: true }
   });
-
-  upper.on('animationcomplete', function() {
-    idleAnimPlaying = false;
-    toolReaction = false;
-  });
-
-  upper.on('animationstart', function() {
-    idleAnimPlaying = true;
-  });
-
-
+  
   //Add pointer event handlers to feet
   leftFoot.on('pointerover', function() {
     leftTickled = true;

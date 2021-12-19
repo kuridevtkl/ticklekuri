@@ -344,8 +344,7 @@ function playSurprisedReaction() {
         playReactionExpression('surprised_eyes', 'reaction_surprised_mouth');
       }
       else if (idleAnimPlaying) {
-        console.log('bruh');
-        playChainedReactionExpression('toetie_transition', 'surprised_eyes', 'reaction_surprised_mouth');
+        playReactionChainedStart('toetie_transition', 'surprised_eyes', 'reaction_surprised_mouth');
       }
       else {
         playReactionExpression('surprised_eyes', 'reaction_surprised_mouth');
@@ -363,7 +362,7 @@ function playRelievedReaction() {
       playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');
     }
     else if (idleAnimPlaying) {
-      playChainedReactionExpression('blush_toetie_transition', 'talking1c-1_eyes', 'reaction_relieved_mouth');
+      playReactionChainedStart('blush_toetie_transition', 'talking1c-1_eyes', 'reaction_relieved_mouth');
     }
     else {
       playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');

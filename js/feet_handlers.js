@@ -213,7 +213,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     tickleState1 = true;
     if(!laughAnimPlaying) {
       if (tool === 'hands') {
-        if (idleAnimPlaying || wasTeased) {
+        if (wasTeased) {
           playFullExpression('laughing1_eyes', 'laughing1_mouth', 16);
         }
         else {
