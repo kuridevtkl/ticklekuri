@@ -38,18 +38,8 @@ function preload ()
   this.load.spritesheet('reaction5_transition_s', 'assets/kuri/speech/reaction4_transition_start.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('reaction5_transition_e', 'assets/kuri/speech/reaction4_transition_end.png', {frameWidth: 490, frameHeight: 760});
 
-  this.load.spritesheet('breatheTransition2', 'assets/kuri/transition/breatheTransition2.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('breatheTransition4t', 'assets/kuri/transition/breatheTransition4t.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('breatheTransition4f', 'assets/kuri/transition/breatheTransition4f.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('teaseTransition4b', 'assets/kuri/transition/teaseTransition4b.png', {frameWidth: 490, frameHeight: 760});
-
   this.load.spritesheet('betweenTransition1c', 'assets/kuri/transition/betweenTransition1c.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('betweenTransition3t', 'assets/kuri/transition/betweenTransition3t.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('betweenTransition3b', 'assets/kuri/transition/betweenTransition3b.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laughTransition1f', 'assets/kuri/transition/laughTransition1f.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laughTransition1-broken', 'assets/kuri/transition/laughTransition1-broken.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laughTransition1b-broken', 'assets/kuri/transition/laughTransition1b-broken.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('laughTransition4b', 'assets/kuri/transition/laughTransition4b.png', {frameWidth: 490, frameHeight: 760});
   this.load.spritesheet('toetieTransition', 'assets/kuri/transition/toetieTransition.png', {frameWidth: 490, frameHeight: 760});
 

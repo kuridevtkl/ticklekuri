@@ -172,6 +172,7 @@ function loadTransitions(game) {
     game.load.spritesheet('tease2_transition', 'assets/kuri/transition/tease2_transition.png', {frameWidth: 200, frameHeight: 200});
     game.load.spritesheet('tease2f_transition', 'assets/kuri/transition/tease2f_transition.png', {frameWidth: 200, frameHeight: 200});
     game.load.spritesheet('tease2b_transition', 'assets/kuri/transition/tease2b_transition.png', {frameWidth: 200, frameHeight: 200});
+    game.load.spritesheet('tease4b_transition', 'assets/kuri/transition/tease4b_transition.png', {frameWidth: 200, frameHeight: 200});
 
     game.load.spritesheet('laugh1b_transition', 'assets/kuri/transition/laugh1b_transition.png', {frameWidth: 200, frameHeight: 200});
     game.load.spritesheet('laugh1f_transition', 'assets/kuri/transition/laugh1f_transition.png', {frameWidth: 200, frameHeight: 200});
@@ -180,6 +181,12 @@ function loadTransitions(game) {
 
     game.load.spritesheet('breathe1_transition', 'assets/kuri/transition/breathe1_transition.png', {frameWidth: 200, frameHeight: 200});
     game.load.spritesheet('breathe1b_transition', 'assets/kuri/transition/breathe1b_transition.png', {frameWidth: 200, frameHeight: 200});
+    game.load.spritesheet('breathe2_transition', 'assets/kuri/transition/breathe2_transition.png', {frameWidth: 200, frameHeight: 200});
+    game.load.spritesheet('breathe4f_transition', 'assets/kuri/transition/breathe4f_transition.png', {frameWidth: 200, frameHeight: 200});
+
+    game.load.spritesheet('between3t_transition', 'assets/kuri/transition/between3t_transition.png', {frameWidth: 200, frameHeight: 200});
+
+    game.load.spritesheet('broken1b_transition', 'assets/kuri/transition/broken1b_transition.png', {frameWidth: 200, frameHeight: 200});
 }
 
 function loadText(game) {

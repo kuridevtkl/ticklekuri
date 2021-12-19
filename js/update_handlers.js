@@ -177,12 +177,10 @@ function tickleUpdate() {
         }
         if (!breatheAnimPlaying) {
           if ( tool === 'toothbrush') {
-            //upper.anims.play('breatheTransition4t');
-            playFullExpression('tired3_eyes', 'tired3_mouth', 18);
+            playChainedExpression('breathe4t_transition', 'tired3_eyes', 'tired3_mouth', 18);
           }
           else if (tool === 'feather') {
-            //upper.anims.play('breatheTransition4f');
-            playFullExpression('tired3_eyes', 'tired3_mouth', 18);
+            playChainedExpression('breathe4f_transition', 'tired3_eyes', 'tired3_mouth', 18);
           }
           else {
             playFullExpression('tired3_eyes', 'tired3_mouth', 18);
@@ -207,8 +205,7 @@ function tickleUpdate() {
         //Play breathing animation
         if (!breatheAnimPlaying) {
           if ( tool === 'hands' || tool === 'brush' || tool === 'toothbrush') {
-            //upper.anims.play('breatheTransition2');
-            playFullExpression('tired2_eyes', 'tired2_mouth', 14);
+            playChainedExpression('breathe2_transition', 'tired2_eyes', 'tired2_mouth', 14);
           }
           else {
             playFullExpression('tired2_eyes', 'tired2_mouth', 14);
@@ -273,10 +270,12 @@ function tickleUpdate() {
       else {
         if (broken) {
           if (!idleAnimPlaying && !idleUpperSet) {
+            /*
             upper.anims.play('reaction5_ts');
             upper.anims.chain('reaction5o');
             upper.anims.chain('reaction5_te')
               .on("animationcomplete", () => {setStaticExpression("idle4_eyes", "idle1_mouth")});
+            */
             idleUpperSet = true;
             wasTired = false;
           }
@@ -297,9 +296,11 @@ function tickleUpdate() {
           if ( !idleUpperSet && !idleAnimPlaying ) {
             if (pleasure > 1000) {
               if (tool === "brush") {
+                /*
                   upper.anims.play('laughTransition4b');
                   upper.anims.chain('reaction4o')
                     .on("animationcomplete", () => {setStaticExpression("idle1c_eyes", "idle1c_mouth")});
+                */
               }
               else if (tool === 'feather') {
                 /*
@@ -309,9 +310,11 @@ function tickleUpdate() {
                 */
               }
               else {
+                /*
                 upper.anims.play('reaction4b');
                 upper.anims.chain('reaction4o')
                   .on("animationcomplete", () => {setStaticExpression("idle1c_eyes", "idle1c_mouth")});
+                */
               }
             }
             else {
@@ -341,9 +344,11 @@ function tickleUpdate() {
                     */
                 }
                 else {
+                  /*
                   upper.anims.play('reaction1c');
                   upper.anims.chain('reaction1o')
                     .on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
+                  */
                 }
               }
             }
@@ -397,9 +402,11 @@ function tickleUpdate() {
                   */
               }
               else {
+                /*
                 upper.anims.play('reaction2c');
                 upper.anims.chain('reaction2o')
                   .on("animationcomplete", () => {setStaticExpression("idle2_eyes", "idle1_mouth")});
+                */
               }
             }
             wasTired = false;
@@ -444,8 +451,10 @@ function tickleUpdate() {
                 */
               }
               else {
+                /*
                 upper.anims.play('reaction3c');
                 upper.anims.chain('reaction3o').on("animationcomplete", () => {setStaticExpression("idle3_eyes", "idle1_mouth")});
+                */
               }
             }
             wasTired = false;
@@ -577,14 +586,18 @@ function massageUpdate() {
       if( broken ) {
         if (!idleUpperSet && !idleAnimPlaying) {
           if (pleasure > 1000) {
+            /*
             upper.anims.play('reaction4b');
             upper.anims.chain('reaction4o')
               .on("animationcomplete", () => {setStaticExpression("idle1c_eyes", "idle1c_mouth")});
+            */
           }
           else {
+            /*
             upper.anims.play('betweenTransition1c_s');
             upper.anims.chain('reaction4_broken');
             upper.anims.chain('betweenTransition1c_e').on("animationcomplete", () => {setStaticExpression("idle4_eyes", "idle1_mouth")});
+            */
           }
           idleUpperSet = true;
           idleAnimPlaying = true;
@@ -605,13 +618,17 @@ function massageUpdate() {
       else if( maxDesperation < 1500 ) {
         if (!idleUpperSet && !idleAnimPlaying) {
           if (pleasure > 1000) {
+            /*
             upper.anims.play('reaction4b');
             upper.anims.chain('reaction4o')
               .on("animationcomplete", () => {setStaticExpression("idle1c_eyes", "idle1c_mouth")});
+            */
           }
           else {
+            /*
             upper.anims.play('reaction4b');
             upper.anims.chain('reaction4o').on("animationcomplete", () => {setStaticExpression("idle1_eyes", "idle1_mouth")});
+            */
           }
           idleUpperSet = true;
           idleAnimPlaying = true;
@@ -637,9 +654,11 @@ function massageUpdate() {
       //Idle reaction 2 when maxDesperation > 1500
       else if (maxDesperation < 3200)  {
         if (!idleUpperSet && !idleAnimPlaying) {
+          /*
           upper.anims.play('reaction4b');
           upper.anims.chain('reaction4o')
             .on("animationcomplete", () => {setStaticExpression("idle2_eyes", "idle1_mouth")});
+          */
           idleUpperSet = true;
           idleAnimPlaying = true;
         }
@@ -659,9 +678,11 @@ function massageUpdate() {
       //Idle reaction 3 when maxDesperation > 3200
       else {
         if (!idleUpperSet && !idleAnimPlaying) {
+          /*
           upper.anims.play('reaction4b');
           upper.anims.chain('reaction4o')
             .on("animationcomplete", () => {setStaticExpression("idle3_eyes", "idle1_mouth")});
+          */
           idleUpperSet = true;
           idleAnimPlaying = true;
         }
