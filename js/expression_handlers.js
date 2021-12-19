@@ -57,11 +57,22 @@ function playTalkingExpression(talkingLevel, talkingVariant) {
 
 function playReactionExpression(eyesImage, mouthAnim) {
     const idleSprites = getIdleSprites();
-    eyes.setTexture(eyesImage);
     mouth.anims.play(mouthAnim).on('animationcomplete', () => {
         setStaticExpression(idleSprites[0], idleSprites[1]);
         mouth.removeListener('animationcomplete');
     });
+    eyes.setTexture(eyesImage);
+}
+
+function playChainedReactionExpression(eyesTransition, eyesImage, mouthAnim) {
+  eyes.anims.play(eyesTransition).on('animationcomplete', () => {
+    eyes.removeListener('animationcomplete');
+    eyes.setTexture(eyesImage);
+    mouth.anims.play(mouthAnim).on('animationcomplete', () => {
+      setStaticExpression(idleSprites[0], idleSprites[1]);
+      mouth.removeListener('animationcomplete');
+    });
+  });
 }
 
 function removeFaceAnims() {

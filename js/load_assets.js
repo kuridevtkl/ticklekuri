@@ -13,6 +13,7 @@ function loadAssets(game) {
     loadStatic(game);
     loadFeet(game);
     loadText(game);
+    loadTools(game);
 }
 
 function loadBase(game) {
@@ -254,4 +255,11 @@ function loadText(game) {
     game.load.json('toothbrush_reactiontext2', 'assets/text/toothbrush/reactiontext2.json');
     game.load.json('toothbrush_reactiontext3', 'assets/text/toothbrush/reactiontext3.json');
     game.load.json('toothbrush_reactiontext4', 'assets/text/toothbrush/reactiontext4.json');
+}
+
+function loadTools(game) {
+    game.load.image('brush', 'assets/tools/brush.png');
+    game.load.image('feather', 'assets/tools/feather.png');
+    game.load.image('feather2', 'assets/tools/feather2.png');
+    game.load.spritesheet('toothbrush', 'assets/tools/toothbrush.png', {frameWidth: 85, frameHeight: 225});
 }

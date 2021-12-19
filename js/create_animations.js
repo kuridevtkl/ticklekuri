@@ -37,24 +37,6 @@ function createAnimations(game) {
     }),
     frameRate: 40,
   });
-
-  game.anims.create({
-    key: "toetieTransition",
-    frames: game.anims.generateFrameNumbers("toetieTransition", {
-      start: 0,
-      end: 1,
-    }),
-    frameRate: 40,
-  });
-
-  game.anims.create({
-    key: "toetieTransitionb",
-    frames: game.anims.generateFrameNumbers("toetieTransition", {
-      start: 2,
-      end: 2,
-    }),
-    frameRate: 40,
-  });
 }
 
 function createMoveAnims(game) {
@@ -1146,6 +1128,18 @@ function createTransitionAnims(game) {
 }
 
 function createReactionAnims(game) {
+  game.anims.create({
+    key: "toetie_transition",
+    frames: game.anims.generateFrameNumbers("laugh1b_transition", { start: 0, end: 1 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "blush_toetie_transition",
+    frames: game.anims.generateFrameNumbers("breathe1_transition", { start: 1, end: 1 }),
+    frameRate: 40,
+  });
+
   game.anims.create({
     key: "reaction_surprised_mouth",
     frames: game.anims.generateFrameNumbers("talking2_mouth", { frames: [2, 3, 1, 4, 0]}),

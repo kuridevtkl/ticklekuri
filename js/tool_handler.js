@@ -332,7 +332,6 @@ function toggleSpeech() {
 }
 
 function playSurprisedReaction() {
-  let idleSprites = getIdleSprites();
   if ( broken && desperation < 1300 ) {
     playReactionExpression('surprised_broken_eyes', 'reaction_surprised_mouth');
   }
@@ -345,9 +344,8 @@ function playSurprisedReaction() {
         playReactionExpression('surprised_eyes', 'reaction_surprised_mouth');
       }
       else if (idleAnimPlaying) {
-        //upper.anims.play('toetieTransition');
-        //upper.anims.chain('reaction_toetie');
-        playReactionExpression('surprised_eyes', 'reaction_surprised_mouth');
+        console.log('bruh');
+        playChainedReactionExpression('toetie_transition', 'surprised_eyes', 'reaction_surprised_mouth');
       }
       else {
         playReactionExpression('surprised_eyes', 'reaction_surprised_mouth');
@@ -365,9 +363,7 @@ function playRelievedReaction() {
       playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');
     }
     else if (idleAnimPlaying) {
-      //upper.anims.play('toetieTransitionb');
-      //upper.anims.chain('reaction_toerelease');
-      playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');
+      playChainedReactionExpression('blush_toetie_transition', 'talking1c-1_eyes', 'reaction_relieved_mouth');
     }
     else {
       playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');

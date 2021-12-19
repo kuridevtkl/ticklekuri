@@ -21,32 +21,6 @@ function preload ()
   });
 
   loadAssets(this);
-
-  //Talking assets
-  this.load.spritesheet('reaction1c', 'assets/kuri/speech/reaction1_closed.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('reaction1o', 'assets/kuri/speech/reaction1_open.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('reaction2c', 'assets/kuri/speech/reaction2_closed.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('reaction2o', 'assets/kuri/speech/reaction2_open.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('reaction3c', 'assets/kuri/speech/reaction3_closed.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('reaction3o', 'assets/kuri/speech/reaction3_open.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('reaction4b', 'assets/kuri/speech/reaction1c_begin.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('reaction4o', 'assets/kuri/speech/reaction1c_open.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('reaction4_broken', 'assets/kuri/speech/reaction1c_broken.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('reaction5o', 'assets/kuri/speech/reaction4_open.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('reaction5_transition_s', 'assets/kuri/speech/reaction4_transition_start.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('reaction5_transition_e', 'assets/kuri/speech/reaction4_transition_end.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.spritesheet('betweenTransition1c', 'assets/kuri/transition/betweenTransition1c.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laughTransition1f', 'assets/kuri/transition/laughTransition1f.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('laughTransition4b', 'assets/kuri/transition/laughTransition4b.png', {frameWidth: 490, frameHeight: 760});
-  this.load.spritesheet('toetieTransition', 'assets/kuri/transition/toetieTransition.png', {frameWidth: 490, frameHeight: 760});
-
-  this.load.image('brush', 'assets/tools/brush.png');
-  this.load.image('feather', 'assets/tools/feather.png');
-  this.load.image('feather2', 'assets/tools/feather2.png');
-  this.load.spritesheet('toothbrush', 'assets/tools/toothbrush.png', {frameWidth: 85, frameHeight: 225});
 }
 
 function create ()
