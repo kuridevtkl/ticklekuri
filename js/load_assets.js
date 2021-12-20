@@ -192,6 +192,7 @@ function loadTransitions(game) {
     game.load.spritesheet('breathe4f_transition', 'assets/kuri/transition/breathe4f_transition.png', {frameWidth: 200, frameHeight: 200});
 
     game.load.spritesheet('between3t_transition', 'assets/kuri/transition/between3t_transition.png', {frameWidth: 200, frameHeight: 200});
+    game.load.spritesheet('between3b_transition', 'assets/kuri/transition/between3b_transition.png', {frameWidth: 200, frameHeight: 200});
 
     game.load.spritesheet('broken1b_transition', 'assets/kuri/transition/broken1b_transition.png', {frameWidth: 200, frameHeight: 200});
    
