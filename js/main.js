@@ -1,4 +1,4 @@
-var config = {
+let config = {
   type: Phaser.AUTO,
   width: 1100,
   height: 750,
@@ -10,8 +10,8 @@ var config = {
   }
 };
 
-var game = new Phaser.Game(config);
-var scene;
+let game = new Phaser.Game(config);
+let scene;
 
 function preload ()
 {

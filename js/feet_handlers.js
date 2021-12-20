@@ -4,25 +4,25 @@ function rotateObject(sprite, center, rotateSpeed, collision, direction, maxRota
     collision.bool = true;
     direction.bool = true;
     Phaser.Actions.RotateAroundDistance([sprite], center, rotateSpeed, radius);
-    var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+    let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
     sprite.angle = angleDeg+90
   }
   else if ( sprite.angle >= maxRotation ){
     collision.bool = true;
     direction.bool = false;
     Phaser.Actions.RotateAroundDistance([sprite], center, -rotateSpeed, radius);
-    var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+    let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
     sprite.angle = angleDeg+90
   }
   else {
     if ( direction.bool ) {
       Phaser.Actions.RotateAroundDistance([sprite], center, rotateSpeed, radius);
-      var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+      let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
       sprite.angle = angleDeg+90
     }
     else {
       Phaser.Actions.RotateAroundDistance([sprite], center, -rotateSpeed, radius);
-      var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+      let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
       sprite.angle = angleDeg+90
     }
   }
@@ -31,12 +31,12 @@ function rotateObject(sprite, center, rotateSpeed, collision, direction, maxRota
 function vibrateObject(sprite, center) {
   if ( sprite.angle >= currAngle){
     Phaser.Actions.RotateAroundDistance([sprite], center, -.0015, 100);
-    var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+    let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
     sprite.angle = angleDeg+90
   }
   else {
     Phaser.Actions.RotateAroundDistance([sprite], center, .004, 100);
-    var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+    let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
     sprite.angle = angleDeg+90
   }
 }
@@ -73,11 +73,11 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
   reactionTimerSet = false;
   idleSpeechTimerSet = false;
   givenBreak = false;
-  currQuote = "...";
+  currQuote = '...';
   still = false;
   wasMassaged = false;
   //Set speed of movement
-  var rotateSpeed, shakespeed;
+  let rotateSpeed, shakespeed;
   if (broken) {
     rotateSpeed = Phaser.Math.Between(15, 50) / 1000;
     shakeSpeed = Phaser.Math.Between(5,7) / 5000;
@@ -293,11 +293,11 @@ function scrunchFoot(leftTeaseAnim, rightTeaseAnim) {
       }
       if (broken) {
         if (tool === 'feather' && !teaseAnimPlaying) {
-          eyes.anims.play('tease4f_transition').on("animationcomplete", () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
+          eyes.anims.play('tease4f_transition').on('animationcomplete', () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
           teaseAnimPlaying = true;
         }
         else if (tool === 'brush' && !teaseAnimPlaying) {
-          eyes.anims.play('tease4b_transition').on("animationcomplete", () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
+          eyes.anims.play('tease4b_transition').on('animationcomplete', () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
           teaseAnimPlaying = true;
         }
         else {
@@ -307,7 +307,7 @@ function scrunchFoot(leftTeaseAnim, rightTeaseAnim) {
       }
       else if(desperation > 3000) {
         if ((tool === 'brush' || tool === 'hands') && !teaseAnimPlaying) {
-          eyes.anims.play('breathe2_transition').on("animationcomplete", () => {setStaticExpression('tease3_eyes', 'tease3_mouth')});
+          eyes.anims.play('breathe2_transition').on('animationcomplete', () => {setStaticExpression('tease3_eyes', 'tease3_mouth')});
         }
         else {
           setStaticExpression('tease3_eyes', 'tease3_mouth');
@@ -317,26 +317,26 @@ function scrunchFoot(leftTeaseAnim, rightTeaseAnim) {
       }
       else if(desperation > 1300) {
         if ( tool === 'brush' && !teaseAnimPlaying) {
-          eyes.anims.play('tease2b_transition').on("animationcomplete", () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
+          eyes.anims.play('tease2b_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
           teaseAnimPlaying = true;
         }
         else if ( tool === 'feather' && !teaseAnimPlaying){
-          eyes.anims.play('tease2f_transition').on("animationcomplete", () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
+          eyes.anims.play('tease2f_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
           teaseAnimPlaying = true;
         }
         else {
-          eyes.anims.play('tease2_transition').on("animationcomplete", () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
+          eyes.anims.play('tease2_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
           teaseAnimPlaying = true;
         }
         speechText.setText(getRandomText(teasetext));
       }
       else {
         if ( tool === 'feather' && !teaseAnimPlaying ) {
-          eyes.anims.play('tease1f_transition').on("animationcomplete", () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
+          eyes.anims.play('tease1f_transition').on('animationcomplete', () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
           teaseAnimPlaying = true;
         }
         else if ( tool === 'brush' && !teaseAnimPlaying ) {
-          eyes.anims.playReverse('laughing1b_transition').on("animationcomplete", () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
+          eyes.anims.playReverse('laughing1b_transition').on('animationcomplete', () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
           teaseAnimPlaying = true;
         }
         else {
@@ -392,12 +392,12 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   reactionTimerSet = false;
   idleSpeechTimerSet = false;
   givenBreak = false;
-  currQuote = "...";
+  currQuote = '...';
   still = false;
   footAnimPlaying = true;
   //Set movement speed of rotation
-  var rotateSpeed = Phaser.Math.Between(1, 5) / 1000;
-  var shakeSpeed = Phaser.Math.Between(1,2) / 5000;
+  let rotateSpeed = Phaser.Math.Between(1, 5) / 1000;
+  let shakeSpeed = Phaser.Math.Between(1,2) / 5000;
   //Set and display speech for foot rub
   if (!laughAnimPlaying) {
     if (wasTeased || (!wasMassaged && idleAnimPlaying)) {

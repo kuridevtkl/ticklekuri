@@ -159,7 +159,7 @@ function tickleUpdate() {
         speechText.setText(currBreathe);
         if (desperation >= 1300 && desperation <= 1302) {
           speechText.setText(getRandomText(reactiontext3));
-          //Reset speech to default "..." after 3 seconds
+          //Reset speech to default '...' after 3 seconds
           reactionTimer = scene.time.addEvent({
             delay: 3000,
             callback: function() {
@@ -238,7 +238,7 @@ function tickleUpdate() {
               speechText.setText(getRandomText(reactiontext1));
             }
           }
-          //Reset speech to default "..." after 3 seconds
+          //Reset speech to default '...' after 3 seconds
           reactionTimer = scene.time.addEvent({
             delay: 3000,
             callback: function() {
@@ -297,7 +297,7 @@ function tickleUpdate() {
         else if( maxDesperation < 1500 ) {
           if ( !idleUpperSet && !idleAnimPlaying ) {
             if (pleasure > 1000) {
-              if (tool === "brush") {
+              if (tool === 'brush') {
                 playReactionChainedStart('reaction1cb_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
               }
               else if (tool === 'feather') {
@@ -311,7 +311,7 @@ function tickleUpdate() {
               if (wasTired) {
                 playReactionChainedBoth('reaction_close_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
               }
-              else if (tool === 'brush' || tool === "toothbrush") {
+              else if (tool === 'brush' || tool === 'toothbrush') {
                 playReactionChainedBoth('reaction_close_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
               }
               else if (tool === 'feather') {
@@ -410,7 +410,7 @@ function tickleUpdate() {
         //Start playing idle speech if no reaction speech being played
         if (!(reactionTimer.getProgress() < 1)) {
           if (!idleSpeechTimerSet) {
-            currQuote = "..."
+            currQuote = '...'
             idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters2);
             idleSpeechTimerSet = true;
           }
@@ -609,7 +609,7 @@ function massageUpdate() {
       //If no reaction text being played, start displaying idle speech
       if (!(reactionTimer.getProgress() < 1)) {
         if (!idleSpeechTimerSet) {
-          currQuote = "..."
+          currQuote = '...'
           idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters2);
           idleSpeechTimerSet = true;
         }

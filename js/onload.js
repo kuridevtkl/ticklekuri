@@ -1,5 +1,5 @@
 function getMobileOperatingSystem() {
-  var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+  let userAgent = navigator.userAgent || navigator.vendor || window.opera;
       // Windows Phone must come first because its UA also contains 'Android'
     if (/windows phone/i.test(userAgent)) {
         return 'Windows Phone';
@@ -15,8 +15,8 @@ function getMobileOperatingSystem() {
 }
 
 function resize() {
-  var os = getMobileOperatingSystem();
-  if (os === "Android" || os === "unknown") {
+  let os = getMobileOperatingSystem();
+  if (os === 'Android' || os === 'unknown') {
     $('body').height(window.screen.height);
     $('body').width(1.466667 * window.screen.height);
   }
@@ -34,9 +34,9 @@ function removeLoadScreen() {
 }
 
 function sizeButtons() {
-  var bodyWidth = $('body').width();
-  var bodyHeight = $('body').height();
-  var scaledFontSize = .025 * bodyHeight;
+  let bodyWidth = $('body').width();
+  let bodyHeight = $('body').height();
+  let scaledFontSize = .025 * bodyHeight;
 
   $('.menuButton').width(.1 * bodyHeight);
   $('.menuButton').height(.1 * bodyHeight);
@@ -47,8 +47,8 @@ function sizeButtons() {
 
   $('.menuButton').css({'font-size': scaledFontSize + 'px'});
 
-  var margin = (($(window).width() - bodyWidth)) / 2;
-  var leftOffset = bodyWidth + (1.5 * margin) - (.2 * bodyHeight);
+  let margin = (($(window).width() - bodyWidth)) / 2;
+  let leftOffset = bodyWidth + (1.5 * margin) - (.2 * bodyHeight);
   $('#modeButton').css({'top': .05 * bodyHeight, 'left': leftOffset + 10});
   $('#modeButton').css('transform', 'translateX(-25%)')
   $('#speechButton').css({'top': .13 * bodyHeight, 'left': leftOffset + 10});
