@@ -10,33 +10,6 @@ function createAnimations(game) {
   createTransitionAnims(game);
   createReactionAnims(game);
   createToolAnims(game);
-
-  game.anims.create({
-    key: "betweenTransition1c_s",
-    frames: game.anims.generateFrameNumbers("betweenTransition1c", {
-      start: 0,
-      end: 0,
-    }),
-    frameRate: 40,
-  });
-
-  game.anims.create({
-    key: "betweenTransition1c_e",
-    frames: game.anims.generateFrameNumbers("betweenTransition1c", {
-      start: 0,
-      end: 3,
-    }),
-    frameRate: 40,
-  });
-
-  game.anims.create({
-    key: "laughTransition4b",
-    frames: game.anims.generateFrameNumbers("laughTransition4b", {
-      start: 0,
-      end: 0,
-    }),
-    frameRate: 40,
-  });
 }
 
 function createMoveAnims(game) {
@@ -1139,6 +1112,60 @@ function createTransitionAnims(game) {
   });
 
   game.anims.create({
+    key: "reaction1c_begin_transition",
+    frames: game.anims.generateFrameNumbers("blink1c", { frames: [2, 1] }),
+    frameRate: 30,
+  });
+
+  game.anims.create({
+    key: "reaction1cf_begin_transition",
+    frames: game.anims.generateFrameNumbers("laugh1f_transition", { frames: [2, 1, 0] }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "reaction1cb_begin_transition",
+    frames: game.anims.generateFrameNumbers("reaction1cb_transition", { start: 0, end: 0 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "reaction2_end_transition",
+    frames: game.anims.generateFrameNumbers("blink2", { frames: [2, 1] }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "reaction3_end_transition",
+    frames: game.anims.generateFrameNumbers("blink3", { frames: [2, 1] }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "reaction4_begin_transition",
+    frames: game.anims.generateFrameNumbers("reaction4_transition", { start: 0, end: 1 }),
+    frameRate: 30,
+  });
+
+  game.anims.create({
+    key: "reaction4_end_transition",
+    frames: game.anims.generateFrameNumbers("reaction4_transition", { start: 2, end: 2 }),
+    frameRate: 30,
+  });
+
+  game.anims.create({
+    key: "reaction4c_begin_transition",
+    frames: game.anims.generateFrameNumbers("reaction4c_transition", { start: 0, end: 0 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
+    key: "reaction4c_end_transition",
+    frames: game.anims.generateFrameNumbers("reaction4c_transition", { start: 0, end: 3 }),
+    frameRate: 40,
+  });
+
+  game.anims.create({
     key: "toetie_transition",
     frames: game.anims.generateFrameNumbers("laugh1b_transition", { start: 0, end: 1 }),
     frameRate: 40,
@@ -1174,68 +1201,38 @@ function createReactionAnims(game) {
   });
 
   game.anims.create({
-    key: "reaction2c",
-    frames: game.anims.generateFrameNumbers("reaction2c", { start: 0, end: 4 }),
+    key: "reaction1c_mouth",
+    frames: game.anims.generateFrameNumbers("talking2_mouth", { frames: [2, 0, 4, 1, 3] }),
     frameRate: 7,
     repeat: 3,
   });
 
   game.anims.create({
-    key: "reaction2o",
-    frames: game.anims.generateFrameNumbers("reaction2o", { start: 0, end: 2 }),
-    frameRate: 40,
-  });
-
-  game.anims.create({
-    key: "reaction3c",
-    frames: game.anims.generateFrameNumbers("reaction3c", { start: 0, end: 4 }),
+    key: "reaction2_mouth",
+    frames: game.anims.generateFrameNumbers("talking2_mouth", { frames: [4, 2, 0, 3, 1] }),
     frameRate: 7,
     repeat: 3,
   });
 
   game.anims.create({
-    key: "reaction3o",
-    frames: game.anims.generateFrameNumbers("reaction3o", { start: 0, end: 2 }),
-    frameRate: 40,
-  });
-
-  game.anims.create({
-    key: "reaction4b",
-    frames: game.anims.generateFrameNumbers("reaction4b", { start: 0, end: 1 }),
-    frameRate: 30,
-  });
-
-  game.anims.create({
-    key: "reaction4o",
-    frames: game.anims.generateFrameNumbers("reaction4o", { start: 0, end: 4 }),
+    key: "reaction3_mouth",
+    frames: game.anims.generateFrameNumbers("talking3_mouth", { frames: [4, 3, 0, 2, 1] }),
     frameRate: 7,
     repeat: 3,
   });
 
   game.anims.create({
-    key: "reaction4_broken",
-    frames: game.anims.generateFrameNumbers("reaction4_broken", { start: 0, end: 0 }),
+    key: "reaction4_mouth",
+    frames: game.anims.generateFrameNumbers("talking4_mouth", { frames: [4, 1, 5, 0, 6] }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  game.anims.create({
+    key: "reaction4c_mouth",
+    frames: game.anims.generateFrameNumbers("reaction4c_mouth", { start: 0, end: 0 }),
     frameRate: 7,
     repeat: 18,
-  });
-
-  game.anims.create({
-    key: "reaction5o",
-    frames: game.anims.generateFrameNumbers("reaction5o", { start: 0, end: 4 }),
-    frameRate: 7,
-    repeat: 3,
-  });
-
-  game.anims.create({
-    key: "reaction5_ts",
-    frames: game.anims.generateFrameNumbers("reaction5_transition_s", { start: 0, end: 1 }),
-    frameRate: 30,
-  });
-
-  game.anims.create({
-    key: "reaction5_te",
-    frames: game.anims.generateFrameNumbers("reaction5_transition_e", { start: 0, end: 1 }),
-    frameRate: 30,
   });
 }
 

@@ -165,7 +165,13 @@ function loadReactions(game) {
     game.load.image('surprised_broken_eyes', 'assets/kuri/speech/surprised_broken_eyes.png');
 
     game.load.image('reaction1_eyes', 'assets/kuri/speech/reaction1_eyes.png');
-    game.load.image('reaction2_eyes', 'assets/kuri/speech/reaction1_eyes.png');
+    game.load.image('reaction1c_eyes', 'assets/kuri/speech/reaction1c_eyes.png');
+    game.load.image('reaction2_eyes', 'assets/kuri/speech/reaction2_eyes.png');
+    game.load.image('reaction3_eyes', 'assets/kuri/speech/reaction3_eyes.png');
+    game.load.image('reaction4_eyes', 'assets/kuri/speech/reaction4_eyes.png');
+    game.load.image('reaction4c_eyes', 'assets/kuri/speech/reaction4c_eyes.png');
+
+    game.load.spritesheet('reaction4c_mouth', 'assets/kuri/speech/reaction4c_mouth.png', {frameWidth: 200, frameHeight: 200});
 }
 
 function loadTransitions(game) {
@@ -188,6 +194,10 @@ function loadTransitions(game) {
     game.load.spritesheet('between3t_transition', 'assets/kuri/transition/between3t_transition.png', {frameWidth: 200, frameHeight: 200});
 
     game.load.spritesheet('broken1b_transition', 'assets/kuri/transition/broken1b_transition.png', {frameWidth: 200, frameHeight: 200});
+   
+    game.load.spritesheet('reaction1cb_transition', 'assets/kuri/transition/reaction1cb_transition.png', {frameWidth: 200, frameHeight: 200});
+    game.load.spritesheet('reaction4_transition', 'assets/kuri/transition/reaction4_transition.png', {frameWidth: 200, frameHeight: 200});
+    game.load.spritesheet('reaction4c_transition', 'assets/kuri/transition/reaction4c_transition.png', {frameWidth: 200, frameHeight: 200});
 }
 
 function loadText(game) {

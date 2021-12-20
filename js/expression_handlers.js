@@ -95,6 +95,7 @@ function playReactionChainedStart(eyesTransition, eyesImage, mouthAnim) {
     mouth.anims.play(mouthAnim).on('animationcomplete', () => {
       idleAnimPlaying = false;
       toolReaction = false;
+      annoyed.visible = false;
       setStaticExpression(idleSprites[0], idleSprites[1]);
       mouth.removeListener('animationcomplete');
     });
@@ -113,6 +114,7 @@ function playReactionChainedEnd(eyesTransition, eyesImage, mouthAnim) {
     eyes.anims.play(eyesTransition).on('animationcomplete', () => {
       idleAnimPlaying = false;
       toolReaction = false;
+      annoyed.visible = false;
       setStaticExpression(idleSprites[0], idleSprites[1]);
       eyes.removeListener('animationcomplete');
     })
@@ -131,6 +133,7 @@ function playReactionChainedBoth(eyesTransition1, eyesTransition2, eyesImage, mo
         eyes.removeListener('animationcomplete');
         idleAnimPlaying = false;
         toolReaction = false;
+        annoyed.visible = false;
         setStaticExpression(idleSprites[0], idleSprites[1]);
       });
     });
@@ -146,20 +149,21 @@ function removeFaceAnims() {
 }
 
 function removeListeners() {
+  annoyed.visible = false;
   eyes.removeListener('animationcomplete');
   mouth.removeListener('animationcomplete');
 }
 
 function getIdleSprites() {
   if (broken) {
-    return ['idle4_eyes', 'idle4_mouth'];
+    return ['idle4_eyes', 'idle1_mouth'];
   } else if (pleasure > 1000) {
     return ['idle1c_eyes', 'idle1c_mouth'];
   } else if (maxDesperation < 1500) {
     return ['idle1_eyes', 'idle1_mouth'];
   } else if (maxDesperation < 3200) {
-    return ['idle2_eyes', 'idle2_mouth'];
+    return ['idle2_eyes', 'idle1_mouth'];
   } else {
-    return ['idle3_eyes', 'idle3_mouth'];
+    return ['idle3_eyes', 'idle1_mouth'];
   }
 }

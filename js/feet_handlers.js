@@ -213,7 +213,10 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     tickleState1 = true;
     if(!laughAnimPlaying) {
       if (tool === 'hands') {
-        if (wasTeased) {
+        if (toolReaction) {
+          playChainedExpression('laughing1_transition', 'laughing1_eyes', 'laughing1_mouth', 16);
+        }
+        else if (wasTeased || idleAnimPlaying) {
           playFullExpression('laughing1_eyes', 'laughing1_mouth', 16);
         }
         else {
@@ -290,6 +293,7 @@ function scrunchFoot(leftTeaseAnim, rightTeaseAnim) {
       }
       if (broken) {
         if (tool === 'feather' && !teaseAnimPlaying) {
+          eyes.anims.play('tease4f_transition').on("animationcomplete", () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
           teaseAnimPlaying = true;
         }
         else if (tool === 'brush' && !teaseAnimPlaying) {
