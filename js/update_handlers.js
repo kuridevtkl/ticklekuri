@@ -127,7 +127,7 @@ function tickleUpdate() {
       }
       if (!toetied) {
         rotateObject(rightFoot, rightCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
-        rotateObject(upper, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
+        rotateObject(upperContainer, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
       }
     }
     else if (rightTickled) {
@@ -136,16 +136,13 @@ function tickleUpdate() {
       }
       if (!toetied) {
         rotateObject(leftFoot, leftCenter, .0003, idleCollided, leftFootIdleDirection, 5, 100);
-        rotateObject(upper, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
+        rotateObject(upperContainer, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
       }
     }
     //Else, pointer is not on foot and is not being tickled
     else if (givenBreak){
       if (laughAnimPlaying) {
-        upper.anims.remove('laughing4');
-        upper.anims.remove('laughing3');
-        upper.anims.remove('laughing2');
-        upper.anims.remove('laughing1');
+        removeFaceAnims();
         laughAnimPlaying = false;
       }
       teaseTimer.remove();
@@ -162,7 +159,7 @@ function tickleUpdate() {
         speechText.setText(currBreathe);
         if (desperation >= 1300 && desperation <= 1302) {
           speechText.setText(getRandomText(reactiontext3));
-          //Reset speech to default "..." after 3 seconds
+          //Reset speech to default '...' after 3 seconds
           reactionTimer = scene.time.addEvent({
             delay: 3000,
             callback: function() {
@@ -180,15 +177,13 @@ function tickleUpdate() {
         }
         if (!breatheAnimPlaying) {
           if ( tool === 'toothbrush') {
-            upper.anims.play('breatheTransition4t');
-            upper.anims.chain('tiredBreathe3');
+            playChainedExpression('breathe4t_transition', 'tired3_eyes', 'tired3_mouth', 18);
           }
           else if (tool === 'feather') {
-            upper.anims.play('breatheTransition4f');
-            upper.anims.chain('tiredBreathe3');
+            playChainedExpression('breathe4f_transition', 'tired3_eyes', 'tired3_mouth', 18);
           }
           else {
-            upper.anims.play('tiredBreathe3')
+            playFullExpression('tired3_eyes', 'tired3_mouth', 18);
           }
           breatheAnimPlaying = true;
         }
@@ -210,11 +205,10 @@ function tickleUpdate() {
         //Play breathing animation
         if (!breatheAnimPlaying) {
           if ( tool === 'hands' || tool === 'brush' || tool === 'toothbrush') {
-            upper.anims.play('breatheTransition2');
-            upper.anims.chain('tiredBreathe2');
+            playChainedExpression('breathe2_transition', 'tired2_eyes', 'tired2_mouth', 14);
           }
           else {
-            upper.anims.play('tiredBreathe2')
+            playFullExpression('tired2_eyes', 'tired2_mouth', 14);
           }
           breatheAnimPlaying = true;
         }
@@ -244,7 +238,7 @@ function tickleUpdate() {
               speechText.setText(getRandomText(reactiontext1));
             }
           }
-          //Reset speech to default "..." after 3 seconds
+          //Reset speech to default '...' after 3 seconds
           reactionTimer = scene.time.addEvent({
             delay: 3000,
             callback: function() {
@@ -261,26 +255,29 @@ function tickleUpdate() {
           }
         }
         if ( !breatheAnimPlaying ) {
-          upper.anims.remove('tiredBreathe2');
+          removeFaceAnims();
           if ( willBreatheTransition || tool === 'hands' || tool === 'feather') {
-            upper.anims.play('breatheTransition1');
-            upper.anims.chain('tiredBreathe1');
+            playChainedExpression('breathe1_transition', 'tired1_eyes', 'tired1_mouth', 10);
             willBreatheTransition = false;
           }
           else {
-            upper.anims.play('breatheTransition1b');
-            upper.anims.chain('tiredBreathe1');
+            playChainedExpression('breathe1b_transition', 'tired1_eyes', 'tired1_mouth', 10);
           }
           breatheAnimPlaying = true;
         }
       }
       //Else if desperation < 1500, play idling animations
       else {
+        //Stop breathing animation
+        if (breatheAnimPlaying) {
+          removeFaceAnims();
+          breatheAnimPlaying = false;
+          idleUpperSet = false;
+        }
+
         if (broken) {
           if (!idleAnimPlaying && !idleUpperSet) {
-            upper.anims.play('reaction5_ts');
-            upper.anims.chain('reaction5o');
-            upper.anims.chain('reaction5_te').on("animationcomplete", () => {upper.setTexture('idle4')});
+            playReactionChainedBoth('reaction4_begin_transition', 'reaction4_end_transition', 'reaction4_eyes', 'reaction4_mouth');
             idleUpperSet = true;
             wasTired = false;
           }
@@ -300,41 +297,30 @@ function tickleUpdate() {
         else if( maxDesperation < 1500 ) {
           if ( !idleUpperSet && !idleAnimPlaying ) {
             if (pleasure > 1000) {
-              if (tool === "brush") {
-                  upper.anims.play('laughTransition4b');
-                  upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+              if (tool === 'brush') {
+                playReactionChainedStart('reaction1cb_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
               }
               else if (tool === 'feather') {
-                upper.anims.playReverse('laughTransition1f');
-                upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+                playReactionChainedStart('reaction1cf_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
               }
               else {
-                upper.anims.play('reaction4b');
-                upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+                playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
               }
             }
             else {
-              if (tool === 'brush' || tool === "toothbrush") {
-                upper.anims.play('laughTransition1b');
-                upper.anims.chain('reaction1c');
-                upper.anims.chain('reaction1o').on("animationcomplete", () => {upper.setTexture('idle1')});
+              if (wasTired) {
+                playReactionChainedBoth('reaction_close_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
+              }
+              else if (tool === 'brush' || tool === 'toothbrush') {
+                playReactionChainedBoth('reaction_close_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
               }
               else if (tool === 'feather') {
-                upper.anims.play('teaseTransition1f');
-                upper.anims.chain('reaction1c');
-                upper.anims.chain('reaction1o').on("animationcomplete", () => {upper.setTexture('idle1')});
+                playReactionChainedBoth('tease1f_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
               }
               else {
-                if (wasTired) {
-                  upper.anims.play('laughTransition1b');
-                  upper.anims.chain('reaction1c');
-                  upper.anims.chain('reaction1o').on("animationcomplete", () => {upper.setTexture('idle1')});
-                }
-                else {
-                  upper.anims.play('reaction1c');
-                  upper.anims.chain('reaction1o').on("animationcomplete", () => {upper.setTexture('idle1')});
-                }
+                playReactionChainedEnd('reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
               }
+              annoyed.visible = true;
             }
             idleUpperSet = true;
             wasTired = false;
@@ -361,24 +347,17 @@ function tickleUpdate() {
         else if (maxDesperation < 3200)  {
           if (!idleAnimPlaying && !idleUpperSet) {
             if (tool === 'brush' || tool === 'toothbrush') {
-              upper.anims.play('laughTransition1b');
-              upper.anims.chain('reaction2c');
-              upper.anims.chain('reaction2o').on("animationcomplete", () => {upper.setTexture('idle2')});
+              playReactionChainedBoth('reaction_close_transition', 'reaction2_end_transition', 'reaction2_eyes', 'reaction2_mouth');
             }
             else if (tool === 'feather') {
-              upper.anims.play('teaseTransition1f');
-              upper.anims.chain('reaction2c');
-              upper.anims.chain('reaction2o').on("animationcomplete", () => {upper.setTexture('idle2')});
+              playReactionChainedBoth('tease1f_transition', 'reaction2_end_transition', 'reaction2_eyes', 'reaction2_mouth');
             }
             else {
               if (wasTired) {
-                upper.anims.play('laughTransition1b');
-                upper.anims.chain('reaction2c');
-                upper.anims.chain('reaction2o').on("animationcomplete", () => {upper.setTexture('idle2')});
+                playReactionChainedBoth('reaction_close_transition', 'reaction2_end_transition', 'reaction2_eyes', 'reaction2_mouth');
               }
               else {
-                upper.anims.play('reaction2c');
-                upper.anims.chain('reaction2o').on("animationcomplete", () => {upper.setTexture('idle2')});
+                playReactionChainedEnd('reaction2_end_transition', 'reaction2_eyes', 'reaction2_mouth');
               }
             }
             wasTired = false;
@@ -401,24 +380,17 @@ function tickleUpdate() {
         else {
           if (!idleAnimPlaying && !idleUpperSet) {
             if (tool === 'brush' || tool == 'toothbrush') {
-              upper.anims.play('laughTransition1b');
-              upper.anims.chain('reaction3c');
-              upper.anims.chain('reaction3o').on("animationcomplete", () => {upper.setTexture('idle3')});
+              playReactionChainedBoth('reaction_close_transition', 'reaction3_end_transition', 'reaction3_eyes', 'reaction3_mouth');
             }
             else if (tool === 'feather') {
-              upper.anims.play('teaseTransition1f');
-              upper.anims.chain('reaction3c');
-              upper.anims.chain('reaction3o').on("animationcomplete", () => {upper.setTexture('idle3')});
+              playReactionChainedBoth('tease1f_transition', 'reaction3_end_transition', 'reaction3_eyes', 'reaction3_mouth');
             }
             else {
               if (wasTired) {
-                upper.anims.play('laughTransition1b');
-                upper.anims.chain('reaction3c');
-                upper.anims.chain('reaction3o').on("animationcomplete", () => {upper.setTexture('idle3')});
+                playReactionChainedBoth('reaction_close_transition', 'reaction3_end_transition', 'reaction3_eyes', 'reaction3_mouth');
               }
               else {
-                upper.anims.play('reaction3c');
-                upper.anims.chain('reaction3o').on("animationcomplete", () => {upper.setTexture('idle3')});
+               playReactionChainedEnd('reaction3_end_transition', 'reaction3_eyes', 'reaction3_mouth');
               }
             }
             wasTired = false;
@@ -435,16 +407,10 @@ function tickleUpdate() {
             });
           }
         }
-        //Stop breathing animation
-        if (breatheAnimPlaying) {
-          upper.anims.remove('tiredBreathe1');
-          breatheAnimPlaying = false;
-          idleUpperSet = false;
-        }
         //Start playing idle speech if no reaction speech being played
         if (!(reactionTimer.getProgress() < 1)) {
           if (!idleSpeechTimerSet) {
-            currQuote = "..."
+            currQuote = '...'
             idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters2);
             idleSpeechTimerSet = true;
           }
@@ -452,7 +418,7 @@ function tickleUpdate() {
         }
       }
       //Upper body and feet idle movement
-      rotateObject(upper, upperCenter, .00005, shakeCollided, shakeDirection, 1, 200);
+      rotateObject(upperContainer, upperCenter, .00005, shakeCollided, shakeDirection, 1, 200);
       if (!toetied) {
         rotateObject(leftFoot, leftCenter, .0003, idleCollided, leftFootIdleDirection, 5, 100);
         rotateObject(rightFoot, rightCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
@@ -511,34 +477,34 @@ function massageUpdate() {
     else if ((leftTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 ) && !teaseTimerSet) || (rightTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 )) && !teaseTimerSet) {
       if (toetied) {
         if (oiled) {
-          scrunchFootMassage('rubLeftTiedOiled', 'rubRightTiedOiled', 'moan', 'massagetease');
+          scrunchFootMassage('rubLeftTiedOiled', 'rubRightTiedOiled');
         }
         else {
-          scrunchFootMassage('rubLeftTied', 'rubRightTied', 'moan', 'massagetease');
+          scrunchFootMassage('rubLeftTied', 'rubRightTied');
         }
       }
       else {
         if (oiled) {
-          scrunchFootMassage('rubLeftOiled', 'rubRightOiled', 'moan', 'massagetease');
+          scrunchFootMassage('rubLeftOiled', 'rubRightOiled');
         }
         else {
-          scrunchFootMassage('rubLeft', 'rubRight', 'moan', 'massagetease');
+          scrunchFootMassage('rubLeft', 'rubRight');
         }
       }
     }
     //If pointer is stationary on foot, and was previously stationary, play idle animation
     else if (leftTickled && !toetied) {
       rotateObject(rightFoot, rightCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
-      rotateObject(upper, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
+      rotateObject(upperContainer, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
     }
     else if (rightTickled && !toetied) {
       rotateObject(leftFoot, leftCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
-      rotateObject(upper, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
+      rotateObject(upperContainer, upperCenter, .00005, idleCollided, idleDirection, 1, 200);
     }
     //Else, pointer is not on foot
     else if (givenBreak) {
       if (laughAnimPlaying) {
-        upper.anims.remove('moan');
+        removeFaceAnims();
         laughAnimPlaying = false;
       }
       wasTeased = false;
@@ -550,13 +516,10 @@ function massageUpdate() {
       if( broken ) {
         if (!idleUpperSet && !idleAnimPlaying) {
           if (pleasure > 1000) {
-            upper.anims.play('reaction4b');
-            upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+            playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
           }
           else {
-            upper.anims.play('betweenTransition1c_s');
-            upper.anims.chain('reaction4_broken');
-            upper.anims.chain('betweenTransition1c_e').on("animationcomplete", () => {upper.setTexture('idle4')});
+            playReactionChainedBoth('reaction4c_begin_transition', 'reaction4c_end_transition', 'reaction4c_eyes', 'reaction4c_mouth');
           }
           idleUpperSet = true;
           idleAnimPlaying = true;
@@ -577,12 +540,10 @@ function massageUpdate() {
       else if( maxDesperation < 1500 ) {
         if (!idleUpperSet && !idleAnimPlaying) {
           if (pleasure > 1000) {
-            upper.anims.play('reaction4b');
-            upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1calm')});
+            playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
           }
           else {
-            upper.anims.play('reaction4b');
-            upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle1')});
+            playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
           }
           idleUpperSet = true;
           idleAnimPlaying = true;
@@ -608,8 +569,7 @@ function massageUpdate() {
       //Idle reaction 2 when maxDesperation > 1500
       else if (maxDesperation < 3200)  {
         if (!idleUpperSet && !idleAnimPlaying) {
-          upper.anims.play('reaction4b');
-          upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle2')});;
+          playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
           idleUpperSet = true;
           idleAnimPlaying = true;
         }
@@ -629,8 +589,7 @@ function massageUpdate() {
       //Idle reaction 3 when maxDesperation > 3200
       else {
         if (!idleUpperSet && !idleAnimPlaying) {
-          upper.anims.play('reaction4b');
-          upper.anims.chain('reaction4o').on("animationcomplete", () => {upper.setTexture('idle3')});;
+          playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
           idleUpperSet = true;
           idleAnimPlaying = true;
         }
@@ -650,14 +609,14 @@ function massageUpdate() {
       //If no reaction text being played, start displaying idle speech
       if (!(reactionTimer.getProgress() < 1)) {
         if (!idleSpeechTimerSet) {
-          currQuote = "..."
+          currQuote = '...'
           idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters2);
           idleSpeechTimerSet = true;
         }
         speechText.setText(currQuote);
       }
       //Play idling animations
-      rotateObject(upper, upperCenter, .00005, shakeCollided, shakeDirection, 1, 200);
+      rotateObject(upperContainer, upperCenter, .00005, shakeCollided, shakeDirection, 1, 200);
       if (!toetied) {
         rotateObject(leftFoot, leftCenter, .0003, idleCollided, leftFootIdleDirection, 5, 100);
         rotateObject(rightFoot, rightCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);

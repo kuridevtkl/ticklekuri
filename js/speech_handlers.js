@@ -1,6 +1,6 @@
 //Function for returning a random laugh line from laugh arrays
 function getRandomLaugh(laughType) {
-  var index;
+  let index;
   try {
     //If initial time tickling, set a special speech line to be displayed
     if (givenBreak) {
@@ -19,13 +19,13 @@ function getRandomLaugh(laughType) {
 
 //Function for returning a random line of speech from speech arrays
 function getRandomText(textType) {
-  var index = Phaser.Math.Between(0, textType.defaultSpeech.length - 1);
+  let index = Phaser.Math.Between(0, textType.defaultSpeech.length - 1);
   if (toetied && textType.toetiedSpeech.length != 0 && Phaser.Math.Between(0, 100) >= 50) {
-    var index = Phaser.Math.Between(0, textType.toetiedSpeech.length - 1);
+    let index = Phaser.Math.Between(0, textType.toetiedSpeech.length - 1);
     return textType.toetiedSpeech[index]
   }
   if (oiled && textType.oiledSpeech.length != 0 && Phaser.Math.Between(0, 100) >= 50) {
-    var index = Phaser.Math.Between(0, textType.oiledSpeech.length - 1);
+    let index = Phaser.Math.Between(0, textType.oiledSpeech.length - 1);
     return textType.oiledSpeech[index]
   }
   return textType.defaultSpeech[index];

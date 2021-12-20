@@ -4,40 +4,39 @@ function rotateObject(sprite, center, rotateSpeed, collision, direction, maxRota
     collision.bool = true;
     direction.bool = true;
     Phaser.Actions.RotateAroundDistance([sprite], center, rotateSpeed, radius);
-    var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+    let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
     sprite.angle = angleDeg+90
   }
   else if ( sprite.angle >= maxRotation ){
     collision.bool = true;
     direction.bool = false;
     Phaser.Actions.RotateAroundDistance([sprite], center, -rotateSpeed, radius);
-    var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+    let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
     sprite.angle = angleDeg+90
   }
   else {
     if ( direction.bool ) {
       Phaser.Actions.RotateAroundDistance([sprite], center, rotateSpeed, radius);
-      var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+      let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
       sprite.angle = angleDeg+90
     }
     else {
       Phaser.Actions.RotateAroundDistance([sprite], center, -rotateSpeed, radius);
-      var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+      let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
       sprite.angle = angleDeg+90
     }
   }
 }
 
 function vibrateObject(sprite, center) {
-  var direction = true;
   if ( sprite.angle >= currAngle){
     Phaser.Actions.RotateAroundDistance([sprite], center, -.0015, 100);
-    var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+    let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
     sprite.angle = angleDeg+90
   }
   else {
     Phaser.Actions.RotateAroundDistance([sprite], center, .004, 100);
-    var angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
+    let angleDeg = Math.atan2(sprite.y - center.y, sprite.x - center.x) * 180 / Math.PI;
     sprite.angle = angleDeg+90
   }
 }
@@ -57,7 +56,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     foot.anims.play(tickleAnim);
   }
   if (breatheAnimPlaying) {
-    upper.anims.remove();
+    removeFaceAnims();
     breatheAnimPlaying = false;
   }
   footAnimPlaying = true;
@@ -74,11 +73,11 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
   reactionTimerSet = false;
   idleSpeechTimerSet = false;
   givenBreak = false;
-  currQuote = "...";
+  currQuote = '...';
   still = false;
   wasMassaged = false;
   //Set speed of movement
-  var rotateSpeed, shakespeed;
+  let rotateSpeed, shakespeed;
   if (broken) {
     rotateSpeed = Phaser.Math.Between(15, 50) / 1000;
     shakeSpeed = Phaser.Math.Between(5,7) / 5000;
@@ -107,46 +106,38 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     if(!laughAnimPlaying) {
       if (tool === 'hands') {
         if (tickleState3) {
-          upper.anims.play('breatheTransition2');
-          upper.anims.chain('laughing4');
+          playChainedExpression('breathe2_transition', 'laughing4_eyes', 'laughing4_mouth', 28);
         }
         else if (desperation < 1300) {
-          upper.anims.play('laughTransition1-broken');
-          upper.anims.chain('laughing4');
+          playChainedExpression('broken1_transition', 'laughing4_eyes', 'laughing4_mouth', 28);
         }
         else {
-          upper.anims.play('laughing4');
+          playFullExpression('laughing4_eyes', 'laughing4_mouth', 28);
         }
       }
       else if (tool === 'brush') {
         if (wasTeased) {
-          upper.anims.playReverse('teaseTransition4b');
-          upper.anims.chain('laughing4b');
+          playChainedExpression('tease4b_transition', 'laughing4b_eyes', 'laughing4b_mouth', 30);
         }
         else if (tickleState3) {
-          upper.anims.play('betweenTransition3b');
-          upper.anims.chain('laughing4b')
+          playChainedExpression('between3b_transition', 'laughing4b_eyes', 'laughing4b_mouth', 30);
         }
         else if (desperation < 1300) {
-          upper.anims.play('laughTransition1b-broken');
-          upper.anims.chain('laughing4b');
+          playChainedExpression('broken1b_transition', 'laughing4b_eyes', 'laughing4b_mouth', 30);
         }
         else {
-          upper.anims.play('laughing4b');
+          playFullExpression('laughing4b_eyes', 'laughing4b_mouth', 30);
         }
       }
       else if (tool === 'feather') {
-        upper.anims.playReverse('breatheTransition4f');
-        upper.anims.chain('laughing4f');
+        playReversedChainedExpression('breathe4f_transition', 'laughing4f_eyes', 'laughing4f_mouth', 24);
       }
       else if (tool === 'toothbrush') {
         if (tickleState3) {
-          upper.anims.play('betweenTransition3t')
-          upper.anims.chain('laughing4t');
+          playChainedExpression('between3t_transition', 'laughing4t_eyes', 'laughing4t_mouth', 30);
         }
         else {
-          upper.anims.playReverse('breatheTransition4t');
-          upper.anims.chain('laughing4t');
+          playReversedChainedExpression('breathe4t_transition', 'laughing4t_eyes', 'laughing4t_mouth', 30);
         }
       }
       laughAnimPlaying = true;
@@ -161,25 +152,21 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     wasTired = true;
     if(!laughAnimPlaying) {
       if (tool === 'hands') {
-        upper.anims.playReverse('breatheTransition2');
-        upper.anims.chain('laughing3');
+        playReversedChainedExpression('breathe2_transition', 'laughing3_eyes', 'laughing3_mouth', 24);
       }
       else if (tool === 'brush') {
-        upper.anims.playReverse('breatheTransition2');
-        upper.anims.chain('laughing3b');
+        playReversedChainedExpression('breathe2_transition', 'laughing3b_eyes', 'laughing3b_mouth', 26);
       }
       else if (tool === 'feather') {
         if (tickleState2) {
-          upper.anims.play('teaseTransition2f');
-          upper.anims.chain('laughing3f');
+          playChainedExpression('tease2f_transition', 'laughing3f_eyes', 'laughing3f_mouth', 20);
         }
         else {
-          upper.anims.play('laughing3f')
+          playFullExpression('laughing3f_eyes', 'laughing3f_mouth', 20);
         }
       }
       else if (tool === 'toothbrush') {
-        upper.anims.playReverse('breatheTransition2');
-        upper.anims.chain('laughing3t')
+        playReversedChainedExpression('breathe2_transition', 'laughing3t_eyes', 'laughing3t_mouth', 26)
       }
       laughAnimPlaying = true;
     }
@@ -190,37 +177,34 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     if(!laughAnimPlaying) {
       if (tool === 'hands') {
         if ( wasTeased || tickleState1) {
-          upper.anims.play('teaseTransition2');
+          playChainedExpression('tease2_transition', 'laughing2_eyes', 'laughing2_mouth', 20);
         }
         else {
-          upper.anims.playReverse('breatheTransition1');
+          playReversedChainedExpression('breathe1_transition', 'laughing2_eyes', 'laughing2_mouth', 20);
         }
-        upper.anims.chain('laughing2');
       }
       else if (tool === 'brush') {
         if ( wasTeased ) {
-          upper.anims.playReverse('teaseTransition2b');
+          playReversedChainedExpression('tease2b_transition', 'laughing2b_eyes', 'laughing2b_mouth', 22);
+
         }
         else {
-          upper.anims.playReverse('breatheTransition1b');
+          playReversedChainedExpression('breathe1b_transition', 'laughing2b_eyes', 'laughing2b_mouth', 22);
         }
-        upper.anims.chain('laughing2b');
       }
       else if (tool === 'feather') {
         if ( wasTeased ) {
-          upper.anims.play('teaseTransition2f')
+          playChainedExpression('tease2f_transition', 'laughing2f_eyes', 'laughing2f_mouth', 16);
         }
         else if (tickleState1) {
-          upper.anims.play('betweenTransition1f');
+          playChainedExpression('tease1f_transition', 'laughing2f_eyes', 'laughing2f_mouth', 16);
         }
         else {
-          upper.anims.playReverse('breatheTransition1');
+          playReversedChainedExpression('breathe1_transition', 'laughing2f_eyes', 'laughing2f_mouth', 16);
         }
-        upper.anims.chain('laughing2f');
       }
       else if (tool === 'toothbrush') {
-        upper.anims.play('laughTransition2t')
-        upper.anims.chain('laughing2t')
+        playChainedExpression('laughing2t_transition', 'laughing2t_eyes', 'laughing2t_mouth', 22);
       }
       laughAnimPlaying = true;
     }
@@ -229,41 +213,38 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     tickleState1 = true;
     if(!laughAnimPlaying) {
       if (tool === 'hands') {
-        if (idleAnimPlaying || wasTeased) {
-          upper.anims.play('laughing1');
+        if (toolReaction) {
+          playChainedExpression('laughing1_transition', 'laughing1_eyes', 'laughing1_mouth', 16);
+        }
+        else if (wasTeased || idleAnimPlaying) {
+          playFullExpression('laughing1_eyes', 'laughing1_mouth', 16);
         }
         else {
-          upper.anims.play('laughTransition1');
-          upper.anims.chain('laughing1');
+          playChainedExpression('laughing1_transition', 'laughing1_eyes', 'laughing1_mouth', 16);
         }
       }
       else if (tool === 'brush') {
         if (idleAnimPlaying || wasTeased) {
-          upper.anims.play('laughTransition1br');
-          upper.anims.chain('laughing1b');
+          playChainedExpression('laughing1b_transition', 'laughing1b_eyes', 'laughing1b_mouth', 18);
         }
         else {
-          upper.anims.play('laughing1b')
+          playFullExpression('laughing1b_eyes', 'laughing1b_mouth', 18);
         }
       }
       else if (tool === 'feather') {
         if (idleAnimPlaying || wasTeased) {
-          upper.anims.play('teaseTransition1f');
-          upper.anims.chain('laughing1f');
+          playChainedExpression('tease1f_transition', 'laughing1f_eyes', 'laughing1f_mouth', 12);
         }
         else {
-          upper.anims.play('laughTransition1f');
-          upper.anims.chain('laughing1f');
+          playChainedExpression('laughing1f_transition', 'laughing1f_eyes', 'laughing1f_mouth', 12);
         }
       }
       else if (tool === 'toothbrush') {
         if (idleAnimPlaying || wasTeased) {
-          upper.anims.play('laughTransition1br');
-          upper.anims.chain('laughing1t');
+          playChainedExpression('laughing1b_transition', 'laughing1t_eyes', 'laughing1t_mouth', 18);
         }
         else {
-          upper.anims.play('laughTransition1t');
-          upper.anims.chain('laughing1t');
+          playChainedExpression('laughing1t_transition', 'laughing1t_eyes', 'laughing1t_mouth', 18);
         }
       }
       laughAnimPlaying = true;
@@ -272,7 +253,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
   //Display laugh
   speechText.setText(currLaugh);
   //Animate objects
-  rotateObject(upper, upperCenter, shakeSpeed, shakeCollided, shakeDirection, 1, 200);
+  rotateObject(upperContainer, upperCenter, shakeSpeed, shakeCollided, shakeDirection, 1, 200);
   if (!toetied) {
     rotateObject(foot, footCenter, rotateSpeed, footCollided, footRotationDirection, 20, 100);
     rotateObject(altFoot, altFootCenter, .0002, idleCollided, altRotationDirection, 5, 100);
@@ -307,59 +288,59 @@ function scrunchFoot(leftTeaseAnim, rightTeaseAnim) {
     delay: 300,
     callback: function(){
       if (laughAnimPlaying) {
-        upper.anims.remove()
+        removeFaceAnims();
         laughAnimPlaying = false;
       }
       if (broken) {
         if (tool === 'feather' && !teaseAnimPlaying) {
-          upper.anims.play('teaseTransition4f').on("animationcomplete", () => {upper.setTexture('tease4')});
+          eyes.anims.play('tease4f_transition').on('animationcomplete', () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
           teaseAnimPlaying = true;
         }
         else if (tool === 'brush' && !teaseAnimPlaying) {
-          upper.anims.play('teaseTransition4b').on("animationcomplete", () => {upper.setTexture('tease4')});
+          eyes.anims.play('tease4b_transition').on('animationcomplete', () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
           teaseAnimPlaying = true;
         }
         else {
-          upper.setTexture('tease4');
+          setStaticExpression('tease4_eyes', 'tease4_mouth');
         }
         speechText.setText(getRandomText(teasetext3));
       }
       else if(desperation > 3000) {
         if ((tool === 'brush' || tool === 'hands') && !teaseAnimPlaying) {
-          upper.anims.play('breatheTransition2').on("animationcomplete", () => {upper.setTexture('tease3')});
+          eyes.anims.play('breathe2_transition').on('animationcomplete', () => {setStaticExpression('tease3_eyes', 'tease3_mouth')});
         }
         else {
-          upper.setTexture('tease3');
+          setStaticExpression('tease3_eyes', 'tease3_mouth');
         }
         speechText.setText(getRandomText(teasetext2));
         teaseAnimPlaying = true;
       }
       else if(desperation > 1300) {
         if ( tool === 'brush' && !teaseAnimPlaying) {
-          upper.anims.play('teaseTransition2b').on("animationcomplete", () => {upper.setTexture('tease2')});
+          eyes.anims.play('tease2b_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
           teaseAnimPlaying = true;
         }
         else if ( tool === 'feather' && !teaseAnimPlaying){
-          upper.anims.play('teaseTransition2f').on("animationcomplete", () => {upper.setTexture('tease2')});
+          eyes.anims.play('tease2f_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
           teaseAnimPlaying = true;
         }
         else {
-          upper.anims.play('teaseTransition2').on("animationcomplete", () => {upper.setTexture('tease2')});
+          eyes.anims.play('tease2_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
           teaseAnimPlaying = true;
         }
         speechText.setText(getRandomText(teasetext));
       }
       else {
         if ( tool === 'feather' && !teaseAnimPlaying ) {
-          upper.anims.play('teaseTransition1f').on("animationcomplete", () => {upper.setTexture('tease')});
+          eyes.anims.play('tease1f_transition').on('animationcomplete', () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
           teaseAnimPlaying = true;
         }
         else if ( tool === 'brush' && !teaseAnimPlaying ) {
-          upper.anims.play('laughTransition1b').on("animationcomplete", () => {upper.setTexture('tease')});
+          eyes.anims.playReverse('laughing1b_transition').on('animationcomplete', () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
           teaseAnimPlaying = true;
         }
         else {
-          upper.setTexture('tease');
+          setStaticExpression('tease1_eyes', 'tease1_mouth');
         }
         speechText.setText(getRandomText(teasetext));
       }
@@ -411,31 +392,30 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   reactionTimerSet = false;
   idleSpeechTimerSet = false;
   givenBreak = false;
-  currQuote = "...";
+  currQuote = '...';
   still = false;
   footAnimPlaying = true;
   //Set movement speed of rotation
-  var rotateSpeed = Phaser.Math.Between(1, 5) / 1000;
-  var shakeSpeed = Phaser.Math.Between(1,2) / 5000;
+  let rotateSpeed = Phaser.Math.Between(1, 5) / 1000;
+  let shakeSpeed = Phaser.Math.Between(1,2) / 5000;
   //Set and display speech for foot rub
   if (!laughAnimPlaying) {
     if (wasTeased || (!wasMassaged && idleAnimPlaying)) {
-      upper.anims.play('moan');
+      playFullExpression('massage_eyes', 'massage_mouth', 10);
     }
     else {
       if (broken) {
-        upper.anims.play('moanTransition_broken');
+        playChainedExpression('broken_massage_transition', 'massage_eyes', 'massage_mouth', 10);
       }
       else {
-        upper.anims.play('moanTransition');
+        playChainedExpression('massage_transition', 'massage_eyes', 'massage_mouth', 10);
       }
-      upper.anims.chain('moan');
     }
     laughAnimPlaying = true;
   }
   speechText.setText(currLaugh);
   //Rotate objects
-  rotateObject(upper, upperCenter, shakeSpeed, shakeCollided, shakeDirection, 1, 200);
+  rotateObject(upperContainer, upperCenter, shakeSpeed, shakeCollided, shakeDirection, 1, 200);
   if (!toetied) {
     rotateObject(foot, footCenter, rotateSpeed, footCollided, footRotationDirection, 10, 100);
     rotateObject(altFoot, altFootCenter, .0002, idleCollided, altRotationDirection, 5, 100);
@@ -456,7 +436,7 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   wasTeased = false;
 }
 
-function scrunchFootMassage(leftAnim, rightAnim, upperAnim, teaseAnim) {
+function scrunchFootMassage(leftAnim, rightAnim) {
   holdTimer.remove();
   reactionTimer.remove();
   teaseTimer = scene.time.addEvent({
@@ -464,9 +444,9 @@ function scrunchFootMassage(leftAnim, rightAnim, upperAnim, teaseAnim) {
     callback: function(){
       leftFoot.anims.remove(leftAnim);
       rightFoot.anims.remove(rightAnim);
-      upper.anims.remove(upperAnim);
+      removeFaceAnims();
       laughAnimPlaying = false;
-      upper.setTexture(teaseAnim);
+      setStaticExpression('tease1c_eyes', 'tease1c_mouth');
       speechText.setText(getRandomText(massageteasetext));
       if (leftTickled && !toetied) {
         if (oiled) {
