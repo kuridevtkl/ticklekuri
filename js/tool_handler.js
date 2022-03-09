@@ -1,3 +1,18 @@
+function toggleButtonUse(selector, enable) {
+  if (enable) {
+    $(selector).css('background-color', '#960018');
+    $(selector).css('cursor', 'pointer');
+    $(selector).attr('disabled', false);
+    $(selector).addClass('hover');
+  }
+  else {
+    $(selector).css('background-color', '#2d0007');
+    $(selector).css('cursor', 'not-allowed');
+    $(selector).attr('disabled', true);
+    $(selector).removeClass('hover');
+  }
+}
+
 function setCurrentTool() {
   if (tool === 'hands') {
     reactiontext1 = scene.cache.json.get('reactiontext1');
@@ -52,19 +67,14 @@ function setCurrentTool() {
 function changeMode() {
   if (mode === 'tickle') {
     mode = 'massage';
+    toggleButtonUse('.toolButton', false);
     $('#modeButton .modeText').html('Mode:&nbsp&nbspTease');
-    $('.toolButton').css('background-color', '#2d0007');
-    $('.toolButton').css('cursor', 'not-allowed');
-    $('.toolButton').attr('disabled', true);
-    $('.toolButton').removeClass('hover');
   }
   else {
     mode = 'tickle';
+    toggleButtonUse('.toolButton', true);
     $('#modeButton .modeText').html('Mode:&nbsp&nbspTickle');
-    $('.toolButton').css('background-color', '#960018');
-    $('.toolButton').css('cursor', 'pointer');
-    $('.toolButton').attr('disabled', false);
-    $('.toolButton').addClass('hover');
+
   }
   updateText();
   laughTimer.remove();
@@ -75,10 +85,7 @@ function toggleBrush() {
     tool = 'brush';
     $('.toolButton').css('background-color', '#960018');
     $('#brushButton').css('background-color', '#5A000E');
-    $('#modeButton').css('background-color', '#2d0007');
-    $('#modeButton').css('cursor', 'not-allowed');
-    $('#modeButton').attr('disabled', true);
-    $('#modeButton').removeClass('hover');
+    toggleButtonUse('#modeButton', false);
     setCurrentTool();
     if (selectedTool != 'brush' && selectedTool != 'hands') {
       selectedTool.destroy();
@@ -89,10 +96,8 @@ function toggleBrush() {
   else {
     tool = 'hands';
     $('#brushButton').css('background-color', '#960018');
-    $('#modeButton').css('background-color', '#960018');
-    $('#modeButton').css('cursor', 'pointer');
-    $('#modeButton').attr('disabled', false);
-    $('#modeButton').addClass('hover');
+    toggleButtonUse('#modeButton', false);
+
     setCurrentTool();
     if (selectedTool != 'hands') {
       selectedTool.destroy();
@@ -176,6 +181,8 @@ function toggleToothbrush() {
 }
 
 function toggleTies() {
+  leftFoot.anims.remove();
+  rightFoot.anims.remove();
   if (toetied) {
     toetied = false;
     idleSpeechTimer.remove()
@@ -200,10 +207,10 @@ function toggleTies() {
   else {
     toetied = true;
     leftFoot.x = 410;
-    leftFoot.y = 550;
+    leftFoot.y = 555;
     leftFoot.angle = 0;
     rightFoot.x = 710;
-    rightFoot.y = 550;
+    rightFoot.y = 555;
     rightFoot.angle = 0;
     idleSpeechTimer.remove()
     currQuote = getRandomText(toetiedtext);
@@ -215,12 +222,12 @@ function toggleTies() {
     stockTiesLeft.visible = true;
     stockTiesRight.visible = true;
     if (oiled) {
-      leftFoot.setTexture('leftFootTiedOiled');
-      rightFoot.setTexture('rightFootTiedOiled');
+      leftFoot.setTexture('leftFootTiedOiled', 2);
+      rightFoot.setTexture('rightFootTiedOiled', 2);
     }
     else {
-      leftFoot.setTexture('leftFootTied');
-      rightFoot.setTexture('rightFootTied');
+      leftFoot.setTexture('leftFootTied', 2);
+      rightFoot.setTexture('rightFootTied', 2);
     }
 
     $('#toetieButton').css('background-color', '#5A000E');
@@ -229,6 +236,8 @@ function toggleTies() {
 }
 
 function toggleOil() {
+  leftFoot.anims.remove();
+  rightFoot.anims.remove();
   if (oiled) {
     idleSpeechTimer.remove()
     currQuote = getRandomText(oiledremovetext);
@@ -238,8 +247,8 @@ function toggleOil() {
     playRelievedReaction()
 
     if (toetied) {
-      leftFoot.setTexture('leftFootTied');
-      rightFoot.setTexture('rightFootTied');
+      leftFoot.setTexture('leftFootTied', 2);
+      rightFoot.setTexture('rightFootTied', 2);
     }
     else {
       leftFoot.setTexture('leftFoot');
@@ -257,8 +266,8 @@ function toggleOil() {
     playSurprisedReaction();
 
     if (toetied) {
-      leftFoot.setTexture('leftFootTiedOiled');
-      rightFoot.setTexture('rightFootTiedOiled');
+      leftFoot.setTexture('leftFootTiedOiled', 2);
+      rightFoot.setTexture('rightFootTiedOiled', 2);
     }
     else {
       leftFoot.setTexture('leftFootOiled');

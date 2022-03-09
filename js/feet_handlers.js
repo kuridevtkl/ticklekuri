@@ -61,6 +61,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
   }
   footAnimPlaying = true;
   breatheAnimPlaying = false;
+  tiredFootAnimPlaying = false;
   teaseAnimPlaying = false;
   //Stop all speech timers
   holdTimer.remove();
@@ -471,4 +472,19 @@ function scrunchFootMassage(leftAnim, rightAnim) {
   });
   teaseTimerSet = true;
   reactionTimerSet = false;
+}
+
+function generateFootIdleAnim(foot) {
+  animString = foot;
+  if ( toetied ) {
+    animString += 'Toetied';
+  }
+  if ( oiled ) {
+    animString += 'Oiled';
+  }
+  animString += 'Idle'
+  if ( !toetied ) {
+    animString += Phaser.Math.Between(1, 3);
+  }
+  return animString;
 }

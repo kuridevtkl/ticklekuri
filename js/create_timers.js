@@ -1,6 +1,6 @@
-function createTimers(game) {
+function createTimers() {
     //Timer for triggering blinking animation
-  blinkTimer = game.time.addEvent({
+  blinkTimer = main.time.addEvent({
     delay: 6000,
     callback: function(){
       if (givenBreak && speechText.text === '...') {
@@ -24,20 +24,44 @@ function createTimers(game) {
         idleAnimPlaying = false;
       }
     },
-    callbackScope: game,
+    callbackScope: main,
     loop: true
-  })
+  });
+
+  leftFootIdleTimer = main.time.addEvent({
+    delay: Phaser.Math.Between(5000, 10000),
+    loop: true,
+    callback: function() {
+      if (givenBreak && !breatheAnimPlaying) {
+        animString = generateFootIdleAnim('left');
+        leftFoot.anims.play(animString);
+      }
+      leftFootIdleTimer.delay = Phaser.Math.Between(15000, 25000);
+    }
+  });
+
+  rightFootIdleTimer = main.time.addEvent({
+    delay: Phaser.Math.Between(5000, 10000),
+    loop: true,
+    callback: function() {
+      if (givenBreak  && !breatheAnimPlaying) {
+        animString = generateFootIdleAnim('right');
+        rightFoot.anims.play(animString);
+      }
+      rightFootIdleTimer.delay = Phaser.Math.Between(15000, 25000);
+    }
+  });
 
   //Timer to switch foot rotation between left or right
-  footRotateTimer = game.time.addEvent({
+  footRotateTimer = main.time.addEvent({
     delay: 200,
     callback: function(){
       //Check if foot has rotated to boundary, if so rotate away
       if (footCollided.bool) {
-        collideTimer = game.time.addEvent({
+        collideTimer = main.time.addEvent({
           delay: 10,
           callback: function(){footCollided.bool = false;},
-          callbackScope: game
+          callbackScope: main
         });
       }
       //Else randomize rotation direction
@@ -48,19 +72,19 @@ function createTimers(game) {
       }
 
     },
-    callbackScope: game,
+    callbackScope: main,
     loop: true
   });
 
   //Timer to set shake direction of upper body
-  shakeTimer = game.time.addEvent({
+  shakeTimer = main.time.addEvent({
     delay: 200,
     callback: function(){
       if (shakeCollided.bool) {
-        shakeCollideTimer = game.time.addEvent({
+        shakeCollideTimer = main.time.addEvent({
           delay: 10,
           callback: function(){shakeCollided.bool = false;},
-          callbackScope: game
+          callbackScope: main
         });
       }
       else {
@@ -70,19 +94,19 @@ function createTimers(game) {
       }
 
     },
-    callbackScope: game,
+    callbackScope: main,
     loop: true
   });
 
   //Timer to alternate idle movement of upperbody and feet
-  idleTimer = game.time.addEvent({
+  idleTimer = main.time.addEvent({
     delay: 2000,
     callback: function() {
       if (shakeCollided.bool) {
-        shakeCollideTimer = game.time.addEvent({
+        shakeCollideTimer = main.time.addEvent({
           delay: 2000,
           callback: function() {shakeCollided.bool = false;},
-          callbackScope: game
+          callbackScope: main
         });
       }
       else {
@@ -91,12 +115,12 @@ function createTimers(game) {
         idleDirection.bool = !idleDirection.bool;
       }
     },
-    callbackScope: game,
+    callbackScope: main,
     loop: true
   });
 
   //Timer to change direction of idle movement periodically
-  idleDirectionTimer = game.time.addEvent({
+  idleDirectionTimer = main.time.addEvent({
     delay: 30000,
     callback: function() {
       if( Phaser.Math.Between(0, 100) > 50 ) {
@@ -109,7 +133,7 @@ function createTimers(game) {
         idleDirection.bool = !idleDirection.bool;
       }
     },
-    callbackScope: game,
+    callbackScope: main,
     loop: true
   });
 
@@ -122,9 +146,10 @@ function createTimers(game) {
     delay: 3000,
     callback: function() {
       currQuote = '...';
+      idleSpeechTimerParameters2.delay = Phaser.Math.Between(7000, 15000);
       idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters2);
     },
-    callbackScope: game
+    callbackScope: main
   };
 
   idleSpeechTimerParameters2 = {
@@ -162,9 +187,9 @@ function createTimers(game) {
       }
       idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
     },
-    callbackScope: game
+    callbackScope: main
   };
-  idleSpeechTimer = game.time.addEvent(idleSpeechTimerParameters1);
+  idleSpeechTimer = main.time.addEvent(idleSpeechTimerParameters1);
 
   //Timer to change laugh periodically while being tickled
   //Will set appropriate text depending on current desperation
@@ -190,15 +215,15 @@ function createTimers(game) {
         }
       }
     },
-    callbackScope: game,
+    callbackScope: main,
     loop: true
   };
-  laughTimer = game.time.addEvent();
+  laughTimer = main.time.addEvent();
 
   //Declaration of timer to check if pointer held on a foot
-  holdTimer = game.time.addEvent();
-  reactionTimer = game.time.addEvent();
-  teaseTimer = game.time.addEvent();
-  breatheTimer = game.time.addEvent();
-  breakTimer = game.time.addEvent();
+  holdTimer = main.time.addEvent();
+  reactionTimer = main.time.addEvent();
+  teaseTimer = main.time.addEvent();
+  breatheTimer = main.time.addEvent();
+  breakTimer = main.time.addEvent();
 }

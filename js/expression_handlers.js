@@ -1,9 +1,34 @@
+function playUpperAnims(speed) {
+  const upperAnim = 'upper_' + speed;
+  const noseAnim = 'nose_' + speed;
+  const hairFrontAnim = 'hair_front_' + speed;
+  const hairBackAnim = 'hair_back_' + speed;
+  const hairShadowAnim = 'hair_shadow_' + speed;
+
+  upper.anims.play(upperAnim);
+  nose.anims.play(noseAnim);
+  hairFront.anims.play(hairFrontAnim);
+  hairBack.anims.play(hairBackAnim);
+  hairShadow.anims.play(hairShadowAnim);
+}
+
+function setUpperTexture() {
+  const upperSprite = clothingOptions[0];
+  const hairFrontSprite = hairstyleOptions[0] + '_front';
+  const hairBackSprite = hairstyleOptions[0] + '_back';
+  const hairShadowSprite = hairstyleOptions[0] + '_shadow';
+  upper.setTexture(upperSprite, 2);
+  nose.setTexture('kuri_nose', 2);
+  hairFront.setTexture(hairFrontSprite, 2);
+  hairBack.setTexture(hairBackSprite, 2);
+  hairShadow.setTexture(hairShadowSprite, 2);
+}
+
 function setStaticExpression(eyesImage, mouthImage) {
   removeListeners();
   idleAnimPlaying = false;
   toolReaction = false;
-  upper.setTexture('kuri_base');
-  nose.setTexture('kuri_nose');
+  setUpperTexture();
   eyes.setTexture(eyesImage);
   mouth.setTexture(mouthImage);
 }
@@ -12,10 +37,7 @@ function playFullExpression(eyesAnim, mouthAnim, speed) {
   removeListeners();
   idleAnimPlaying = false;
   toolReaction = false;
-  const upperAnim = 'upper_' + speed;
-  const noseAnim = 'nose_' + speed;
-  upper.anims.play(upperAnim);
-  nose.anims.play(noseAnim);
+  playUpperAnims(speed);
   eyes.anims.play(eyesAnim);
   mouth.anims.play(mouthAnim);
 }
@@ -24,11 +46,8 @@ function playChainedExpression(eyesTransition, eyesAnim, mouthAnim, speed) {
   removeListeners();
   idleAnimPlaying = false;
   toolReaction = false;
-  const upperAnim = 'upper_' + speed;
-  const noseAnim = 'nose_' + speed;
   eyes.anims.play(eyesTransition).on('animationcomplete', () => {
-    upper.anims.play(upperAnim);
-    nose.anims.play(noseAnim);
+    playUpperAnims(speed);
     mouth.anims.play(mouthAnim);
     eyes.anims.play(eyesAnim);
     eyes.removeListener('animationcomplete');
@@ -39,11 +58,8 @@ function playReversedChainedExpression(eyesTransition, eyesAnim, mouthAnim, spee
   removeListeners();
   idleAnimPlaying = false;
   toolReaction = false;
-  const upperAnim = 'upper_' + speed;
-  const noseAnim = 'nose_' + speed;
   eyes.anims.playReverse(eyesTransition).on('animationcomplete', () => {
-    upper.anims.play(upperAnim);
-    nose.anims.play(noseAnim);
+    playUpperAnims(speed);
     mouth.anims.play(mouthAnim);
     eyes.anims.play(eyesAnim);
     eyes.removeListener('animationcomplete');
@@ -143,6 +159,9 @@ function playReactionChainedBoth(eyesTransition1, eyesTransition2, eyesImage, mo
 
 function removeFaceAnims() {
   upper.anims.remove();
+  hairFront.anims.remove();
+  hairBack.anims.remove();
+  hairShadow.anims.remove();
   nose.anims.remove();
   eyes.anims.remove();
   mouth.anims.remove();

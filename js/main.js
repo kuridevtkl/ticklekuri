@@ -19,17 +19,17 @@ function preload ()
     sizeButtons();
     removeLoadScreen();
   });
-
-  loadAssets(this);
+  main = this;
+  loadAssets();
 }
 
 function create ()
 {
   scene = this;
-  createAssets(this);
+  createAssets();
   leftFoot.setInteractive();
   rightFoot.setInteractive();
-  createAnimations(this);
+  createAnimations();
   createTimers(this);
 
   //Speech and laugh text
@@ -143,6 +143,15 @@ function update()
   dy = y2 - y1;
 
   updateTool(x2, y2, dy);
+
+  if (!givenBreak || desperation >= 1300) {
+    toggleButtonUse('.outfitButton', false);
+    toggleButtonUse('#modeButton', false);
+  }
+  else {
+    toggleButtonUse('.outfitButton', true);
+    toggleButtonUse('#modeButton', true);
+  }
 
   //If mode in 'tickle' call tickleUpdate function
   if (mode == 'tickle') {

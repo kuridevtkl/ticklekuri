@@ -1,19 +1,27 @@
+// Reference to game object
+let main;
+
 //Feet sprite declaration and rotate point
 let leftFoot;
 let rightFoot;
-let leftCenter = {x: 410, y: 650};
-let rightCenter = {x: 710, y: 650};
+let leftCenter = {x: 410, y: 655};
+let rightCenter = {x: 710, y: 655};
 let stockTiesLeft;
 let stockTiesRight;
 
 //Upperbody sprite declaration and rotate point
+let hairstyleOptions = ['twintails', 'bangs', 'braids'];
+let clothingOptions = ['uniform', 'bra', 'bandaids'];
 let upper;
+let hairFront;
+let hairBack;
+let hairShadow;
 let mouth;
 let eyes;
 let nose;
 let annoyed;
 let upperContainer;
-let upperCenter = {x: 560, y: 475};
+let upperCenter = {x: 560, y: 465};
 let idleUpperSet = true;
 let canBlink = false;
 let idleAnimPlaying = true;
@@ -42,6 +50,7 @@ let leftTickled = false;
 let rightTickled = false;
 let givenBreak = true;
 let footAnimPlaying = false;
+let tiredFootAnimPlaying = false;
 let breatheAnimPlaying = false;
 let laughAnimPlaying = false;
 let breakTimer;
@@ -92,7 +101,7 @@ let laughTimerParameters;
 let currLaugh;
 let currBreathe;
 
-//letiables to store speech arrays
+//variables to store speech arrays
 let laughtext1;
 let laughtext2;
 let laughtext3;

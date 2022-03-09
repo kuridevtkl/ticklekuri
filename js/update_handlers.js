@@ -155,6 +155,26 @@ function tickleUpdate() {
       if (desperation > 0) {
         desperation -= 2;
       }
+
+      if (desperation > 1301 && !tiredFootAnimPlaying) {
+        tiredFootAnimPlaying = true;
+        if (!toetied && !oiled) {
+          leftFoot.anims.play('tiredLeftIdle');
+          rightFoot.anims.play('tiredRightIdle');
+        }
+        else if (!toetied && oiled) {
+          leftFoot.anims.play('tiredLeftOiledIdle');
+          rightFoot.anims.play('tiredRightOiledIdle');
+        }
+      }
+      else if (desperation === 1300 || desperation === 1301) {
+          tiredFootAnimPlaying = false;
+          leftFootIdleAnim = generateFootIdleAnim('left');
+          rightFootIdleAnim = generateFootIdleAnim('right');
+          leftFoot.anims.play(leftFootIdleAnim);
+          rightFoot.anims.play(rightFootIdleAnim);
+      }
+
       if (broken && desperation > 1300) {
         speechText.setText(currBreathe);
         if (desperation >= 1300 && desperation <= 1302) {

@@ -29,6 +29,7 @@ function resize() {
 function removeLoadScreen() {
   $('.menuButton').css({'visibility': 'visible'});
   $('#toolButtons').css({'visibility': 'visible'});
+  $('#outfitButtons').css({'visibility': 'visible'});
   $('#title').css({'visibility': 'visible'});
   $('#loadScreen').remove();
 }
@@ -57,6 +58,9 @@ function sizeButtons() {
   $('#toolButtons').css({'font-size': scaledFontSize + 'px'});
   $('.toolIcon').width(.08 * bodyHeight);
   $('.toolIcon').height(.08 * bodyHeight);
+
+  $('#outfitButtons').css({'top': .4 * bodyHeight, 'right': leftOffset});
+  $('#outfitButtons').css({'font-size': scaledFontSize + 'px'});
 
   $('#name').css({'font-size': .075 * bodyHeight + 'px'});
   $('#version').css({'font-size': .02 * bodyHeight + 'px'});
