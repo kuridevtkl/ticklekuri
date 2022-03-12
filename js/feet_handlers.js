@@ -101,7 +101,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
   }
   //Set laugh speech to be displayed based on desperation
   if (broken) {
-    speechText.setFontSize(23);
+    speechText.setFontSize(22);
     speechText.setColor('#ff0000');
     wasTired = true;
     if(!laughAnimPlaying) {

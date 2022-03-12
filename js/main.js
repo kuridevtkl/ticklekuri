@@ -36,12 +36,12 @@ function create ()
   speechText = this.add.text(0, 0, '...',
   {
     fontFamily: 'custom, Helvetica',
-    fontSize: 22,
+    fontSize: 21,
     color: '#960018',
     stroke: '#000000',
     strokeThickness: 0,
     align: 'center',
-    wordWrap: { width: 545, useAdvancedWrap: true }
+    wordWrap: { width: 540, useAdvancedWrap: true }
   });
   
   //Add pointer event handlers to feet
