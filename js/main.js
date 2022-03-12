@@ -36,12 +36,12 @@ function create ()
   speechText = this.add.text(0, 0, '...',
   {
     fontFamily: 'custom, Helvetica',
-    fontSize: 26,
+    fontSize: 22,
     color: '#960018',
     stroke: '#000000',
     strokeThickness: 0,
     align: 'center',
-    wordWrap: { width: 475, useAdvancedWrap: true }
+    wordWrap: { width: 545, useAdvancedWrap: true }
   });
   
   //Add pointer event handlers to feet
@@ -146,10 +146,14 @@ function update()
 
   if (!givenBreak || desperation >= 1300) {
     toggleButtonUse('.outfitButton', false);
+    toggleButtonUse('#blindfoldButton', false);
+    toggleButtonUse('#gagButton', false);
     toggleButtonUse('#modeButton', false);
   }
   else {
     toggleButtonUse('.outfitButton', true);
+    toggleButtonUse('#blindfoldButton', true, blindfold.visible ? '#5A000E' : '#960018');
+    toggleButtonUse('#gagButton', true, gagged ? '#5A000E' : '#960018');
     toggleButtonUse('#modeButton', true);
   }
 

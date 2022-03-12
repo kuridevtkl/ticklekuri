@@ -4,9 +4,11 @@ function createAnimations() {
   createUpperBodyAnims(clothingOptions[0]);
   createHairAnims(hairstyleOptions[0] + '_front', hairstyleOptions[0] + '_back', hairstyleOptions[0] + '_shadow');
   createNoseAnims();
+  createBlindfoldAnims();
   createFootAnims();
   createIdleFootAnims();
   createLaughingAnims();
+  createGaggedAnims();
   createBlinkingAnims();
   createTalkingAnims();
   createBreatheAnims();
@@ -15,8 +17,8 @@ function createAnimations() {
   createToolAnims();
 }
 
-function generateMoveAnims(key, spritesheet, performUpdate) {
-  for (let i = 10; i <= 30; i += 2) {
+function generateMoveAnims(key, spritesheet, performUpdate, startFramerate = 10, endFramerate = 30) {
+  for (let i = startFramerate; i <= endFramerate; i += 2) {
     if (performUpdate) {
       main.anims.remove(key + '_' + i);
     }
@@ -41,6 +43,10 @@ function createHairAnims(front, back, shadow) {
 
 function createNoseAnims() {
   generateMoveAnims('nose', 'kuri_nose', false);
+}
+
+function createBlindfoldAnims() {
+  generateMoveAnims('blindfold', 'blindfold', false);
 }
 
 function createFootAnims() {
@@ -245,7 +251,7 @@ function createFootAnims() {
 
   main.anims.create({
     key: 'tickleLeftTiedOiled',
-    frames: main.anims.generateFrameNumbers('leftFootTiedOiled', {frames: [centerLoopFrames]}),
+    frames: main.anims.generateFrameNumbers('leftFootTiedOiled', {frames: centerLoopFrames}),
     frameRate: 10,
     repeat: -1,
   });
@@ -565,6 +571,20 @@ function createBlinkingAnims() {
     yoyo: true,
     frameRate: 20,
   });
+
+  main.anims.create({
+    key: 'doubleBlink1',
+    frames: main.anims.generateFrameNumbers('blink1c', {frames: [1, 2, 3, 2]}),
+    repeat: 1,
+    frameRate: 25,
+  });
+
+  main.anims.create({
+    key: 'doubleBlink2',
+    frames: main.anims.generateFrameNumbers('blink4', {frames: [1, 2, 3, 2]}),
+    repeat: 1,
+    frameRate: 25,
+  });
 }
 
 function createLaughingAnims() {
@@ -581,7 +601,6 @@ function createLaughingAnims() {
     frameRate: 16,
     repeat: -1,
   });
-
 
   main.anims.create({
     key: 'laughing2_eyes',
@@ -805,6 +824,82 @@ function createLaughingAnims() {
     frames: main.anims.generateFrameNumbers('massage_eyes', { frames: centerLoopFrames }),
     frameRate: 10,
     repeat: -1,
+  });
+}
+
+function createGaggedAnims() {
+  generateMoveAnims('laughing1_gagged', 'laugh1_gagged', false, 12, 18);
+  generateMoveAnims('laughing2_gagged', 'laugh2_gagged', false, 16, 22);
+  generateMoveAnims('laughing3_gagged', 'laugh3_gagged', false, 20, 26);
+  generateMoveAnims('laughing4_gagged', 'laugh4_gagged', false, 24, 30);
+
+  main.anims.create({
+    key: 'tired1_gagged',
+    frames: main.anims.generateFrameNumbers('tired1_gagged', { frames: centerLoopFrames }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'tired2_gagged',
+    frames: main.anims.generateFrameNumbers('tired2_gagged', { frames: centerLoopFrames }),
+    frameRate: 14,
+    repeat: -1,
+  });
+  
+  main.anims.create({
+    key: 'tired3_gagged',
+    frames: main.anims.generateFrameNumbers('tired2_gagged', { frames: centerLoopFrames }),
+    frameRate: 18,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'talking_gagged1',
+    frames: main.anims.generateFrameNumbers('talking_gagged', { frames: [2, 3, 0, 3, 1] }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  main.anims.create({
+    key: 'talking_gagged2',
+    frames: main.anims.generateFrameNumbers('talking_gagged', { frames: [1, 2, 3, 0, 2] }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  main.anims.create({
+    key: 'talking_gagged3',
+    frames: main.anims.generateFrameNumbers('talking_gagged', { frames: [1, 2, 1, 3, 0] }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  main.anims.create({
+    key: 'gagged_eyes',
+    frames: main.anims.generateFrameNumbers('gagged_eyes', { frames: [0] }),
+    frameRate: 7,
+    repeat: 7
+  });
+
+  main.anims.create({
+    key: 'gagged_blush_eyes',
+    frames: main.anims.generateFrameNumbers('gagged_blush_eyes', { frames: [0] }),
+    frameRate: 7,
+    repeat: 7
+  });
+
+  main.anims.create({
+    key: 'gagged_broken_eyes',
+    frames: main.anims.generateFrameNumbers('gagged_broken_eyes', { frames: [0] }),
+    frameRate: 7,
+    repeat: 7
+  });
+
+  main.anims.create({
+    key: 'gagged_reaction_mouth',
+    frames: main.anims.generateFrameNumbers('gagged_reaction_mouth', { frames: [3, 0, 2, 1, 4, 3, 1, 2, 4, 0, 5] }),
+    frameRate: 7
   });
 }
 

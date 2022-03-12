@@ -59,7 +59,7 @@ function sizeButtons() {
   $('.toolIcon').width(.08 * bodyHeight);
   $('.toolIcon').height(.08 * bodyHeight);
 
-  $('#outfitButtons').css({'top': .4 * bodyHeight, 'right': leftOffset});
+  $('#outfitButtons').css({'top': .25 * bodyHeight, 'right': leftOffset});
   $('#outfitButtons').css({'font-size': scaledFontSize + 'px'});
 
   $('#name').css({'font-size': .075 * bodyHeight + 'px'});

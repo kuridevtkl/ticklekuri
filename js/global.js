@@ -18,6 +18,7 @@ let hairBack;
 let hairShadow;
 let mouth;
 let eyes;
+let blindfold;
 let nose;
 let annoyed;
 let upperContainer;
@@ -36,6 +37,7 @@ let tool = 'hands';
 let selectedTool = 'hands';
 let toetied = false;
 let oiled = false;
+let gagged = false;
 let toggleButton;
 let wasMassaged = false;
 let wasTeased = false;
@@ -128,6 +130,10 @@ let idletext4;
 let massageidletext;
 let starttext;
 let toetiedtext;
+let blindfoldontext;
+let blindfoldofftext;
+let gaggedtext;
+let ungaggedtext;
 
 //Desperation and pleasure score
 let desperation = 0;

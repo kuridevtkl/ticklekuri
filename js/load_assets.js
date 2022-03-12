@@ -33,8 +33,8 @@ function loadBase() {
     main.load.spritesheet('braids_back', 'assets/kuri/hair/braids/braids_back.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('braids_shadow', 'assets/kuri/hair/braids/braids_shadow.png', {frameWidth: 490, frameHeight: 760});
     
-
     main.load.spritesheet('kuri_nose', 'assets/kuri/base/kuri_nose.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('blindfold', 'assets/kuri/base/blindfold.png', {frameWidth: 200, frameHeight: 200});
     main.load.image('annoyed', 'assets/kuri/base/annoyed.png');
 }
 
@@ -67,6 +67,10 @@ function loadIdle() {
 
     main.load.image('idle1_mouth', 'assets/kuri/idle/idle1_mouth.png');
     main.load.image('idle1c_mouth', 'assets/kuri/idle/idle1c_mouth.png');
+
+    main.load.image('idle1_gagged', 'assets/kuri/idle/idle1_gagged.png');
+    main.load.image('idle2_gagged', 'assets/kuri/idle/idle2_gagged.png');
+    main.load.image('idle3_gagged', 'assets/kuri/idle/idle3_gagged.png');
 }   
 
 function loadBlinking() {
@@ -116,6 +120,12 @@ function loadLaughing() {
 
     main.load.spritesheet('massage_eyes', 'assets/kuri/laugh/massage_eyes.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('massage_mouth', 'assets/kuri/laugh/massage_mouth.png', {frameWidth: 200, frameHeight: 200});
+
+    main.load.spritesheet('laugh1_gagged', 'assets/kuri/laugh/laugh1_gagged.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('laugh2_gagged', 'assets/kuri/laugh/laugh2_gagged.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('laugh3_gagged', 'assets/kuri/laugh/laugh3_gagged.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('laugh4_gagged', 'assets/kuri/laugh/laugh4_gagged.png', {frameWidth: 200, frameHeight: 200});
+
 }
 
 function loadTeasing() {
@@ -133,6 +143,10 @@ function loadTeasing() {
 
     main.load.image('tease4_eyes', 'assets/kuri/tease/tease4_eyes.png');
     main.load.image('tease4_mouth', 'assets/kuri/tease/tease4_mouth.png');
+
+    main.load.image('tease1_gagged', 'assets/kuri/tease/tease1_gagged.png');
+    main.load.image('tease2_gagged', 'assets/kuri/tease/tease2_gagged.png');
+    main.load.image('tease3_gagged', 'assets/kuri/tease/tease3_gagged.png');
 }
 
 function loadTalking() {
@@ -140,6 +154,8 @@ function loadTalking() {
     main.load.spritesheet('talking2_mouth', 'assets/kuri/speech/talking2_mouth.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('talking3_mouth', 'assets/kuri/speech/talking3_mouth.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('talking4_mouth', 'assets/kuri/speech/talking4_mouth.png', {frameWidth: 200, frameHeight: 200});
+
+    main.load.spritesheet('talking_gagged', 'assets/kuri/speech/talking_gagged.png', {frameWidth: 200, frameHeight: 200});
 
     main.load.image('talking1-1_eyes', 'assets/kuri/speech/talking1-1_eyes.png');
     main.load.image('talking1-2_eyes', 'assets/kuri/speech/talking1-2_eyes.png');
@@ -171,12 +187,19 @@ function loadBreathing() {
 
     main.load.spritesheet('tired3_eyes', 'assets/kuri/breathe/tired3_eyes.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('tired3_mouth', 'assets/kuri/breathe/tired3_mouth.png', {frameWidth: 200, frameHeight: 200});
+
+    main.load.spritesheet('tired1_gagged', 'assets/kuri/breathe/tired1_gagged.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('tired2_gagged', 'assets/kuri/breathe/tired2_gagged.png', {frameWidth: 200, frameHeight: 200});
 }
 
 function loadReactions() {
     main.load.image('surprised_eyes', 'assets/kuri/speech/surprised_eyes.png');
     main.load.image('surprised_blush_eyes', 'assets/kuri/speech/surprised_blush_eyes.png');
     main.load.image('surprised_broken_eyes', 'assets/kuri/speech/surprised_broken_eyes.png');
+
+    main.load.spritesheet('gagged_eyes', 'assets/kuri/speech/gagged_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('gagged_blush_eyes', 'assets/kuri/speech/gagged_blush_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('gagged_broken_eyes', 'assets/kuri/speech/gagged_broken_eyes.png', {frameWidth: 200, frameHeight: 200});
 
     main.load.image('reaction1_eyes', 'assets/kuri/speech/reaction1_eyes.png');
     main.load.image('reaction1c_eyes', 'assets/kuri/speech/reaction1c_eyes.png');
@@ -186,6 +209,7 @@ function loadReactions() {
     main.load.image('reaction4c_eyes', 'assets/kuri/speech/reaction4c_eyes.png');
 
     main.load.spritesheet('reaction4c_mouth', 'assets/kuri/speech/reaction4c_mouth.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('gagged_reaction_mouth', 'assets/kuri/speech/gagged_reaction_mouth.png', {frameWidth: 200, frameHeight: 200});
 }
 
 function loadTransitions() {
@@ -252,7 +276,13 @@ function loadText() {
     main.load.json('oiledtext', 'assets/text/default/oiledtext.json');
     main.load.json('oiledremovetext', 'assets/text/default/oiledremovetext.json')
 
-    main.load.json('usetoothbrushtext', 'assets/text/default/usetoothbrushtext.json')
+    main.load.json('blindfoldontext', 'assets/text/default/blindfoldontext.json');
+    main.load.json('blindfoldofftext', 'assets/text/default/blindfoldofftext.json');
+
+    main.load.json('gaggedtext', 'assets/text/default/gaggedtext.json');
+    main.load.json('ungaggedtext', 'assets/text/default/ungaggedtext.json');
+
+    main.load.json('usetoothbrushtext', 'assets/text/default/usetoothbrushtext.json');
 
     main.load.json('brush_laughtext1', 'assets/text/brush/laughtext1.json');
     main.load.json('brush_laughtext2', 'assets/text/brush/laughtext2.json');

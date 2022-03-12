@@ -149,7 +149,7 @@ function tickleUpdate() {
       wasTeased = false;
       tickleState1 = false;
       tickleState2 = false;
-      speechText.setFontSize(26)
+      speechText.setFontSize(22);
       speechText.setColor('#960018');
       //Remove desperation over time
       if (desperation > 0) {

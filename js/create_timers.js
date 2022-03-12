@@ -3,7 +3,7 @@ function createTimers() {
   blinkTimer = main.time.addEvent({
     delay: 6000,
     callback: function(){
-      if (givenBreak && speechText.text === '...') {
+      if (givenBreak && speechText.text === '...' && !blindfold.visible) {
         if ( broken ) {
           playEyesExpression('blink4')
         }

@@ -10,20 +10,25 @@ function createAssets() {
   mouth = main.add.sprite(0, -8, 'idle1_mouth').setScale(upperScale);
   eyes = main.add.sprite(0, -8, 'idle1_eyes').setScale(upperScale);
   nose = main.add.sprite(0, -8, 'kuri_nose', 2).setScale(upperScale);
+
+  blindfold = main.add.sprite(0, -8, 'blindfold', 2).setScale(upperScale);
   annoyed = main.add.sprite(-60, -100, 'annoyed').setScale(upperScale);
 
   upperContainer.add(hairBack);
   upperContainer.add(upper);
   upperContainer.add(hairShadow);
   upperContainer.add(eyes);
+  upperContainer.add(blindfold);
   upperContainer.add(hairFront);
   upperContainer.add(mouth);
   upperContainer.add(nose);
   upperContainer.add(annoyed);
+
+  blindfold.visible = false;
   annoyed.visible = false;
 
-  textbox = main.add.image(555, 40, 'textbox');
-  textboxTriangle = main.add.image(555, 76.5, 'textboxtriangle').setScale(.75);
+  textbox = main.add.image(555, 50, 'textbox').setAlpha(0.95);
+  textboxTriangle = main.add.image(555, 91.5, 'textboxtriangle').setScale(.75).setAlpha(0.95);
   stockTiesLeft = main.add.image(413, 510, 'stockTiesLeft');
   stockTiesRight = main.add.image(707, 510, 'stockTiesRight');
   stockTiesLeft.visible = false;
@@ -61,5 +66,9 @@ function createAssets() {
   releasetoetext = main.cache.json.get('releasetoetext');
   oiledtext = main.cache.json.get('oiledtext');
   oiledremovetext = main.cache.json.get('oiledremovetext');
+  blindfoldontext = main.cache.json.get('blindfoldontext');
+  blindfoldofftext = main.cache.json.get('blindfoldofftext');
+  gaggedtext = main.cache.json.get('gaggedtext');
+  ungaggedtext = main.cache.json.get('ungaggedtext');
   usetoothbrushtext = main.cache.json.get('usetoothbrushtext');
 }

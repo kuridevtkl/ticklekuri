@@ -1,12 +1,14 @@
 function playUpperAnims(speed) {
   const upperAnim = 'upper_' + speed;
   const noseAnim = 'nose_' + speed;
+  const blindfoldAnim = 'blindfold_' + speed;
   const hairFrontAnim = 'hair_front_' + speed;
   const hairBackAnim = 'hair_back_' + speed;
   const hairShadowAnim = 'hair_shadow_' + speed;
 
   upper.anims.play(upperAnim);
   nose.anims.play(noseAnim);
+  blindfold.anims.play(blindfoldAnim);
   hairFront.anims.play(hairFrontAnim);
   hairBack.anims.play(hairBackAnim);
   hairShadow.anims.play(hairShadowAnim);
@@ -19,6 +21,7 @@ function setUpperTexture() {
   const hairShadowSprite = hairstyleOptions[0] + '_shadow';
   upper.setTexture(upperSprite, 2);
   nose.setTexture('kuri_nose', 2);
+  blindfold.setTexture('blindfold', 2);
   hairFront.setTexture(hairFrontSprite, 2);
   hairBack.setTexture(hairBackSprite, 2);
   hairShadow.setTexture(hairShadowSprite, 2);
@@ -28,6 +31,11 @@ function setStaticExpression(eyesImage, mouthImage) {
   removeListeners();
   idleAnimPlaying = false;
   toolReaction = false;
+
+  if (gagged && mouthImage.includes('tease')) {
+    mouthImage = getGaggedTease();
+  }
+
   setUpperTexture();
   eyes.setTexture(eyesImage);
   mouth.setTexture(mouthImage);
@@ -37,6 +45,14 @@ function playFullExpression(eyesAnim, mouthAnim, speed) {
   removeListeners();
   idleAnimPlaying = false;
   toolReaction = false;
+
+  if (gagged && mouthAnim.includes('tired')) {
+    mouthAnim = getGaggedBreathing();
+  }
+  if (gagged && mouthAnim.includes('laughing')) {
+    mouthAnim = getGaggedLaughing(speed);
+  }
+
   playUpperAnims(speed);
   eyes.anims.play(eyesAnim);
   mouth.anims.play(mouthAnim);
@@ -46,6 +62,14 @@ function playChainedExpression(eyesTransition, eyesAnim, mouthAnim, speed) {
   removeListeners();
   idleAnimPlaying = false;
   toolReaction = false;
+
+  if (gagged && mouthAnim.includes('tired')) {
+    mouthAnim = getGaggedBreathing();
+  }
+  if (gagged && mouthAnim.includes('laughing')) {
+    mouthAnim = getGaggedLaughing(speed);
+  }
+
   eyes.anims.play(eyesTransition).on('animationcomplete', () => {
     playUpperAnims(speed);
     mouth.anims.play(mouthAnim);
@@ -58,6 +82,14 @@ function playReversedChainedExpression(eyesTransition, eyesAnim, mouthAnim, spee
   removeListeners();
   idleAnimPlaying = false;
   toolReaction = false;
+
+  if (gagged && mouthAnim.includes('tired')) {
+    mouthAnim = getGaggedBreathing();
+  }
+  if (gagged && mouthAnim.includes('laughing')) {
+    mouthAnim = getGaggedLaughing(speed);
+  }
+
   eyes.anims.playReverse(eyesTransition).on('animationcomplete', () => {
     playUpperAnims(speed);
     mouth.anims.play(mouthAnim);
@@ -73,13 +105,27 @@ function playEyesExpression(eyesAnim) {
   eyes.anims.play(eyesAnim);
 }
 
+function playMouthExpression(mouthAnim) {
+  removeListeners();
+  if (gagged) {
+    mouthAnim = getGaggedTalking();
+  }
+  idleAnimPlaying = true;
+  toolReaction = false;
+  mouth.anims.play(mouthAnim);
+}
+
 function playTalkingExpression(talkingLevel, talkingVariant) {
   removeListeners();
   idleAnimPlaying = true;
   toolReaction = false;
   const idleSprites = getIdleSprites();
-  const eyesImage = 'talking' + talkingLevel + '-' + talkingVariant + '_eyes';
-  const mouthAnim = 'talking' + talkingLevel + '-' + talkingVariant + '_mouth';
+  let eyesImage = 'talking' + talkingLevel + '-' + talkingVariant + '_eyes';
+  let mouthAnim = 'talking' + talkingLevel + '-' + talkingVariant + '_mouth';
+
+  if (gagged) {
+    mouthAnim = getGaggedTalking();
+  }
 
   eyes.anims.remove();
   eyes.setTexture(eyesImage);
@@ -92,8 +138,14 @@ function playTalkingExpression(talkingLevel, talkingVariant) {
 
 function playReactionExpression(eyesImage, mouthAnim) {
   removeListeners();
+  removeFaceAnims();
   idleAnimPlaying = true;
   const idleSprites = getIdleSprites();
+
+  if (gagged) {
+    mouthAnim = getGaggedTalking();
+  }
+
   mouth.anims.play(mouthAnim).on('animationcomplete', () => {
     idleAnimPlaying = false;
     toolReaction = false;
@@ -105,8 +157,14 @@ function playReactionExpression(eyesImage, mouthAnim) {
 
 function playReactionChainedStart(eyesTransition, eyesImage, mouthAnim) {
   removeListeners();
+  removeFaceAnims();
   idleAnimPlaying = true;
   const idleSprites = getIdleSprites();
+
+  if (gagged) {
+    mouthAnim = getGaggedTalking();
+  }
+
   eyes.anims.play(eyesTransition).on('animationcomplete', () => {
     mouth.anims.play(mouthAnim).on('animationcomplete', () => {
       idleAnimPlaying = false;
@@ -122,9 +180,15 @@ function playReactionChainedStart(eyesTransition, eyesImage, mouthAnim) {
 
 function playReactionChainedEnd(eyesTransition, eyesImage, mouthAnim) {
   removeListeners();
+  removeFaceAnims();
   idleAnimPlaying = true;
   const idleSprites = getIdleSprites();
   eyes.setTexture(eyesImage);
+  
+  if (gagged && !mouthAnim.includes('gagged')) {
+    mouthAnim = getGaggedTalking();
+  }
+
   mouth.anims.play(mouthAnim).on('animationcomplete', () => {
     mouth.removeListener('animationcomplete');
     eyes.anims.play(eyesTransition).on('animationcomplete', () => {
@@ -139,8 +203,14 @@ function playReactionChainedEnd(eyesTransition, eyesImage, mouthAnim) {
 
 function playReactionChainedBoth(eyesTransition1, eyesTransition2, eyesImage, mouthAnim) {
   removeListeners();
+  removeFaceAnims();
   idleAnimPlaying = true;
   const idleSprites = getIdleSprites();
+
+  if (gagged) {
+    mouthAnim = getGaggedTalking();
+  }
+
   eyes.anims.play(eyesTransition1).on('animationcomplete', () => {
     eyes.removeListener('animationcomplete');
     mouth.anims.play(mouthAnim).on('animationcomplete', () => {
@@ -163,6 +233,7 @@ function removeFaceAnims() {
   hairBack.anims.remove();
   hairShadow.anims.remove();
   nose.anims.remove();
+  blindfold.anims.remove();
   eyes.anims.remove();
   mouth.anims.remove();
 }
@@ -174,15 +245,71 @@ function removeListeners() {
 }
 
 function getIdleSprites() {
+  if (gagged) {
+    if (broken) {
+      return ['idle4_eyes', 'idle3_gagged'];
+    } else if (pleasure > 1000) {
+      return ['idle1c_eyes', 'idle1_gagged'];
+    } else if (maxDesperation < 1500) {
+      return ['idle1_eyes', 'idle1_gagged'];
+    } else if (maxDesperation < 3200) {
+      return ['idle2_eyes', 'idle2_gagged'];
+    } else {
+      return ['idle3_eyes', 'idle3_gagged'];
+    }
+  }
+  else {
+    if (broken) {
+      return ['idle4_eyes', 'idle1_mouth'];
+    } else if (pleasure > 1000) {
+      return ['idle1c_eyes', 'idle1c_mouth'];
+    } else if (maxDesperation < 1500) {
+      return ['idle1_eyes', 'idle1_mouth'];
+    } else if (maxDesperation < 3200) {
+      return ['idle2_eyes', 'idle1_mouth'];
+    } else {
+      return ['idle3_eyes', 'idle1_mouth'];
+    }
+  }
+}
+
+function getGaggedTalking() {
+  const talkingNum = Phaser.Math.Between(1,3);
+  return 'talking_gagged' + talkingNum;
+}
+
+function getGaggedLaughing(speed) {
   if (broken) {
-    return ['idle4_eyes', 'idle1_mouth'];
-  } else if (pleasure > 1000) {
-    return ['idle1c_eyes', 'idle1c_mouth'];
-  } else if (maxDesperation < 1500) {
-    return ['idle1_eyes', 'idle1_mouth'];
-  } else if (maxDesperation < 3200) {
-    return ['idle2_eyes', 'idle1_mouth'];
+    return 'laughing4_gagged_' + speed;
+  } else if (desperation > 3000) {
+    return 'laughing3_gagged_' + speed;
+  } else if (desperation > 1300) {
+    return 'laughing2_gagged_' + speed;
   } else {
-    return ['idle3_eyes', 'idle1_mouth'];
+    return 'laughing1_gagged_' + speed;
+  }
+}
+
+function getGaggedBreathing() {
+  if (broken && desperation > 1300) {
+    return 'tired3_gagged';
+  } else if (desperation > 3000) {
+    return 'tired2_gagged';
+  } else if (desperation > 1300) {
+    return 'tired1_gagged';
+  } else {
+    return 'tired3_gagged';
+  }
+}
+
+function getGaggedTease() {
+  if (broken && desperation > 1300) {
+    return 'tease3_gagged';
+  } else if (desperation > 3000) {
+    return 'tease3_gagged';
+  } else if (desperation > 1300) {
+    return 'tease2_gagged';
+  } else {
+    return 'tease1_gagged';
   }
 }

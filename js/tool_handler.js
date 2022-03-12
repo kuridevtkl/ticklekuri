@@ -1,6 +1,6 @@
-function toggleButtonUse(selector, enable) {
+function toggleButtonUse(selector, enable, enableColor='#960018') {
   if (enable) {
-    $(selector).css('background-color', '#960018');
+    $(selector).css('background-color', enableColor);
     $(selector).css('cursor', 'pointer');
     $(selector).attr('disabled', false);
     $(selector).addClass('hover');
@@ -340,6 +340,46 @@ function toggleSpeech() {
   }
 }
 
+function toggleBlindfold() {
+  idleSpeechTimer.remove();
+
+  if (blindfold.visible) {
+    $('#blindfoldButton').css('background-color', '#960018');
+    currQuote = getRandomText(blindfoldofftext);
+    playBlinkingReaction();
+  }
+  else {
+    $('#blindfoldButton').css('background-color', '#5A000E');
+    currQuote = getRandomText(blindfoldontext);
+    playSurprisedReaction();
+  }
+
+  idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
+  idleSpeechTimerSet = true;
+  speechText.setText(currQuote);
+  blindfold.visible = !blindfold.visible;
+}
+
+function toggleGag() {
+  idleSpeechTimer.remove();
+  $('#gagButton').css('background-color', gagged ? '#5A000E' : '#960018');
+  if (gagged) {
+    gagged = !gagged;
+    currQuote = getRandomText(ungaggedtext);
+    currLaugh = getRandomLaugh(broken ? laughtext4 : laughtext1);
+    playRelievedReaction();
+  }
+  else {
+    currQuote = getRandomText(gaggedtext);
+    currLaugh = convertToGagspeak(currLaugh);
+    gagged = !gagged;
+    playGaggedReaction();
+  }
+  speechText.setText(currQuote);
+  idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
+  idleSpeechTimerSet = true;
+}
+
 function playSurprisedReaction() {
   if ( broken && desperation < 1300 ) {
     playReactionExpression('surprised_broken_eyes', 'reaction_surprised_mouth');
@@ -375,6 +415,35 @@ function playRelievedReaction() {
     }
     else {
       playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');
+    }
+  }
+}
+
+function playBlinkingReaction() {
+  if (broken) {
+    playReactionChainedStart('doubleBlink2', 'talking4-3_eyes', 'reaction_relieved_mouth');
+  }
+  else {
+    playReactionChainedStart('doubleBlink1', 'reaction1c_eyes', 'reaction_relieved_mouth');
+  }
+}
+
+function playGaggedReaction() {
+  if ( broken && desperation < 1300 ) {
+    playReactionChainedEnd('gagged_broken_eyes', 'surprised_broken_eyes', 'gagged_reaction_mouth');
+  }
+  else if( desperation < 1300 ) {
+    if (wasMassaged && (pleasure > 1000)) {
+      playReactionChainedEnd('gagged_blush_eyes', 'surprised_blush_eyes', 'gagged_reaction_mouth');
+    }
+    else {
+      if (maxDesperation < 1500) {
+        playReactionChainedEnd('gagged_eyes', 'surprised_eyes', 'gagged_reaction_mouth');
+      }
+      else {
+        playReactionChainedEnd('gagged_blush_eyes', 'surprised_blush_eyes', 'gagged_reaction_mouth');
+
+      }
     }
   }
 }
