@@ -208,6 +208,45 @@ function tickleUpdate() {
           breatheAnimPlaying = true;
         }
       }
+      else if (aroused && desperation > 1300) {
+        speechText.setText(currBreathe);
+        if (desperation >= 1300 && desperation <= 1302) {
+          speechText.setText(getRandomText(massagereactiontext3));
+          //Reset speech to default '...' after 3 seconds
+          reactionTimer = scene.time.addEvent({
+            delay: 3000,
+            callback: function() {
+              speechText.setText('...');
+            },
+            callbackScope: scene
+          });
+          //Load next speech text to be displayed when massaged/tickled
+          if (mode == 'massage') {
+            currLaugh = getRandomLaugh(massagetext);
+          }
+          else {
+            currLaugh = getRandomLaugh(laughtext4);
+          }
+        }
+        if (!breatheAnimPlaying) {
+          if ( tool === 'hands') {
+            playReversedChainedExpression('breathe1a_transition', 'tired4_eyes', 'tired4_mouth', 14);
+          }
+          else if (tool === 'brush') {
+            playReversedChainedExpression('breathe1ba_transition', 'tired4_eyes', 'tired4_mouth', 14);
+          }
+          else if (tool === 'feather') {
+            playReversedChainedExpression('breathe1fa_transition', 'tired4_eyes', 'tired4_mouth', 14);
+          }
+          else if (tool === 'toothbrush') {
+            playReversedChainedExpression('breathe1ta_transition', 'tired4_eyes', 'tired4_mouth', 14);
+          }
+          else {
+            playFullExpression('tired4_eyes', 'tired4_mouth', 14);
+          }
+          breatheAnimPlaying = true;
+        }
+      }
       //If depseration is > 3000, start playing tired reaction and display corresponding text
       else if (desperation > 3000) {
         speechText.setText(currBreathe);
@@ -303,6 +342,42 @@ function tickleUpdate() {
           }
           if (!reactionTimerSet) {
             speechText.setText(getRandomText(reactiontext4));
+            //Reset speech after 3 seconds
+            reactionTimer = scene.time.addEvent({
+              delay: 3000,
+              callback: function() {
+                speechText.setText('...');
+              },
+              callbackScope: scene
+            });
+          }
+        }
+        else if (aroused) {
+          if (!idleAnimPlaying && !idleUpperSet) {
+            let talkingAnim = 'talking5-' + Phaser.Math.Between(1,3) + '_mouth';
+            if (wasTired) {
+              playReactionChainedStart('reaction1a_transition', 'talking5-3_eyes', talkingAnim)
+            }
+            else if (tool === 'hands') {
+              playReversedReactionChainedStart('laughing1a_transition', 'talking5-3_eyes', talkingAnim);
+            }
+            else if (tool === 'brush') {
+              playReversedReactionChainedStart('laughing1ba_transition', 'talking5-3_eyes', talkingAnim);
+            }
+            else if (tool === 'feather') {
+              playReversedReactionChainedStart('laughing1fa_transition', 'talking5-3_eyes', talkingAnim);
+            }
+            else if (tool === 'toothbrush') {
+              playReversedReactionChainedStart('laughing1fa_transition', 'talking5-3_eyes', talkingAnim);
+            }
+            else {
+              playReactionExpression('talking5-3_eyes', talkingAnim);
+            }
+            idleUpperSet = true;
+            wasTired = false;
+          }
+          if (!reactionTimerSet) {
+            speechText.setText(getRandomText(massagereactiontext3));
             //Reset speech after 3 seconds
             reactionTimer = scene.time.addEvent({
               delay: 3000,

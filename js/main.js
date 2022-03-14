@@ -148,13 +148,11 @@ function update()
     toggleButtonUse('.outfitButton', false);
     toggleButtonUse('#blindfoldButton', false);
     toggleButtonUse('#gagButton', false);
-    toggleButtonUse('#modeButton', false);
   }
   else {
     toggleButtonUse('.outfitButton', true);
     toggleButtonUse('#blindfoldButton', true, blindfold.visible ? '#5A000E' : '#960018');
     toggleButtonUse('#gagButton', true, gagged ? '#5A000E' : '#960018');
-    toggleButtonUse('#modeButton', true);
   }
 
   //If mode in 'tickle' call tickleUpdate function

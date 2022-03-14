@@ -60,6 +60,7 @@ function createAssets() {
   idletext2 = main.cache.json.get('idletext2');
   idletext3 = main.cache.json.get('idletext3');
   idletext4 = main.cache.json.get('idletext4');
+  idletext5 = main.cache.json.get('idletext5');
   massageidletext = main.cache.json.get('massageidletext');
   starttext = main.cache.json.get('starttext');
   toetiedtext = main.cache.json.get('toetiedtext');

@@ -178,6 +178,29 @@ function playReactionChainedStart(eyesTransition, eyesImage, mouthAnim) {
   });
 }
 
+function playReversedReactionChainedStart(eyesTransition, eyesImage, mouthAnim) {
+  removeListeners();
+  removeFaceAnims();
+  idleAnimPlaying = true;
+  const idleSprites = getIdleSprites();
+
+  if (gagged) {
+    mouthAnim = getGaggedTalking();
+  }
+
+  eyes.anims.playReverse(eyesTransition).on('animationcomplete', () => {
+    mouth.anims.play(mouthAnim).on('animationcomplete', () => {
+      idleAnimPlaying = false;
+      toolReaction = false;
+      annoyed.visible = false;
+      setStaticExpression(idleSprites[0], idleSprites[1]);
+      mouth.removeListener('animationcomplete');
+    });
+    eyes.removeListener('animationcomplete');
+    eyes.setTexture(eyesImage);
+  });
+}
+
 function playReactionChainedEnd(eyesTransition, eyesImage, mouthAnim) {
   removeListeners();
   removeFaceAnims();
@@ -248,6 +271,8 @@ function getIdleSprites() {
   if (gagged) {
     if (broken) {
       return ['idle4_eyes', 'idle3_gagged'];
+    } else if (aroused){
+      return ['idle5_eyes', 'idle5_gagged'];
     } else if (pleasure > 1000) {
       return ['idle1c_eyes', 'idle1_gagged'];
     } else if (maxDesperation < 1500) {
@@ -261,6 +286,8 @@ function getIdleSprites() {
   else {
     if (broken) {
       return ['idle4_eyes', 'idle1_mouth'];
+    } else if (aroused){
+      return ['idle5_eyes', 'idle5_mouth'];
     } else if (pleasure > 1000) {
       return ['idle1c_eyes', 'idle1c_mouth'];
     } else if (maxDesperation < 1500) {
@@ -274,12 +301,18 @@ function getIdleSprites() {
 }
 
 function getGaggedTalking() {
-  const talkingNum = Phaser.Math.Between(1,3);
-  return 'talking_gagged' + talkingNum;
+  if (aroused) {
+    const talkingNum = Phaser.Math.Between(1,3);
+    return 'talking_gagged_aroused' + talkingNum;
+  }
+  else {
+    const talkingNum = Phaser.Math.Between(1,3);
+    return 'talking_gagged' + talkingNum;
+  }
 }
 
 function getGaggedLaughing(speed) {
-  if (broken) {
+  if (broken || aroused) {
     return 'laughing4_gagged_' + speed;
   } else if (desperation > 3000) {
     return 'laughing3_gagged_' + speed;
@@ -291,8 +324,10 @@ function getGaggedLaughing(speed) {
 }
 
 function getGaggedBreathing() {
-  if (broken && desperation > 1300) {
+  if (broken) {
     return 'tired3_gagged';
+  } else if (aroused) {
+    return 'tired4_gagged';
   } else if (desperation > 3000) {
     return 'tired2_gagged';
   } else if (desperation > 1300) {
@@ -303,8 +338,10 @@ function getGaggedBreathing() {
 }
 
 function getGaggedTease() {
-  if (broken && desperation > 1300) {
+  if (broken) {
     return 'tease3_gagged';
+  } else if (aroused) {
+    return 'tease5_gagged';
   } else if (desperation > 3000) {
     return 'tease3_gagged';
   } else if (desperation > 1300) {

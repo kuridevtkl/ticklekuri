@@ -7,6 +7,9 @@ function createTimers() {
         if ( broken ) {
           playEyesExpression('blink4')
         }
+        else if ( aroused ) {
+          playEyesExpression('blink5');
+        }
         else if ( maxDesperation < 1500 ) {
           if (pleasure > 1000) {
             playEyesExpression('blink1c');
@@ -162,6 +165,11 @@ function createTimers() {
         currQuote = getRandomText(idletext4);
         if ( !breatheAnimPlaying )
           playTalkingExpression(4, Phaser.Math.Between(1,3));
+      }
+      else if (aroused) {
+        currQuote = getRandomText(idletext5);
+        if ( !breatheAnimPlaying )
+          playTalkingExpression(5, Phaser.Math.Between(1,3));
       }
       else if (maxDesperation < 1500) {
         if (pleasure > 1000) {

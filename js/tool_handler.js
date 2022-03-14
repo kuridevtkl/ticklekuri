@@ -96,7 +96,7 @@ function toggleBrush() {
   else {
     tool = 'hands';
     $('#brushButton').css('background-color', '#960018');
-    toggleButtonUse('#modeButton', false);
+    toggleButtonUse('#modeButton', true);
 
     setCurrentTool();
     if (selectedTool != 'hands') {
@@ -112,10 +112,7 @@ function toggleFeather() {
     tool = 'feather';
     $('.toolButton').css('background-color', '#960018')
     $('#featherButton').css('background-color', '#5A000E');
-    $('#modeButton').css('background-color', '#2d0007');
-    $('#modeButton').css('cursor', 'not-allowed');
-    $('#modeButton').attr('disabled', true);
-    $('#modeButton').removeClass('hover');
+    toggleButtonUse('#modeButton', false);
     setCurrentTool();
     if (selectedTool != 'feather' && selectedTool != 'hands') {
       selectedTool.destroy();
@@ -126,10 +123,7 @@ function toggleFeather() {
   else {
     tool = 'hands';
     $('#featherButton').css('background-color', '#960018');
-    $('#modeButton').css('background-color', '#960018');
-    $('#modeButton').css('cursor', 'pointer');
-    $('#modeButton').attr('disabled', false);
-    $('#modeButton').addClass('hover');
+    toggleButtonUse('#modeButton', true);
     setCurrentTool();
     if (selectedTool != 'hands') {
       selectedTool.destroy();
@@ -144,10 +138,7 @@ function toggleToothbrush() {
     tool = 'toothbrush';
     $('.toolButton').css('background-color', '#960018')
     $('#toothbrushButton').css('background-color', '#5A000E');
-    $('#modeButton').css('background-color', '#2d0007');
-    $('#modeButton').css('cursor', 'not-allowed');
-    $('#modeButton').attr('disabled', true);
-    $('#modeButton').removeClass('hover');
+    toggleButtonUse('#modeButton', false);
     setCurrentTool();
     if (selectedTool != 'toothbrush' && selectedTool != 'hands') {
       selectedTool.destroy();
@@ -167,10 +158,7 @@ function toggleToothbrush() {
   else {
     tool = 'hands';
     $('#toothbrushButton').css('background-color', '#960018');
-    $('#modeButton').css('background-color', '#960018');
-    $('#modeButton').css('cursor', 'pointer');
-    $('#modeButton').attr('disabled', false);
-    $('#modeButton').addClass('hover');
+    toggleButtonUse('#modeButton', true);
     setCurrentTool();
     if (selectedTool != 'hands') {
       selectedTool.destroy();
@@ -358,6 +346,7 @@ function toggleBlindfold() {
   idleSpeechTimerSet = true;
   speechText.setText(currQuote);
   blindfold.visible = !blindfold.visible;
+  toolReaction = true;
 }
 
 function toggleGag() {
@@ -378,11 +367,15 @@ function toggleGag() {
   speechText.setText(currQuote);
   idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
   idleSpeechTimerSet = true;
+  toolReaction = true;
 }
 
 function playSurprisedReaction() {
   if ( broken && desperation < 1300 ) {
     playReactionExpression('surprised_broken_eyes', 'reaction_surprised_mouth');
+  }
+  else if (aroused && desperation < 1300) {
+    playReactionExpression('surprised_aroused_eyes', 'reaction_surprised_aroused_mouth');
   }
   else if( desperation < 1300 ) {
     if (wasMassaged && (pleasure > 1000)) {
@@ -406,6 +399,9 @@ function playRelievedReaction() {
   if ( broken && desperation < 1300 ) {
     playReactionExpression('talking4-1_eyes', 'reaction_relieved_mouth');
   }
+  else if (aroused && desperation < 1300) {
+    playReactionExpression('talking5-1_eyes', 'talking5-2_mouth');
+  }
   else if ( desperation < 1300 ) {
     if (toolReaction) {
       playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');
@@ -423,6 +419,9 @@ function playBlinkingReaction() {
   if (broken) {
     playReactionChainedStart('doubleBlink2', 'talking4-3_eyes', 'reaction_relieved_mouth');
   }
+  else if (aroused) {
+    playReactionChainedStart('doubleBlink3', 'idle5_eyes', 'talking5-2_mouth');
+  }
   else {
     playReactionChainedStart('doubleBlink1', 'reaction1c_eyes', 'reaction_relieved_mouth');
   }
@@ -431,6 +430,9 @@ function playBlinkingReaction() {
 function playGaggedReaction() {
   if ( broken && desperation < 1300 ) {
     playReactionChainedEnd('gagged_broken_eyes', 'surprised_broken_eyes', 'gagged_reaction_mouth');
+  }
+  else if (aroused && desperation < 1300) {
+    playReactionChainedEnd('gagged_aroused_eyes', 'surprised_aroused_eyes', 'gagged_reaction_aroused_mouth');
   }
   else if( desperation < 1300 ) {
     if (wasMassaged && (pleasure > 1000)) {

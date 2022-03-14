@@ -46,6 +46,7 @@ let tickleState1 = false;
 let tickleState2 = false;
 let tickleState3 = false;
 let broken = false;
+let aroused = false;
 
 //Tickling event conditionals
 let leftTickled = false;
@@ -127,6 +128,7 @@ let idletext1;
 let idletext2;
 let idletext3;
 let idletext4;
+let idletext5;
 let massageidletext;
 let starttext;
 let toetiedtext;

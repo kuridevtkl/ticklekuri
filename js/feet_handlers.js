@@ -95,7 +95,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     rotateSpeed = Phaser.Math.Between(10, 40) / 1000;
     shakeSpeed = Phaser.Math.Between(3,5) / 5000;
   }
-  if (desperation >= 6000 && oiled && toetied) {
+  if (desperation >= 6000 && oiled && toetied && !aroused) {
     broken = true;
     desperation = 4000;
   }
@@ -146,6 +146,74 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     if (desperation < 2500) {
       desperation = 2500;
     }
+    tickleState3 = false; 
+  }
+  else if (aroused) {
+    speechText.setFontSize(22);
+    speechText.setColor('#f725e1');
+    if (desperation > 1300) {
+      wasTired = true;
+    }
+    if(!laughAnimPlaying) {
+      if (tool === 'hands') {
+        if (wasTeased) {
+          playChainedExpression('tease1a_transition', 'laughing1a_eyes', 'laughing1a_mouth', 16);
+        }
+        else if (wasTired) {
+          playChainedExpression('breathe1a_transition', 'laughing1a_eyes', 'laughing1a_mouth', 16);
+        }
+        else if (desperation < 1300) {
+          playChainedExpression('laughing1a_transition', 'laughing1a_eyes', 'laughing1a_mouth', 16);
+        }
+        else {
+          playFullExpression('laughing1a_eyes', 'laughing1a_mouth', 16);
+        }
+      }
+      else if (tool === 'brush') {
+        if (wasTeased) {
+          playChainedExpression('tease1ba_transition', 'laughing1ba_eyes', 'laughing1ba_mouth', 18);
+        }
+        else if (wasTired) {
+          playChainedExpression('breathe1ba_transition', 'laughing1ba_eyes', 'laughing1ba_mouth', 18);
+        }
+        else if (desperation < 1300) {
+          playChainedExpression('laughing1ba_transition', 'laughing1ba_eyes', 'laughing1ba_mouth', 18);
+        }
+        else {
+          playFullExpression('laughing1ba_eyes', 'laughing1ba_mouth', 18);
+        }
+      }
+      else if (tool === 'feather') {
+        if (wasTeased) {
+          playChainedExpression('tease1fa_transition', 'laughing1fa_eyes', 'laughing1fa_mouth', 14);
+        }
+        else if (wasTired) {
+          playChainedExpression('breathe1fa_transition', 'laughing1fa_eyes', 'laughing1fa_mouth', 14);
+        }
+        else if (desperation < 1300) {
+          playChainedExpression('laughing1fa_transition', 'laughing1fa_eyes', 'laughing1fa_mouth', 14);
+        }
+        else {
+          playFullExpression('laughing1fa_eyes', 'laughing1fa_mouth', 14);
+        }
+      }
+      else if (tool === 'toothbrush') {
+        if (wasTired) {
+          playChainedExpression('breathe1ta_transition', 'laughing1ta_eyes', 'laughing1ta_mouth', 20);
+        }
+        else if (desperation < 1300) {
+          playChainedExpression('laughing1ta_transition', 'laughing1ta_eyes', 'laughing1ta_mouth', 20);
+        }
+        else {
+          playFullExpression('laughing1ta_eyes', 'laughing1ta_mouth', 20);
+        }
+      }
+      
+      laughAnimPlaying = true;
+    }
+    /*if (desperation < 1700) {
+      desperation = 1700;
+    }*/
     tickleState3 = false; 
   }
   else if (desperation > 3000) {
@@ -260,7 +328,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     rotateObject(altFoot, altFootCenter, .0002, idleCollided, altRotationDirection, 5, 100);
   }
   //Increase desperation over time
-  if (!broken && (desperation === 5998 
+  if (!broken && !aroused && (desperation === 5998 
                   || desperation === 5999 
                   || desperation === 3001 
                   || desperation === 1301 
@@ -269,14 +337,14 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
     laughAnimPlaying = false;
     desperation += 1
   }
-  if (desperation < 4000 && broken) {
+  if (desperation < 4000 && (broken || aroused)) {
     desperation++;
   }
-  else if (desperation < 6005 && !broken) {
+  else if (desperation < 6005 && !broken && !aroused) {
     desperation++;
   }
   //Set pleasure to 0 after being tickled after certain amount of time
-  if (desperation > 1500) {
+  if (desperation > 1500 && !aroused) {
     pleasure = 0;
   }
   wasTeased = false;
@@ -303,6 +371,24 @@ function scrunchFoot(leftTeaseAnim, rightTeaseAnim) {
         }
         else {
           setStaticExpression('tease4_eyes', 'tease4_mouth');
+        }
+        speechText.setText(getRandomText(teasetext3));
+      }
+      else if (aroused) {
+        if (tool === 'hands' && !teaseAnimPlaying) {
+          eyes.anims.play('tease1a_transition').on('animationcomplete', () => {setStaticExpression('tease5_eyes', 'tease5_mouth')});
+          teaseAnimPlaying = true;
+        }
+        else if (tool === 'brush' && !teaseAnimPlaying) {
+          eyes.anims.play('tease1ba_transition').on('animationcomplete', () => {setStaticExpression('tease5_eyes', 'tease5_mouth')});
+          teaseAnimPlaying = true;
+        }
+        else if (tool === 'feather' && !teaseAnimPlaying) {
+          eyes.anims.play('tease1fa_transition').on('animationcomplete', () => {setStaticExpression('tease5_eyes', 'tease5_mouth')});
+          teaseAnimPlaying = true;
+        }
+        else {
+          setStaticExpression('tease5_eyes', 'tease5_mouth');
         }
         speechText.setText(getRandomText(teasetext3));
       }
@@ -424,7 +510,7 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   //Reset desperation
   desperation = 0;
   //Increase pleasure over time
-  if (pleasure < 1001) {
+  if (pleasure < 1001 && !broken) {
     pleasure = pleasure + 1;
   }
   //If pleasure reaches 1000, reset maxDesperation
