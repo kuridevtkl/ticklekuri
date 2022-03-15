@@ -62,12 +62,14 @@ function loadIdle() {
     main.load.image('idle1_eyes', 'assets/kuri/idle/idle1_eyes.png');
     main.load.image('idle1c_eyes', 'assets/kuri/idle/idle1c_eyes.png');
     main.load.image('idle2_eyes', 'assets/kuri/idle/idle2_eyes.png');
+    main.load.image('idle2c_eyes', 'assets/kuri/idle/idle2c_eyes.png');
     main.load.image('idle3_eyes', 'assets/kuri/idle/idle3_eyes.png');
     main.load.image('idle4_eyes', 'assets/kuri/idle/idle4_eyes.png');
     main.load.image('idle5_eyes', 'assets/kuri/idle/idle5_eyes.png');
 
     main.load.image('idle1_mouth', 'assets/kuri/idle/idle1_mouth.png');
     main.load.image('idle1c_mouth', 'assets/kuri/idle/idle1c_mouth.png');
+    main.load.image('idle2c_mouth', 'assets/kuri/idle/idle2c_mouth.png');
     main.load.image('idle5_mouth', 'assets/kuri/idle/idle5_mouth.png');
 
     main.load.image('idle1_gagged', 'assets/kuri/idle/idle1_gagged.png');
@@ -80,6 +82,7 @@ function loadBlinking() {
     main.load.spritesheet('blink1', 'assets/kuri/blink/blink1.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('blink1c', 'assets/kuri/blink/blink1c.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('blink2', 'assets/kuri/blink/blink2.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('blink2c', 'assets/kuri/blink/blink2c.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('blink3', 'assets/kuri/blink/blink3.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('blink4', 'assets/kuri/blink/blink4.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('blink5', 'assets/kuri/blink/blink5.png', {frameWidth: 200, frameHeight: 200});
@@ -172,6 +175,7 @@ function loadTalking() {
     main.load.spritesheet('talking3_mouth', 'assets/kuri/speech/talking3_mouth.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('talking4_mouth', 'assets/kuri/speech/talking4_mouth.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('talking5_mouth', 'assets/kuri/speech/talking5_mouth.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('talking6_mouth', 'assets/kuri/speech/talking6_mouth.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('talking_gagged', 'assets/kuri/speech/talking_gagged.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('talking_gagged_aroused', 'assets/kuri/speech/talking_gagged_aroused.png', {frameWidth: 200, frameHeight: 200});
 
@@ -186,6 +190,10 @@ function loadTalking() {
     main.load.image('talking2-1_eyes', 'assets/kuri/speech/talking2-1_eyes.png');
     main.load.image('talking2-2_eyes', 'assets/kuri/speech/talking2-2_eyes.png');
     main.load.image('talking2-3_eyes', 'assets/kuri/speech/talking2-3_eyes.png');
+
+    main.load.image('talking2c-1_eyes', 'assets/kuri/speech/talking2c-1_eyes.png');
+    main.load.image('talking2c-2_eyes', 'assets/kuri/speech/talking2c-2_eyes.png');
+    main.load.image('talking2c-3_eyes', 'assets/kuri/speech/talking2c-3_eyes.png');
 
     main.load.image('talking3-1_eyes', 'assets/kuri/speech/talking3-1_eyes.png');
     main.load.image('talking3-2_eyes', 'assets/kuri/speech/talking3-2_eyes.png');
@@ -222,23 +230,24 @@ function loadReactions() {
     main.load.image('surprised_eyes', 'assets/kuri/speech/surprised_eyes.png');
     main.load.image('surprised_blush_eyes', 'assets/kuri/speech/surprised_blush_eyes.png');
     main.load.image('surprised_broken_eyes', 'assets/kuri/speech/surprised_broken_eyes.png');
+    main.load.image('surprised_flustered_eyes', 'assets/kuri/speech/surprised_flustered_eyes.png');
     main.load.image('surprised_aroused_eyes', 'assets/kuri/speech/surprised_aroused_eyes.png');
 
     main.load.spritesheet('gagged_eyes', 'assets/kuri/speech/gagged_eyes.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('gagged_blush_eyes', 'assets/kuri/speech/gagged_blush_eyes.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('gagged_broken_eyes', 'assets/kuri/speech/gagged_broken_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('gagged_flustered_eyes', 'assets/kuri/speech/gagged_flustered_eyes.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('gagged_aroused_eyes', 'assets/kuri/speech/gagged_aroused_eyes.png', {frameWidth: 200, frameHeight: 200});
 
     main.load.image('reaction1_eyes', 'assets/kuri/speech/reaction1_eyes.png');
     main.load.image('reaction1c_eyes', 'assets/kuri/speech/reaction1c_eyes.png');
+    main.load.image('reaction2c_eyes', 'assets/kuri/speech/reaction2c_eyes.png');
     main.load.image('reaction2_eyes', 'assets/kuri/speech/reaction2_eyes.png');
     main.load.image('reaction3_eyes', 'assets/kuri/speech/reaction3_eyes.png');
     main.load.image('reaction4_eyes', 'assets/kuri/speech/reaction4_eyes.png');
     main.load.image('reaction4c_eyes', 'assets/kuri/speech/reaction4c_eyes.png');
 
     main.load.spritesheet('reaction4c_mouth', 'assets/kuri/speech/reaction4c_mouth.png', {frameWidth: 200, frameHeight: 200});
-    main.load.spritesheet('gagged_reaction_mouth', 'assets/kuri/speech/gagged_reaction_mouth.png', {frameWidth: 200, frameHeight: 200});
-    main.load.spritesheet('gagged_reaction_aroused_mouth', 'assets/kuri/speech/gagged_reaction_aroused_mouth.png', {frameWidth: 200, frameHeight: 200});
 }
 
 function loadTransitions() {
@@ -264,6 +273,7 @@ function loadTransitions() {
     main.load.spritesheet('broken1b_transition', 'assets/kuri/transition/broken1b_transition.png', {frameWidth: 200, frameHeight: 200});
    
     main.load.spritesheet('reaction1cb_transition', 'assets/kuri/transition/reaction1cb_transition.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('reaction2c_transition', 'assets/kuri/transition/reaction2c_transition.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('reaction4_transition', 'assets/kuri/transition/reaction4_transition.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('reaction4c_transition', 'assets/kuri/transition/reaction4c_transition.png', {frameWidth: 200, frameHeight: 200});
 

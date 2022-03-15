@@ -140,6 +140,7 @@ let ungaggedtext;
 //Desperation and pleasure score
 let desperation = 0;
 let pleasure = 0;
+let maxPleasure = 0;
 let maxDesperation = 0;
 let minDesperation = 0;
 

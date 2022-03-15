@@ -560,6 +560,13 @@ function createBlinkingAnims() {
   });
 
   main.anims.create({
+    key: 'blink2c',
+    frames: main.anims.generateFrameNumbers('blink2c', { start: 0, end: 3 }),
+    yoyo: true,
+    frameRate: 20,
+  });
+
+  main.anims.create({
     key: 'blink3',
     frames: main.anims.generateFrameNumbers('blink3', { start: 0, end: 3 }),
     yoyo: true,
@@ -597,6 +604,13 @@ function createBlinkingAnims() {
   main.anims.create({
     key: 'doubleBlink3',
     frames: main.anims.generateFrameNumbers('blink5', {frames: [1, 2, 3, 2]}),
+    repeat: 1,
+    frameRate: 25,
+  });
+
+  main.anims.create({
+    key: 'doubleBlink4',
+    frames: main.anims.generateFrameNumbers('blink2c', {frames: [1, 2, 3, 2]}),
     repeat: 1,
     frameRate: 25,
   });
@@ -947,14 +961,27 @@ function createGaggedAnims() {
   });
 
   main.anims.create({
+    key: 'gagged_flustered_eyes',
+    frames: main.anims.generateFrameNumbers('gagged_flustered_eyes', { frames: [0] }),
+    frameRate: 7,
+    repeat: 7
+  });
+
+  main.anims.create({
     key: 'gagged_reaction_mouth',
-    frames: main.anims.generateFrameNumbers('gagged_reaction_mouth', { frames: [3, 0, 2, 1, 4, 3, 1, 2, 4, 0, 5] }),
+    frames: main.anims.generateFrameNumbers('talking2_mouth', { frames: [3, 0, 2, 1, 4, 3, 1, 2, 4, 0, 5] }),
     frameRate: 7
   });
 
   main.anims.create({
     key: 'gagged_reaction_aroused_mouth',
-    frames: main.anims.generateFrameNumbers('gagged_reaction_aroused_mouth', { frames: [3, 0, 2, 1, 4, 0, 1, 2, 4, 0, 5] }),
+    frames: main.anims.generateFrameNumbers('talking5_mouth', { frames: [3, 0, 2, 1, 4, 0, 1, 2, 4, 0, 5] }),
+    frameRate: 7
+  });
+
+  main.anims.create({
+    key: 'gagged_reaction_flustered_mouth',
+    frames: main.anims.generateFrameNumbers('talking6_mouth', { frames: [3, 0, 2, 1, 4, 3, 1, 2, 4, 0, 5] }),
     frameRate: 7
   });
 }
@@ -1019,6 +1046,27 @@ function createTalkingAnims() {
   main.anims.create({
     key: 'talking2-3_mouth',
     frames: main.anims.generateFrameNumbers('talking2_mouth', { frames: [3, 2, 4, 0, 1] }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  main.anims.create({
+    key: 'talking2c-1_mouth',
+    frames: main.anims.generateFrameNumbers('talking6_mouth', { frames: [1, 3, 0, 4, 0] }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  main.anims.create({
+    key: 'talking2c-2_mouth',
+    frames: main.anims.generateFrameNumbers('talking6_mouth', { frames: [2, 0, 4, 0, 3] }),
+    frameRate: 7,
+    repeat: 3,
+  });
+
+  main.anims.create({
+    key: 'talking2c-3_mouth',
+    frames: main.anims.generateFrameNumbers('talking6_mouth', { frames: [1, 0, 2, 4, 0] }),
     frameRate: 7,
     repeat: 3,
   });
@@ -1311,6 +1359,12 @@ function createTransitionAnims() {
   main.anims.create({
     key: 'reaction2_end_transition',
     frames: main.anims.generateFrameNumbers('blink2', { frames: [2, 1] }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'reaction2c_begin_transition',
+    frames: main.anims.generateFrameNumbers('reaction2c_transition', { start: 0, end: 0 }),
     frameRate: 40,
   });
 

@@ -97,6 +97,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
   }
   if (desperation >= 6000 && oiled && toetied && !aroused) {
     broken = true;
+    aroused = false;
     desperation = 4000;
   }
   //Set laugh speech to be displayed based on desperation
@@ -346,6 +347,7 @@ function tickleFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirecti
   //Set pleasure to 0 after being tickled after certain amount of time
   if (desperation > 1500 && !aroused) {
     pleasure = 0;
+    maxPleasure = 0;
   }
   wasTeased = false;
 }
@@ -485,6 +487,10 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   //Set movement speed of rotation
   let rotateSpeed = Phaser.Math.Between(1, 5) / 1000;
   let shakeSpeed = Phaser.Math.Between(1,2) / 5000;
+  if (pleasure >= 3000 && !broken) {
+    aroused = true;
+    broken = false;
+  }
   //Set and display speech for foot rub
   if (!laughAnimPlaying) {
     if (wasTeased || (!wasMassaged && idleAnimPlaying)) {
@@ -510,8 +516,8 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   //Reset desperation
   desperation = 0;
   //Increase pleasure over time
-  if (pleasure < 1001 && !broken) {
-    pleasure = pleasure + 1;
+  if (pleasure < 3005 && !broken) {
+    pleasure++;
   }
   //If pleasure reaches 1000, reset maxDesperation
   if (pleasure > 1000) {

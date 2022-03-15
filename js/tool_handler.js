@@ -371,14 +371,17 @@ function toggleGag() {
 }
 
 function playSurprisedReaction() {
-  if ( broken && desperation < 1300 ) {
-    playReactionExpression('surprised_broken_eyes', 'reaction_surprised_mouth');
-  }
-  else if (aroused && desperation < 1300) {
-    playReactionExpression('surprised_aroused_eyes', 'reaction_surprised_aroused_mouth');
-  }
-  else if( desperation < 1300 ) {
-    if (wasMassaged && (pleasure > 1000)) {
+  if( desperation < 1300 ) {
+    if (broken) {
+      playReactionExpression('surprised_broken_eyes', 'reaction_surprised_mouth');
+    }
+    else if (aroused) {
+      playReactionExpression('surprised_aroused_eyes', 'reaction_surprised_aroused_mouth');
+    }
+    else if (maxPleasure > 2000) {
+      playReactionExpression('surprised_flustered_eyes', 'talking2c-3_mouth');
+    }
+    else if (maxPleasure > 1000) {
       playReactionExpression('surprised_blush_eyes', 'reaction_surprised_mouth');
     }
     else {
@@ -396,14 +399,17 @@ function playSurprisedReaction() {
 }
 
 function playRelievedReaction() {
-  if ( broken && desperation < 1300 ) {
-    playReactionExpression('talking4-1_eyes', 'reaction_relieved_mouth');
-  }
-  else if (aroused && desperation < 1300) {
-    playReactionExpression('talking5-1_eyes', 'talking5-2_mouth');
-  }
-  else if ( desperation < 1300 ) {
-    if (toolReaction) {
+  if ( desperation < 1300 ) {
+    if (broken) {
+      playReactionExpression('talking4-1_eyes', 'reaction_relieved_mouth');
+    }
+    else if (aroused) {
+      playReactionExpression('talking5-1_eyes', 'talking5-2_mouth');
+    }
+    else if (maxPleasure > 2000) {
+      playReactionExpression('talking2c-2_eyes', 'talking2c-1_mouth');
+    }
+    else if (toolReaction) {
       playReactionExpression('talking1c-1_eyes', 'reaction_relieved_mouth');
     }
     else if (idleAnimPlaying) {
@@ -422,20 +428,26 @@ function playBlinkingReaction() {
   else if (aroused) {
     playReactionChainedStart('doubleBlink3', 'idle5_eyes', 'talking5-2_mouth');
   }
+  else if (maxPleasure > 2000) {
+    playReactionChainedStart('doubleBlink4', 'idle2c_eyes', 'talking2c-2_mouth');
+  }
   else {
     playReactionChainedStart('doubleBlink1', 'reaction1c_eyes', 'reaction_relieved_mouth');
   }
 }
 
 function playGaggedReaction() {
-  if ( broken && desperation < 1300 ) {
-    playReactionChainedEnd('gagged_broken_eyes', 'surprised_broken_eyes', 'gagged_reaction_mouth');
-  }
-  else if (aroused && desperation < 1300) {
-    playReactionChainedEnd('gagged_aroused_eyes', 'surprised_aroused_eyes', 'gagged_reaction_aroused_mouth');
-  }
-  else if( desperation < 1300 ) {
-    if (wasMassaged && (pleasure > 1000)) {
+  if( desperation < 1300 ) {
+    if ( broken && desperation < 1300 ) {
+      playReactionChainedEnd('gagged_broken_eyes', 'surprised_broken_eyes', 'gagged_reaction_mouth');
+    }
+    else if (aroused && desperation < 1300) {
+      playReactionChainedEnd('gagged_aroused_eyes', 'surprised_aroused_eyes', 'gagged_reaction_aroused_mouth');
+    }
+    else if (maxPleasure > 2000) {
+      playReactionChainedEnd('gagged_flustered_eyes', 'surprised_flustered_eyes', 'gagged_reaction_flustered_mouth');
+    }
+    else if (maxPleasure > 1000) {
       playReactionChainedEnd('gagged_blush_eyes', 'surprised_blush_eyes', 'gagged_reaction_mouth');
     }
     else {

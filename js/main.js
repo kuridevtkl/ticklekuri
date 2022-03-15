@@ -174,5 +174,5 @@ function update()
     tickleUpdate();
   }
   Phaser.Display.Align.In.Center(speechText, textbox);
-  //console.log(mode + ' ' + desperation + ' ' + maxDesperation + ' ' + pleasure);
+  //console.log(mode + ' ' + desperation + ' ' + maxDesperation + ' ' + pleasure + ' ' + maxPleasure);
 }

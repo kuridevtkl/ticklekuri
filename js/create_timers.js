@@ -11,7 +11,10 @@ function createTimers() {
           playEyesExpression('blink5');
         }
         else if ( maxDesperation < 1500 ) {
-          if (pleasure > 1000) {
+          if (maxPleasure > 2000) {
+            playEyesExpression('blink2c');
+          }
+          else if (maxPleasure > 1000) {
             playEyesExpression('blink1c');
           }
           else {
@@ -172,7 +175,12 @@ function createTimers() {
           playTalkingExpression(5, Phaser.Math.Between(1,3));
       }
       else if (maxDesperation < 1500) {
-        if (pleasure > 1000) {
+        if (maxPleasure > 2000) {
+          currQuote = getRandomText(massageidletext);
+          if ( !breatheAnimPlaying )
+            playTalkingExpression('2c', Phaser.Math.Between(1,3));
+        }
+        else if (maxPleasure > 1000) {
           currQuote = getRandomText(massageidletext);
           if ( !breatheAnimPlaying )
             playTalkingExpression('1c', Phaser.Math.Between(1,3));
