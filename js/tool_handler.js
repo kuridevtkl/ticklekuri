@@ -67,12 +67,14 @@ function setCurrentTool() {
 function changeMode() {
   if (mode === 'tickle') {
     mode = 'massage';
-    toggleButtonUse('.toolButton', false);
+    $('#tickleToolButtons, #tickleToolButtons > .menuButton').css({'visibility': 'hidden'});
+    $('#teaseToolButtons, #teaseToolButtons > .menuButton').css({'visibility': 'visible'});
     $('#modeButton .modeText').html('Mode:&nbsp&nbspTease');
   }
   else {
     mode = 'tickle';
-    toggleButtonUse('.toolButton', true);
+    $('#tickleToolButtons, #tickleToolButtons > .menuButton').css({'visibility': 'visible'});
+    $('#teaseToolButtons, #teaseToolButtons > .menuButton').css({'visibility': 'hidden'});
     $('#modeButton .modeText').html('Mode:&nbsp&nbspTickle');
 
   }
@@ -168,6 +170,56 @@ function toggleToothbrush() {
   }
 }
 
+function toggleTongue() {
+  if (tool != 'tongue' && mode === 'massage') {
+    tool = 'tongue';
+    $('.toolButton').css('background-color', '#960018')
+    $('#tongueButton').css('background-color', '#5A000E');
+    //setCurrentTool();
+    toggleButtonUse('#modeButton', false);
+    if (selectedTool != 'tongue' && selectedTool != 'hands') {
+      selectedTool.destroy();
+    }
+    // Add tongue sprite
+  }
+  else {
+    tool = 'hands';
+    $('#tongueButton').css('background-color', '#960018');
+    toggleButtonUse('#modeButton', true);
+    //setCurrentTool();
+    if (selectedTool != 'hands') {
+      selectedTool.destroy();
+    }
+    selectedTool = 'hands';
+    document.body.style.cursor = 'auto';
+  }
+}
+
+function toggleWand() {
+  if (tool != 'wand' && mode === 'massage') {
+    tool = 'wand';
+    $('.toolButton').css('background-color', '#960018')
+    $('#wandButton').css('background-color', '#5A000E');
+    //setCurrentTool();
+    toggleButtonUse('#modeButton', false);
+    if (selectedTool != 'wand' && selectedTool != 'hands') {
+      selectedTool.destroy();
+    }
+    // Add wand sprite
+  }
+  else {
+    tool = 'hands';
+    $('#wandButton').css('background-color', '#960018');
+    toggleButtonUse('#modeButton', true);
+    //setCurrentTool();
+    if (selectedTool != 'hands') {
+      selectedTool.destroy();
+    }
+    selectedTool = 'hands';
+    document.body.style.cursor = 'auto';
+  }
+}
+
 function toggleTies() {
   leftFoot.anims.remove();
   rightFoot.anims.remove();
@@ -190,7 +242,7 @@ function toggleTies() {
     stockTiesLeft.visible = false;
     stockTiesRight.visible = false;
 
-    $('#toetieButton').css('background-color', '#960018');
+    $('.toetieButton').css('background-color', '#960018');
   }
   else {
     toetied = true;
@@ -218,7 +270,7 @@ function toggleTies() {
       rightFoot.setTexture('rightFootTied', 2);
     }
 
-    $('#toetieButton').css('background-color', '#5A000E');
+    $('.toetieButton').css('background-color', '#5A000E');
   }
   toolReaction = true;
 }
@@ -242,7 +294,7 @@ function toggleOil() {
       leftFoot.setTexture('leftFoot');
       rightFoot.setTexture('rightFoot');
     }
-    $('#oilButton').css('background-color', '#960018');
+    $('.oilButton').css('background-color', '#960018');
     oiled = false;
   }
   else {
@@ -262,7 +314,7 @@ function toggleOil() {
       rightFoot.setTexture('rightFootOiled');
     }
     oiled = true;
-    $('#oilButton').css('background-color', '#5A000E');
+    $('.oilButton').css('background-color', '#5A000E');
   }
   toolReaction = true;
 }
@@ -378,10 +430,10 @@ function playSurprisedReaction() {
     else if (aroused) {
       playReactionExpression('surprised_aroused_eyes', 'reaction_surprised_aroused_mouth');
     }
-    else if (maxPleasure > 2000) {
+    else if (maxPleasure > 1500) {
       playReactionExpression('surprised_flustered_eyes', 'talking2c-3_mouth');
     }
-    else if (maxPleasure > 1000) {
+    else if (maxPleasure > 750) {
       playReactionExpression('surprised_blush_eyes', 'reaction_surprised_mouth');
     }
     else {
@@ -406,7 +458,7 @@ function playRelievedReaction() {
     else if (aroused) {
       playReactionExpression('talking5-1_eyes', 'talking5-2_mouth');
     }
-    else if (maxPleasure > 2000) {
+    else if (maxPleasure > 1500) {
       playReactionExpression('talking2c-2_eyes', 'talking2c-1_mouth');
     }
     else if (toolReaction) {
@@ -428,7 +480,7 @@ function playBlinkingReaction() {
   else if (aroused) {
     playReactionChainedStart('doubleBlink3', 'idle5_eyes', 'talking5-2_mouth');
   }
-  else if (maxPleasure > 2000) {
+  else if (maxPleasure > 1500) {
     playReactionChainedStart('doubleBlink4', 'idle2c_eyes', 'talking2c-2_mouth');
   }
   else {
@@ -444,10 +496,10 @@ function playGaggedReaction() {
     else if (aroused && desperation < 1300) {
       playReactionChainedEnd('gagged_aroused_eyes', 'surprised_aroused_eyes', 'gagged_reaction_aroused_mouth');
     }
-    else if (maxPleasure > 2000) {
+    else if (maxPleasure > 1500) {
       playReactionChainedEnd('gagged_flustered_eyes', 'surprised_flustered_eyes', 'gagged_reaction_flustered_mouth');
     }
-    else if (maxPleasure > 1000) {
+    else if (maxPleasure > 750) {
       playReactionChainedEnd('gagged_blush_eyes', 'surprised_blush_eyes', 'gagged_reaction_mouth');
     }
     else {

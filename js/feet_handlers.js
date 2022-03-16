@@ -485,26 +485,79 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   still = false;
   footAnimPlaying = true;
   //Set movement speed of rotation
-  let rotateSpeed = Phaser.Math.Between(1, 5) / 1000;
-  let shakeSpeed = Phaser.Math.Between(1,2) / 5000;
+  let rotateSpeed, shakeSpeed;
+  if (aroused) {
+    rotateSpeed = Phaser.Math.Between(10, 20) / 1000;
+    shakeSpeed = Phaser.Math.Between(3,7) / 5000;
+  }
+  else if (pleasure > 1500) {
+    rotateSpeed = Phaser.Math.Between(5, 15) / 1000;
+    shakeSpeed = Phaser.Math.Between(2,4) / 5000;
+  }
+  else {
+    rotateSpeed = Phaser.Math.Between(1, 5) / 1000;
+    shakeSpeed = Phaser.Math.Between(1,2) / 5000;
+  }
+
   if (pleasure >= 3000 && !broken) {
     aroused = true;
     broken = false;
   }
   //Set and display speech for foot rub
-  if (!laughAnimPlaying) {
-    if (wasTeased || (!wasMassaged && idleAnimPlaying)) {
-      playFullExpression('massage_eyes', 'massage_mouth', 10);
-    }
-    else {
-      if (broken) {
-        playChainedExpression('broken_massage_transition', 'massage_eyes', 'massage_mouth', 10);
+  if (broken) {
+    if (!laughAnimPlaying) {
+      if (wasTeased || (!wasMassaged && idleAnimPlaying)) {
+        playChainedExpression('broken_massage_transition', 'massage1_eyes', 'massage1_mouth', 10);
       }
       else {
-        playChainedExpression('massage_transition', 'massage_eyes', 'massage_mouth', 10);
+        playFullExpression('massage1_eyes', 'massage1_mouth', 10);
       }
+      laughAnimPlaying = true;
     }
-    laughAnimPlaying = true;
+  }
+  else if (aroused) {
+    speechText.setFontSize(22);
+    speechText.setColor('#f725e1');
+    if (!laughAnimPlaying) {
+      if (tool === 'wand') {
+        playFullExpression('massage3w_eyes', 'massage3w_mouth', 18);
+      }
+      else if (tool === 'tongue') {
+        playFullExpression('massage3t_eyes', 'massage3t_mouth', 16);
+      }
+      else {
+        playFullExpression('massage3_eyes', 'massage3_mouth', 14);
+      }
+      laughAnimPlaying = true;
+    }
+  } 
+  else if (maxPleasure > 1500) {
+    if (!laughAnimPlaying) {
+      if (tool === 'wand') {
+        playFullExpression('massage2w_eyes', 'massage2w_mouth', 16);
+      }
+      else if (tool === 'tongue') {
+        playFullExpression('massage2t_eyes', 'massage2t_mouth', 14);
+      }
+      else {
+        playFullExpression('massage2_eyes', 'massage2_mouth', 12);
+      }
+      laughAnimPlaying = true;
+    }
+  }
+  else {
+    if (!laughAnimPlaying) {
+      if (tool === 'wand') {
+        playFullExpression('massage1w_eyes', 'massage1w_mouth', 14);
+      }
+      else if (tool === 'tongue') {
+        playFullExpression('massage1t_eyes', 'massage1t_mouth', 12);
+      }
+      else {
+        playFullExpression('massage1_eyes', 'massage1_mouth', 10);
+      }
+      laughAnimPlaying = true;
+    }
   }
   speechText.setText(currLaugh);
   //Rotate objects
@@ -516,6 +569,18 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   //Reset desperation
   desperation = 0;
   //Increase pleasure over time
+  if (
+    !broken &&
+    !aroused &&
+    (pleasure === 1499 ||
+      pleasure === 1500 ||
+      pleasure === 2999 ||
+      pleasure === 3000)
+  ) {
+    laughAnimPlaying = false;
+    desperation += 1;
+  }
+  
   if (pleasure < 3005 && !broken) {
     pleasure++;
   }

@@ -273,9 +273,9 @@ function getIdleSprites() {
       return ['idle4_eyes', 'idle3_gagged'];
     } else if (aroused){
       return ['idle5_eyes', 'idle5_gagged'];
-    } else if (maxPleasure > 2000) {
+    } else if (maxPleasure > 1500) {
       return ['idle2c_eyes', 'idle1_gagged'];
-    } else if (maxPleasure > 1000) {
+    } else if (maxPleasure > 750) {
       return ['idle1c_eyes', 'idle1_gagged'];
     } else if (maxDesperation < 1500) {
       return ['idle1_eyes', 'idle1_gagged'];
@@ -290,9 +290,9 @@ function getIdleSprites() {
       return ['idle4_eyes', 'idle1_mouth'];
     } else if (aroused){
       return ['idle5_eyes', 'idle5_mouth'];
-    } else if (maxPleasure > 2000) {
+    } else if (maxPleasure > 1500) {
       return ['idle2c_eyes', 'idle2c_mouth'];
-    } else if (maxPleasure > 1000) {
+    } else if (maxPleasure > 750) {
       return ['idle1c_eyes', 'idle1c_mouth'];
     } else if (maxDesperation < 1500) {
       return ['idle1_eyes', 'idle1_mouth'];

@@ -27,8 +27,8 @@ function resize() {
 }
 
 function removeLoadScreen() {
-  $('.menuButton').css({'visibility': 'visible'});
-  $('#toolButtons').css({'visibility': 'visible'});
+  $('.menuButton').not('#teaseToolButtons > .menuButton').css({'visibility': 'visible'});
+  $('#tickleToolButtons').css({'visibility': 'visible'});
   $('#outfitButtons').css({'visibility': 'visible'});
   $('#title').css({'visibility': 'visible'});
   $('#loadScreen').remove();
@@ -54,8 +54,8 @@ function sizeButtons() {
   $('#modeButton').css('transform', 'translateX(-25%)')
   $('#speechButton').css({'top': .13 * bodyHeight, 'left': leftOffset + 10});
   $('#speechButton').css('transform', 'translateX(-25%)')
-  $('#toolButtons').css({'top': .25 * bodyHeight, 'left': leftOffset});
-  $('#toolButtons').css({'font-size': scaledFontSize + 'px'});
+  $('#tickleToolButtons, #teaseToolButtons').css({'top': .25 * bodyHeight, 'left': leftOffset});
+  $('#tickleToolButtons, #teaseToolButtons').css({'font-size': scaledFontSize + 'px'});
   $('.toolIcon').width(.08 * bodyHeight);
   $('.toolIcon').height(.08 * bodyHeight);
 

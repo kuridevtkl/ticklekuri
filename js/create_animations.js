@@ -8,6 +8,7 @@ function createAnimations() {
   createFootAnims();
   createIdleFootAnims();
   createLaughingAnims();
+  createMassageAnims();
   createGaggedAnims();
   createBlinkingAnims();
   createTalkingAnims();
@@ -15,7 +16,6 @@ function createAnimations() {
   createTransitionAnims();
   createReactionAnims();
   createToolAnims();
-  createArousedAnims();
 }
 
 function generateMoveAnims(key, spritesheet, performUpdate, startFramerate = 10, endFramerate = 30) {
@@ -136,48 +136,6 @@ function createFootAnims() {
   });
 
   main.anims.create({
-    key: 'rubLeft',
-    frames: main.anims.generateFrameNumbers('leftFoot', { start: 5, end: 9 }),
-    frameRate: 8,
-    yoyo: true,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key: 'rubRight',
-    frames: main.anims.generateFrameNumbers('rightFoot', { start: 5, end: 9 }),
-    frameRate: 8,
-    yoyo: true,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key: 'rubLeftTied',
-    frames: main.anims.generateFrameNumbers('leftFootTied', { frames: centerLoopFrames }),
-    frameRate: 8,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key: 'rubRightTied',
-    frames: main.anims.generateFrameNumbers('rightFootTied', { frames: centerLoopFrames }),
-    frameRate: 8,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key: 'rubLeftScrunch',
-    frames: main.anims.generateFrameNumbers('leftFoot', { start: 2, end: 4 }),
-    frameRate: 10,
-  });
-
-  main.anims.create({
-    key: 'rubRightScrunch',
-    frames: main.anims.generateFrameNumbers('rightFoot', { start: 2, end: 4 }),
-    frameRate: 10,
-  });
-
-  main.anims.create({
     key: 'scrunchLeft',
     frames: main.anims.generateFrameNumbers('leftFoot', { start: 10, end: 14 }),
   });
@@ -191,7 +149,7 @@ function createFootAnims() {
   });
 
   main.anims.create({
-    key: 'scrunchLeftToetied',
+    key: 'scrunchLeftTied',
     frames: main.anims.generateFrameNumbers('leftFootTied', {
       start: 3,
       end: 3,
@@ -199,7 +157,7 @@ function createFootAnims() {
   });
 
   main.anims.create({
-    key: 'scrunchRightToetied',
+    key: 'scrunchRightTied',
     frames: main.anims.generateFrameNumbers('rightFootTied', {
       start: 3,
       end: 3,
@@ -258,33 +216,6 @@ function createFootAnims() {
   });
 
   main.anims.create({
-    key: 'rubLeftOiled',
-    frames: main.anims.generateFrameNumbers('leftFootOiled', {
-      start: 5,
-      end: 9,
-    }),
-    frameRate: 8,
-    yoyo: true,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key: 'rubLeftTiedOiled',
-    frames: main.anims.generateFrameNumbers('leftFootTiedOiled', {frames: centerLoopFrames}),
-    frameRate: 8,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key: 'rubLeftScrunchOiled',
-    frames: main.anims.generateFrameNumbers('leftFootOiled', {
-      start: 2,
-      end: 4,
-    }),
-    frameRate: 10,
-  });
-
-  main.anims.create({
     key: 'scrunchLeftOiled',
     frames: main.anims.generateFrameNumbers('leftFootOiled', {
       start: 10,
@@ -293,7 +224,7 @@ function createFootAnims() {
   });
 
   main.anims.create({
-    key: 'scrunchLeftToetiedOiled',
+    key: 'scrunchLeftTiedOiled',
     frames: main.anims.generateFrameNumbers('leftFootTiedOiled', {
       start: 3,
       end: 3,
@@ -352,33 +283,6 @@ function createFootAnims() {
   });
 
   main.anims.create({
-    key: 'rubRightOiled',
-    frames: main.anims.generateFrameNumbers('rightFootOiled', {
-      start: 5,
-      end: 9,
-    }),
-    frameRate: 8,
-    yoyo: true,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key: 'rubRightTiedOiled',
-    frames: main.anims.generateFrameNumbers('rightFootTiedOiled', { frames: centerLoopFrames }),
-    frameRate: 8,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key: 'rubRightScrunchOiled',
-    frames: main.anims.generateFrameNumbers('rightFootOiled', {
-      start: 2,
-      end: 4,
-    }),
-    frameRate: 10,
-  });
-
-  main.anims.create({
     key: 'scrunchRightOiled',
     frames: main.anims.generateFrameNumbers('rightFootOiled', {
       start: 10,
@@ -387,7 +291,7 @@ function createFootAnims() {
   });
 
   main.anims.create({
-    key: 'scrunchRightToetiedOiled',
+    key: 'scrunchRightTiedOiled',
     frames: main.anims.generateFrameNumbers('rightFootTiedOiled', {
       start: 3,
       end: 3,
@@ -842,16 +746,58 @@ function createLaughingAnims() {
   });
 
   main.anims.create({
-    key: 'massage_mouth',
-    frames: main.anims.generateFrameNumbers('massage_mouth', { frames: centerLoopFrames }),
-    frameRate: 10,
+    key:'laughing1a_eyes',
+    frames: main.anims.generateFrameNumbers('aroused1_eyes', { frames: centerLoopFrames }),
+    frameRate: 16,
     repeat: -1,
   });
 
   main.anims.create({
-    key: 'massage_eyes',
-    frames: main.anims.generateFrameNumbers('massage_eyes', { frames: centerLoopFrames }),
-    frameRate: 10,
+    key:'laughing1a_mouth',
+    frames: main.anims.generateFrameNumbers('aroused1_mouth', { frames: centerLoopFrames }),
+    frameRate: 16,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key:'laughing1ba_eyes',
+    frames: main.anims.generateFrameNumbers('aroused1b_eyes', { frames: centerLoopFrames }),
+    frameRate: 18,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key:'laughing1ba_mouth',
+    frames: main.anims.generateFrameNumbers('aroused1b_mouth', { frames: centerLoopFrames }),
+    frameRate: 18,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key:'laughing1fa_eyes',
+    frames: main.anims.generateFrameNumbers('aroused1f_eyes', { frames: centerLoopFrames }),
+    frameRate: 14,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key:'laughing1fa_mouth',
+    frames: main.anims.generateFrameNumbers('aroused1f_mouth', { frames: centerLoopFrames }),
+    frameRate: 14,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key:'laughing1ta_eyes',
+    frames: main.anims.generateFrameNumbers('aroused1t_eyes', { frames: centerLoopFrames }),
+    frameRate: 20,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key:'laughing1ta_mouth',
+    frames: main.anims.generateFrameNumbers('aroused1t_mouth', { frames: centerLoopFrames }),
+    frameRate: 20,
     repeat: -1,
   });
 }
@@ -1557,60 +1503,306 @@ function createToolAnims() {
   });
 }
 
-function createArousedAnims() {
+function createMassageAnims() {
   main.anims.create({
-    key:'laughing1a_eyes',
-    frames: main.anims.generateFrameNumbers('aroused1_eyes', { frames: centerLoopFrames }),
-    frameRate: 16,
+    key: 'massage1_mouth',
+    frames: main.anims.generateFrameNumbers('massage1_mouth', { frames: centerLoopFrames }),
+    frameRate: 10,
     repeat: -1,
   });
 
   main.anims.create({
-    key:'laughing1a_mouth',
-    frames: main.anims.generateFrameNumbers('aroused1_mouth', { frames: centerLoopFrames }),
-    frameRate: 16,
+    key: 'massage1t_mouth',
+    frames: main.anims.generateFrameNumbers('massage1_mouth', { frames: centerLoopFrames }),
+    frameRate: 12,
     repeat: -1,
   });
 
   main.anims.create({
-    key:'laughing1ba_eyes',
-    frames: main.anims.generateFrameNumbers('aroused1b_eyes', { frames: centerLoopFrames }),
-    frameRate: 18,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key:'laughing1ba_mouth',
-    frames: main.anims.generateFrameNumbers('aroused1b_mouth', { frames: centerLoopFrames }),
-    frameRate: 18,
-    repeat: -1,
-  });
-
-  main.anims.create({
-    key:'laughing1fa_eyes',
-    frames: main.anims.generateFrameNumbers('aroused1f_eyes', { frames: centerLoopFrames }),
+    key: 'massage1w_mouth',
+    frames: main.anims.generateFrameNumbers('massage1_mouth', { frames: centerLoopFrames }),
     frameRate: 14,
     repeat: -1,
   });
 
   main.anims.create({
-    key:'laughing1fa_mouth',
-    frames: main.anims.generateFrameNumbers('aroused1f_mouth', { frames: centerLoopFrames }),
+    key: 'massage2_mouth',
+    frames: main.anims.generateFrameNumbers('massage1_mouth', { frames: centerLoopFrames }),
+    frameRate: 12,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage2t_mouth',
+    frames: main.anims.generateFrameNumbers('massage1_mouth', { frames: centerLoopFrames }),
     frameRate: 14,
     repeat: -1,
   });
 
   main.anims.create({
-    key:'laughing1ta_eyes',
-    frames: main.anims.generateFrameNumbers('aroused1t_eyes', { frames: centerLoopFrames }),
-    frameRate: 20,
+    key: 'massage2w_mouth',
+    frames: main.anims.generateFrameNumbers('massage1_mouth', { frames: centerLoopFrames }),
+    frameRate: 16,
     repeat: -1,
   });
 
   main.anims.create({
-    key:'laughing1ta_mouth',
-    frames: main.anims.generateFrameNumbers('aroused1t_mouth', { frames: centerLoopFrames }),
-    frameRate: 20,
+    key: 'massage3_mouth',
+    frames: main.anims.generateFrameNumbers('massage1_mouth', { frames: centerLoopFrames }),
+    frameRate: 14,
     repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage3t_mouth',
+    frames: main.anims.generateFrameNumbers('massage1_mouth', { frames: centerLoopFrames }),
+    frameRate: 16,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage3w_mouth',
+    frames: main.anims.generateFrameNumbers('massage1_mouth', { frames: centerLoopFrames }),
+    frameRate: 18,
+    repeat: -1,
+  });
+
+
+  main.anims.create({
+    key: 'massage1_eyes',
+    frames: main.anims.generateFrameNumbers('massage1_eyes', { frames: centerLoopFrames }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage1t_eyes',
+    frames: main.anims.generateFrameNumbers('massage1t_eyes', { frames: centerLoopFrames }),
+    frameRate: 12,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage1w_eyes',
+    frames: main.anims.generateFrameNumbers('massage1w_eyes', { frames: centerLoopFrames }),
+    frameRate: 14,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage2_eyes',
+    frames: main.anims.generateFrameNumbers('massage2_eyes', { frames: centerLoopFrames }),
+    frameRate: 12,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage2t_eyes',
+    frames: main.anims.generateFrameNumbers('massage2t_eyes', { frames: centerLoopFrames }),
+    frameRate: 14,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage2w_eyes',
+    frames: main.anims.generateFrameNumbers('massage2w_eyes', { frames: centerLoopFrames }),
+    frameRate: 16,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage3_eyes',
+    frames: main.anims.generateFrameNumbers('massage3_eyes', { frames: centerLoopFrames }),
+    frameRate: 14,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage3t_eyes',
+    frames: main.anims.generateFrameNumbers('massage3t_eyes', { frames: centerLoopFrames }),
+    frameRate: 16,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage3w_eyes',
+    frames: main.anims.generateFrameNumbers('massage3w_eyes', { frames: centerLoopFrames }),
+    frameRate: 18,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubLeft',
+    frames: main.anims.generateFrameNumbers('leftFoot', { frames: [0, 1, 2, 3, 2, 1, 0, 6, 7, 8, 7, 6] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubRight',
+    frames: main.anims.generateFrameNumbers('rightFoot', { frames: [0, 1, 2, 3, 2, 1, 0, 6, 7, 8, 7, 6] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  
+  main.anims.create({
+    key: 'rubLeftOiled',
+    frames: main.anims.generateFrameNumbers('leftFootOiled', { frames: [0, 1, 2, 3, 2, 1, 0, 6, 7, 8, 7, 6] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubRightOiled',
+    frames: main.anims.generateFrameNumbers('rightFootOiled', { frames: [0, 1, 2, 3, 2, 1, 0, 6, 7, 8, 7, 6] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubLeftTongue',
+    frames: main.anims.generateFrameNumbers('leftFoot', { frames: [10, 11, 12, 13, 12, 16, 17, 18, 19, 18, 17, 16] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubRightTongue',
+    frames: main.anims.generateFrameNumbers('rightFoot', { frames: [10, 11, 12, 13, 12, 16, 17, 18, 19, 18, 17, 16] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubRightTongueOiled',
+    frames: main.anims.generateFrameNumbers('leftFootOiled', { frames: [10, 11, 12, 13, 12, 16, 17, 18, 19, 18, 17, 16] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubRightTongueOiled',
+    frames: main.anims.generateFrameNumbers('rightFootOiled', { frames: [10, 11, 12, 13, 12, 16, 17, 18, 19, 18, 17, 16] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubLeftWand',
+    frames: main.anims.generateFrameNumbers('leftFoot', { frames: [5, 6, 7, 8, 7, 6, 5, 11, 12, 11] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubRightWand',
+    frames: main.anims.generateFrameNumbers('rightFoot',{ frames: [5, 6, 7, 8, 7, 6, 5, 11, 12, 11] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubLeftWandOiled',
+    frames: main.anims.generateFrameNumbers('leftFootOiled', { frames: [5, 6, 7, 8, 7, 6, 5, 11, 12, 11] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubRightWandOiled',
+    frames: main.anims.generateFrameNumbers('rightFootOiled',{ frames: [5, 6, 7, 8, 7, 6, 5, 11, 12, 11] }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubLeftTied',
+    frames: main.anims.generateFrameNumbers('leftFootTied', { frames: centerLoopFrames }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubRightTied',
+    frames: main.anims.generateFrameNumbers('rightFootTied', { frames: centerLoopFrames }),
+    frameRate: 10,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubLeftScrunch',
+    frames: main.anims.generateFrameNumbers('leftFoot', { start: 2, end: 4 }),
+    frameRate: 10,
+  });
+
+  main.anims.create({
+    key: 'rubRightScrunch',
+    frames: main.anims.generateFrameNumbers('rightFoot', { start: 2, end: 4 }),
+    frameRate: 10,
+  });
+
+  main.anims.create({
+    key: 'rubLeftScrunchTied',
+    frames: main.anims.generateFrameNumbers('leftFootTied', {
+      start: 3,
+      end: 3,
+    }),
+  });
+
+  main.anims.create({
+    key: 'rubRightScrunchTied',
+    frames: main.anims.generateFrameNumbers('rightFootTied', {
+      start: 3,
+      end: 3,
+    }),
+  });
+
+  main.anims.create({
+    key: 'rubLeftScrunchTiedOiled',
+    frames: main.anims.generateFrameNumbers('leftFootTiedOiled', {
+      start: 3,
+      end: 3,
+    }),
+  });
+
+  main.anims.create({
+    key: 'rubRightScrunchTiedOiled',
+    frames: main.anims.generateFrameNumbers('rightFootTiedOiled', {
+      start: 3,
+      end: 3,
+    }),
+  });
+
+  main.anims.create({
+    key: 'rubLeftTiedOiled',
+    frames: main.anims.generateFrameNumbers('leftFootTiedOiled', {frames: centerLoopFrames}),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubRightTiedOiled',
+    frames: main.anims.generateFrameNumbers('rightFootTiedOiled', { frames: centerLoopFrames }),
+    frameRate: 8,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'rubLeftScrunchOiled',
+    frames: main.anims.generateFrameNumbers('leftFootOiled', {
+      start: 2,
+      end: 4,
+    }),
+    frameRate: 10,
+  });
+
+  main.anims.create({
+    key: 'rubRightScrunchOiled',
+    frames: main.anims.generateFrameNumbers('rightFootOiled', {
+      start: 2,
+      end: 4,
+    }),
+    frameRate: 10,
   });
 }

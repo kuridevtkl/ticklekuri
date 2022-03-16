@@ -4,6 +4,7 @@ function loadAssets() {
     loadBlinking();
 
     loadLaughing();
+    loadMassage();
     loadTeasing();
     loadReactions();
     loadBreathing();
@@ -134,14 +135,25 @@ function loadLaughing() {
     main.load.spritesheet('aroused1t_eyes', 'assets/kuri/laugh/aroused1t_eyes.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('aroused1t_mouth', 'assets/kuri/laugh/aroused1t_mouth.png', {frameWidth: 200, frameHeight: 200});
 
-    main.load.spritesheet('massage_eyes', 'assets/kuri/laugh/massage_eyes.png', {frameWidth: 200, frameHeight: 200});
-    main.load.spritesheet('massage_mouth', 'assets/kuri/laugh/massage_mouth.png', {frameWidth: 200, frameHeight: 200});
-
     main.load.spritesheet('laugh1_gagged', 'assets/kuri/laugh/laugh1_gagged.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('laugh2_gagged', 'assets/kuri/laugh/laugh2_gagged.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('laugh3_gagged', 'assets/kuri/laugh/laugh3_gagged.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('laugh4_gagged', 'assets/kuri/laugh/laugh4_gagged.png', {frameWidth: 200, frameHeight: 200});
 
+}
+
+function loadMassage() {
+    main.load.spritesheet('massage1_eyes', 'assets/kuri/massage/massage1_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage1t_eyes', 'assets/kuri/massage/massage1t_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage1w_eyes', 'assets/kuri/massage/massage1w_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage2_eyes', 'assets/kuri/massage/massage2_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage2t_eyes', 'assets/kuri/massage/massage2t_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage2w_eyes', 'assets/kuri/massage/massage2w_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage3_eyes', 'assets/kuri/massage/massage3_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage3t_eyes', 'assets/kuri/massage/massage3t_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage3w_eyes', 'assets/kuri/massage/massage3w_eyes.png', {frameWidth: 200, frameHeight: 200});
+
+    main.load.spritesheet('massage1_mouth', 'assets/kuri/massage/massage1_mouth.png', {frameWidth: 200, frameHeight: 200});
 }
 
 function loadTeasing() {
