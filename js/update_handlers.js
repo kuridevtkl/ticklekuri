@@ -1,17 +1,26 @@
   //Function to update game when in 'tickle' mode
 function tickleUpdate() {
     //If pointer on foot and is moving, start displaying laugh and call tickleFoot handler function
-    if (leftTickled && (Math.abs(dx) > 1 || Math.abs(dy) > 1 || tool === 'toothbrush')) {
+    let isTicklingLeft = leftTickled && (Math.abs(dx) > 1 || Math.abs(dy) > 1 || tool === 'toothbrush');
+    let isTicklingRight = rightTickled && (Math.abs(dx) > 1 || Math.abs(dy) > 1 || tool === 'toothbrush');
+    let isTeasing =
+      (leftTickled &&
+        (Math.abs(dx) <= 1 || Math.abs(dy) <= 1) &&
+        !teaseTimerSet) ||
+      (rightTickled &&
+        (Math.abs(dx) <= 1 || Math.abs(dy) <= 1) &&
+        !teaseTimerSet);
+    if (isTicklingLeft) {
       let feetAnims = getTickleFeetAnims('tickleLeft', 'scrunchLeft');
       tickleFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, feetAnims[1], feetAnims[0]);
     }
-    else if (rightTickled && (Math.abs(dx) > 1 || Math.abs(dy) > 1 || tool === 'toothbrush')) {
+    else if (isTicklingRight) {
       let feetAnims = getTickleFeetAnims('tickleRight', 'scrunchRight');
       tickleFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, feetAnims[1], feetAnims[0]);
     }
     //If pointer is stationary on a foot and was previously being tickled, start timer to determine if pointer is truly stationary
     //If so, display tease reaction and corresponding speech line
-    else if ((leftTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 ) && !teaseTimerSet) || (rightTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 )) && !teaseTimerSet) {
+    else if (isTeasing) {
       let leftAnim = getTickleFeetAnims('', 'scrunchLeft')[1];
       let rightAnim = getTickleFeetAnims('', 'scrunchRight')[1];
       scrunchFoot(leftAnim, rightAnim);
@@ -314,18 +323,27 @@ function tickleUpdate() {
 
 //Function to update game when in 'massage' mode
 function massageUpdate() {
+  let isMassagingLeft = leftTickled && (( Math.abs(dx) > 1 || Math.abs(dy) > 1 ) || tool === 'wand')
+  let isMassagingRight = rightTickled && (( Math.abs(dx) > 1 || Math.abs(dy) > 1 ) || tool === 'wand')
+  let isTeasing =
+    (leftTickled &&
+      (Math.abs(dx) <= 1 || Math.abs(dy) <= 1) &&
+      !teaseTimerSet) ||
+    (rightTickled &&
+      (Math.abs(dx) <= 1 || Math.abs(dy) <= 1) &&
+      !teaseTimerSet);
   //If pointer on foot and is moving, play massage reaction animation and set appropriate speech text
-  if (leftTickled && (( Math.abs(dx) > 1 || Math.abs(dy) > 1 ) || tool === 'wand')) {
+  if (isMassagingLeft) {
     const feetAnims = getMassageFeetAnims('rubLeft', 'rubLeftScrunch');    
     massageFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, feetAnims[0], feetAnims[1]);
   }
-  else if (rightTickled && (( Math.abs(dx) > 1 || Math.abs(dy) > 1 ) || tool === 'wand')) {
+  else if (isMassagingRight) {
     const feetAnims = getMassageFeetAnims('rubRight', 'rubRightScrunch');    
     massageFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, feetAnims[0], feetAnims[1]);
   }
   //If pointer is stationary on a foot and was previously being tickled, start timer to determine if pointer is truly stationary
   //If so, set massage tease reaction and text
-  else if ((leftTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 ) && !teaseTimerSet) || (rightTickled && ( Math.abs(dx) <= 1 || Math.abs(dy) <= 1 )) && !teaseTimerSet) {
+  else if (isTeasing) {
     const leftAnim = getMassageFeetAnims('', 'rubLeftScrunch')[1];
     const rightAnim = getMassageFeetAnims('', 'rubRightScrunch')[1];
     scrunchFootMassage(leftAnim, rightAnim);

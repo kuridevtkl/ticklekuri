@@ -362,83 +362,74 @@ function scrunchFoot(leftTeaseAnim, rightTeaseAnim) {
         removeFaceAnims();
         laughAnimPlaying = false;
       }
-      if (broken) {
-        if (tool === 'feather' && !teaseAnimPlaying) {
-          eyes.anims.play('tease4f_transition').on('animationcomplete', () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
-          teaseAnimPlaying = true;
+      if (!teaseAnimPlaying){
+        if (broken) {
+          if (tool === 'feather') {
+            eyes.anims.play('tease4f_transition').on('animationcomplete', () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
+          }
+          else if (tool === 'brush') {
+            eyes.anims.play('tease4b_transition').on('animationcomplete', () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
+          }
+          else {
+            setStaticExpression('tease4_eyes', 'tease4_mouth');
+          }
         }
-        else if (tool === 'brush' && !teaseAnimPlaying) {
-          eyes.anims.play('tease4b_transition').on('animationcomplete', () => {setStaticExpression('tease4_eyes', 'tease4_mouth')});
-          teaseAnimPlaying = true;
+        else if (aroused) {
+          if (tool === 'hands') {
+            eyes.anims.play('tease1a_transition').on('animationcomplete', () => {setStaticExpression('tease5_eyes', 'tease5_mouth')});
+          }
+          else if (tool === 'brush') {
+            eyes.anims.play('tease1ba_transition').on('animationcomplete', () => {setStaticExpression('tease5_eyes', 'tease5_mouth')});
+          }
+          else if (tool === 'feather') {
+            eyes.anims.play('tease1fa_transition').on('animationcomplete', () => {setStaticExpression('tease5_eyes', 'tease5_mouth')});
+          }
+          else {
+            setStaticExpression('tease5_eyes', 'tease5_mouth');
+          }
         }
-        else {
-          setStaticExpression('tease4_eyes', 'tease4_mouth');
+        else if(desperation > 3000) {
+          if (tool === 'brush' || tool === 'hands') {
+            eyes.anims.play('breathe2_transition').on('animationcomplete', () => {setStaticExpression('tease3_eyes', 'tease3_mouth')});
+          }
+          else {
+            setStaticExpression('tease3_eyes', 'tease3_mouth');
+          }
         }
-        speechText.setText(getRandomText(teasetext3));
-      }
-      else if (aroused) {
-        if (tool === 'hands' && !teaseAnimPlaying) {
-          eyes.anims.play('tease1a_transition').on('animationcomplete', () => {setStaticExpression('tease5_eyes', 'tease5_mouth')});
-          teaseAnimPlaying = true;
-        }
-        else if (tool === 'brush' && !teaseAnimPlaying) {
-          eyes.anims.play('tease1ba_transition').on('animationcomplete', () => {setStaticExpression('tease5_eyes', 'tease5_mouth')});
-          teaseAnimPlaying = true;
-        }
-        else if (tool === 'feather' && !teaseAnimPlaying) {
-          eyes.anims.play('tease1fa_transition').on('animationcomplete', () => {setStaticExpression('tease5_eyes', 'tease5_mouth')});
-          teaseAnimPlaying = true;
-        }
-        else {
-          setStaticExpression('tease5_eyes', 'tease5_mouth');
-        }
-        speechText.setText(getRandomText(teasetext3));
-      }
-      else if(desperation > 3000) {
-        if ((tool === 'brush' || tool === 'hands') && !teaseAnimPlaying) {
-          eyes.anims.play('breathe2_transition').on('animationcomplete', () => {setStaticExpression('tease3_eyes', 'tease3_mouth')});
-        }
-        else {
-          setStaticExpression('tease3_eyes', 'tease3_mouth');
-        }
-        speechText.setText(getRandomText(teasetext2));
-        teaseAnimPlaying = true;
-      }
-      else if(desperation > 1300) {
-        if ( tool === 'brush' && !teaseAnimPlaying) {
-          eyes.anims.play('tease2b_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
-          teaseAnimPlaying = true;
-        }
-        else if ( tool === 'feather' && !teaseAnimPlaying){
-          eyes.anims.play('tease2f_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
-          teaseAnimPlaying = true;
+        else if(desperation > 1300) {
+          if ( tool === 'brush') {
+            eyes.anims.play('tease2b_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
+          }
+          else if ( tool === 'feather'){
+            eyes.anims.play('tease2f_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
+          }
+          else {
+            eyes.anims.play('tease2_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
+          }
         }
         else {
-          eyes.anims.play('tease2_transition').on('animationcomplete', () => {setStaticExpression('tease2_eyes', 'tease2_mouth')});
-          teaseAnimPlaying = true;
+          if ( tool === 'feather') {
+            eyes.anims.play('tease1f_transition').on('animationcomplete', () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
+          }
+          else if ( tool === 'brush') {
+            eyes.anims.playReverse('laughing1b_transition').on('animationcomplete', () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
+          }
+          else {
+            setStaticExpression('tease1_eyes', 'tease1_mouth');
+          }
         }
-        speechText.setText(getRandomText(teasetext));
       }
-      else {
-        if ( tool === 'feather' && !teaseAnimPlaying ) {
-          eyes.anims.play('tease1f_transition').on('animationcomplete', () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
-          teaseAnimPlaying = true;
-        }
-        else if ( tool === 'brush' && !teaseAnimPlaying ) {
-          eyes.anims.playReverse('laughing1b_transition').on('animationcomplete', () => {setStaticExpression('tease1_eyes', 'tease1_mouth')});
-          teaseAnimPlaying = true;
-        }
-        else {
-          setStaticExpression('tease1_eyes', 'tease1_mouth');
-        }
-        speechText.setText(getRandomText(teasetext));
-      }
+
       if (leftTickled) {
         leftFoot.anims.play(leftTeaseAnim);
       }
       if (rightTickled) {
         rightFoot.anims.play(rightTeaseAnim);
       }
+
+      setTickleTeaseText();
+      teaseAnimPlaying = true;
+
       still = true;
       wasTeased = true;
       tickleState1 = false;
@@ -643,4 +634,22 @@ function generateFootIdleAnim(foot) {
     animString += Phaser.Math.Between(1, 3);
   }
   return animString;
+}
+
+function setTickleTeaseText() {
+  if (broken) {
+    speechText.setText(getRandomText(teasetext3));
+  }
+  else if (aroused) {
+    speechText.setText('teasetext3c');
+  }
+  else if (desperation > 3000) {
+    speechText.setText(getRandomText(teasetext2));
+  }
+  else if (desperation > 1300) {
+    speechText.setText(getRandomText(teasetext));
+  }
+  else {
+    speechText.setText(getRandomText(teasetext));
+  }
 }
