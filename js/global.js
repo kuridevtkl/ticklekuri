@@ -109,27 +109,32 @@ let laughtext1;
 let laughtext2;
 let laughtext3;
 let laughtext4;
-let massagetext;
+
+let massagetext1;
+
 let reactiontext1;
 let reactiontext2;
 let reactiontext3;
 let reactiontext4;
-let calmreactiontext1;
-let massagereactiontext;
-let massagereactiontext2;
-let massagereactiontext3;
+
+let reactiontext1c;
+let reactiontext1cd;
+let reactiontext1ca;
+let reactiontext1ct;
+
 let teasetext;
 let teasetext2;
 let teasetext3;
-let massageteasetext;
+let teasetext1c;
 let tiredtext;
 let tiredtext2;
 let idletext1;
 let idletext2;
 let idletext3;
 let idletext4;
-let idletext5;
-let massageidletext;
+let idletext1c;
+let idletext2c;
+let idletext3c;
 let starttext;
 let toetiedtext;
 let blindfoldontext;

@@ -600,27 +600,26 @@ function scrunchFootMassage(leftAnim, rightAnim) {
   teaseTimer = scene.time.addEvent({
     delay: 300,
     callback: function(){
-      leftFoot.anims.remove(leftAnim);
-      rightFoot.anims.remove(rightAnim);
+      leftFoot.anims.remove();
+      rightFoot.anims.remove();
       removeFaceAnims();
       laughAnimPlaying = false;
-      setStaticExpression('tease1c_eyes', 'tease1c_mouth');
-      speechText.setText(getRandomText(massageteasetext));
-      if (leftTickled && !toetied) {
-        if (oiled) {
-          leftFoot.anims.play('rubLeftScrunchOiled');
-        }
-        else {
-          leftFoot.anims.play('rubLeftScrunch');
-        }
+      if (aroused) {
+        setStaticExpression('tease3c_eyes', 'tease3c_mouth');
       }
-      else if (rightTickled && !toetied) {
-        if (oiled) {
-          rightFoot.anims.play('rubRightScrunchOiled');
-        }
-        else {
-          rightFoot.anims.play('rubRightScrunch');
-        }
+      else if (maxPleasure > 1500) {
+        setStaticExpression('tease2c_eyes', 'tease2c_mouth');
+      }
+      else {
+        setStaticExpression('tease1c_eyes', 'tease1c_mouth');
+      }
+      speechText.setText(getRandomText(teasetext1c));
+
+      if (leftTickled) {
+        leftFoot.play(leftAnim);
+      }
+      else if (rightTickled) {
+        rightFoot.play(rightAnim);
       }
       still = true;
       wasTeased = true;

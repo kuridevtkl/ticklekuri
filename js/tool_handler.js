@@ -23,7 +23,7 @@ function setCurrentTool() {
     laughtext2 = scene.cache.json.get('laughtext2');
     laughtext3 = scene.cache.json.get('laughtext3');
     laughtext4 = scene.cache.json.get('laughtext4');
-    updateText()
+    updateLaugh()
   }
 
   else if (tool === 'brush') {
@@ -35,7 +35,7 @@ function setCurrentTool() {
     laughtext2 = scene.cache.json.get('brush_laughtext2');
     laughtext3 = scene.cache.json.get('brush_laughtext3');
     laughtext4 = scene.cache.json.get('brush_laughtext4');
-    updateText()
+    updateLaugh()
   }
 
   else if (tool === 'feather') {
@@ -47,7 +47,7 @@ function setCurrentTool() {
     laughtext2 = scene.cache.json.get('feather_laughtext2');
     laughtext3 = scene.cache.json.get('feather_laughtext3');
     laughtext4 = scene.cache.json.get('feather_laughtext4');
-    updateText()
+    updateLaugh()
   }
 
   else if (tool === 'toothbrush') {
@@ -59,7 +59,7 @@ function setCurrentTool() {
     laughtext2 = scene.cache.json.get('toothbrush_laughtext2');
     laughtext3 = scene.cache.json.get('toothbrush_laughtext3');
     laughtext4 = scene.cache.json.get('toothbrush_laughtext4');
-    updateText()
+    updateLaugh()
   }
 }
 
@@ -78,7 +78,7 @@ function changeMode() {
     $('#modeButton .modeText').html('Mode:&nbsp&nbspTickle');
 
   }
-  updateText();
+  updateLaugh();
   laughTimer.remove();
 }
 
@@ -119,7 +119,7 @@ function toggleFeather() {
     if (selectedTool != 'feather' && selectedTool != 'hands') {
       selectedTool.destroy();
     }
-    selectedTool = scene.add.image(x2, y2, 'feather');
+    selectedTool = scene.add.image(x2, y2, 'feather', 0);
     document.body.style.cursor = 'none';
   }
   else {
@@ -180,7 +180,8 @@ function toggleTongue() {
     if (selectedTool != 'tongue' && selectedTool != 'hands') {
       selectedTool.destroy();
     }
-    // Add tongue sprite
+    selectedTool = scene.add.image(x2, y2, 'tongue', 0);
+    document.body.style.cursor = 'none';
   }
   else {
     tool = 'hands';
@@ -205,7 +206,9 @@ function toggleWand() {
     if (selectedTool != 'wand' && selectedTool != 'hands') {
       selectedTool.destroy();
     }
-    // Add wand sprite
+    selectedTool = scene.add.sprite(x2, y2, 'wand', 1);
+    selectedTool.anims.play('vibrateWand');
+    document.body.style.cursor = 'none';
   }
   else {
     tool = 'hands';
@@ -339,14 +342,14 @@ function updateTool(x, y, dy) {
     else if (tool === 'feather') {
       if (leftTickled || rightTickled) {
         if (dy < 0) {
-          selectedTool.setTexture('feather2');
+          selectedTool.setTexture('feather', 1);
         }
         else if (dy > 0){
-          selectedTool.setTexture('feather');
+          selectedTool.setTexture('feather', 0);
         }
       }
       else {
-        selectedTool.setTexture('feather');
+        selectedTool.setTexture('feather', 0);
       }
       if (selectedTool.flipX) {
         selectedTool.x = x - 30;
@@ -364,6 +367,35 @@ function updateTool(x, y, dy) {
         selectedTool.x = x + 30;
       }
       selectedTool.y = y + 85;
+    }
+    else if (tool === 'tongue') {
+      if (leftTickled || rightTickled) {
+        if (dy < 0) {
+          selectedTool.setTexture('tongue', 2);
+        }
+        else if (dy > 0){
+          selectedTool.setTexture('tongue', 1);
+        }
+      }
+      else {
+        selectedTool.setTexture('tongue', 0);
+      }
+      if (selectedTool.flipX) {
+        selectedTool.x = x - 20;
+      }
+      else {
+        selectedTool.x = x + 20;
+      }
+      selectedTool.y = y + 20;
+    }
+    else if (tool === 'wand') {
+      if (selectedTool.flipX) {
+        selectedTool.x = x - 35;
+      }
+      else {
+        selectedTool.x = x + 35;
+      }
+      selectedTool.y = y + 75
     }
   }
 }
@@ -456,7 +488,7 @@ function playRelievedReaction() {
       playReactionExpression('talking4-1_eyes', 'reaction_relieved_mouth');
     }
     else if (aroused) {
-      playReactionExpression('talking5-1_eyes', 'talking5-2_mouth');
+      playReactionExpression('talking3c-1_eyes', 'talking3c-2_mouth');
     }
     else if (maxPleasure > 1500) {
       playReactionExpression('talking2c-2_eyes', 'talking2c-1_mouth');
@@ -478,7 +510,7 @@ function playBlinkingReaction() {
     playReactionChainedStart('doubleBlink2', 'talking4-3_eyes', 'reaction_relieved_mouth');
   }
   else if (aroused) {
-    playReactionChainedStart('doubleBlink3', 'idle5_eyes', 'talking5-2_mouth');
+    playReactionChainedStart('doubleBlink3', 'idle5_eyes', 'talking3c-2_mouth');
   }
   else if (maxPleasure > 1500) {
     playReactionChainedStart('doubleBlink4', 'idle2c_eyes', 'talking2c-2_mouth');

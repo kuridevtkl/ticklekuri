@@ -120,10 +120,13 @@ function convertToGagspeak(text) {
 }
 
 //Function to update currText buffer based on desperation
-function updateText() {
+function updateLaugh() {
   if (mode == 'tickle') {
     if (broken) {
       currLaugh = getRandomLaugh(laughtext4);
+    }
+    else if (aroused) {
+      currLaugh = 'laughtext5';
     }
     else if (desperation < 1500) {
       currLaugh = getRandomLaugh(laughtext1);
@@ -136,6 +139,14 @@ function updateText() {
     }
   }
   else {
-    currLaugh = getRandomLaugh(massagetext);
+    if (aroused) {
+      currLaugh = 'massagetext3';
+    }
+    else if (maxPleasure > 1500) {
+      currLaugh = 'massagetext2';
+    } 
+    else {
+      currLaugh = getRandomLaugh(massagetext1);
+    }
   }
 }

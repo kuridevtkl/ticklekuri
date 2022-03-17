@@ -52,6 +52,9 @@ function playFullExpression(eyesAnim, mouthAnim, speed) {
   if (gagged && mouthAnim.includes('laughing')) {
     mouthAnim = getGaggedLaughing(speed);
   }
+  else if (gagged && mouthAnim.includes('massage')) {
+    mouthAnim = getGaggedMoaning(speed);
+  }
 
   playUpperAnims(speed);
   eyes.anims.play(eyesAnim);
@@ -68,6 +71,9 @@ function playChainedExpression(eyesTransition, eyesAnim, mouthAnim, speed) {
   }
   if (gagged && mouthAnim.includes('laughing')) {
     mouthAnim = getGaggedLaughing(speed);
+  }
+  else if (gagged && mouthAnim.includes('massage')) {
+    mouthAnim = getGaggedMoaning(speed);
   }
 
   eyes.anims.play(eyesTransition).on('animationcomplete', () => {
@@ -88,6 +94,9 @@ function playReversedChainedExpression(eyesTransition, eyesAnim, mouthAnim, spee
   }
   if (gagged && mouthAnim.includes('laughing')) {
     mouthAnim = getGaggedLaughing(speed);
+  }
+  else if (gagged && mouthAnim.includes('massage')) {
+    mouthAnim = getGaggedMoaning(speed);
   }
 
   eyes.anims.playReverse(eyesTransition).on('animationcomplete', () => {
@@ -327,6 +336,18 @@ function getGaggedLaughing(speed) {
   }
 }
 
+function getGaggedMoaning(speed) {
+  if (aroused) {
+    return 'laughing3_gagged_' + speed;
+  }
+  else if (maxPleasure > 1500) {
+    return 'laughing2_gagged_' + speed;
+  }
+  else {
+    return 'massage1_gagged_' + speed;
+  }
+}
+
 function getGaggedBreathing() {
   if (broken) {
     return 'tired3_gagged';
@@ -346,9 +367,11 @@ function getGaggedTease() {
     return 'tease3_gagged';
   } else if (aroused) {
     return 'tease5_gagged';
+  } else if (maxPleasure > 1500) {
+    return 'tease6_gagged';
   } else if (desperation > 3000) {
     return 'tease3_gagged';
-  } else if (desperation > 1300) {
+  } else if (desperation > 1300 || maxPleasure > 1500) {
     return 'tease2_gagged';
   } else {
     return 'tease1_gagged';

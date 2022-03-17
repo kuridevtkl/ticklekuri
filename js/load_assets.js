@@ -154,6 +154,19 @@ function loadMassage() {
     main.load.spritesheet('massage3w_eyes', 'assets/kuri/massage/massage3w_eyes.png', {frameWidth: 200, frameHeight: 200});
 
     main.load.spritesheet('massage1_mouth', 'assets/kuri/massage/massage1_mouth.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage1t_mouth', 'assets/kuri/massage/massage1t_mouth.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage1w_mouth', 'assets/kuri/massage/massage1w_mouth.png', {frameWidth: 200, frameHeight: 200});
+
+    main.load.spritesheet('massage2_mouth', 'assets/kuri/massage/massage2_mouth.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage2t_mouth', 'assets/kuri/massage/massage2t_mouth.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage2w_mouth', 'assets/kuri/massage/massage2w_mouth.png', {frameWidth: 200, frameHeight: 200});
+
+    main.load.spritesheet('massage3_mouth', 'assets/kuri/massage/massage3_mouth.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage3t_mouth', 'assets/kuri/massage/massage3t_mouth.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage3w_mouth', 'assets/kuri/massage/massage3w_mouth.png', {frameWidth: 200, frameHeight: 200});
+
+    main.load.spritesheet('massage1_gagged', 'assets/kuri/massage/massage1_gagged.png', {frameWidth: 200, frameHeight: 200});
+
 }
 
 function loadTeasing() {
@@ -162,6 +175,12 @@ function loadTeasing() {
 
     main.load.image('tease1c_eyes', 'assets/kuri/tease/tease1c_eyes.png');
     main.load.image('tease1c_mouth', 'assets/kuri/tease/tease1c_mouth.png');
+
+    main.load.image('tease2c_eyes', 'assets/kuri/tease/tease2c_eyes.png');
+    main.load.image('tease2c_mouth', 'assets/kuri/tease/tease2c_mouth.png');
+
+    main.load.image('tease3c_eyes', 'assets/kuri/tease/tease3c_eyes.png');
+    main.load.image('tease3c_mouth', 'assets/kuri/tease/tease3c_mouth.png');
 
     main.load.image('tease2_eyes', 'assets/kuri/tease/tease2_eyes.png');
     main.load.image('tease2_mouth', 'assets/kuri/tease/tease2_mouth.png');
@@ -179,6 +198,7 @@ function loadTeasing() {
     main.load.image('tease2_gagged', 'assets/kuri/tease/tease2_gagged.png');
     main.load.image('tease3_gagged', 'assets/kuri/tease/tease3_gagged.png');
     main.load.image('tease5_gagged', 'assets/kuri/tease/tease5_gagged.png');
+    main.load.image('tease6_gagged', 'assets/kuri/tease/tease6_gagged.png');
 }
 
 function loadTalking() {
@@ -210,14 +230,14 @@ function loadTalking() {
     main.load.image('talking3-1_eyes', 'assets/kuri/speech/talking3-1_eyes.png');
     main.load.image('talking3-2_eyes', 'assets/kuri/speech/talking3-2_eyes.png');
     main.load.image('talking3-3_eyes', 'assets/kuri/speech/talking3-3_eyes.png');
+    
+    main.load.image('talking3c-1_eyes', 'assets/kuri/speech/talking5-1_eyes.png');
+    main.load.image('talking3c-2_eyes', 'assets/kuri/speech/talking5-2_eyes.png');
+    main.load.image('talking3c-3_eyes', 'assets/kuri/speech/talking5-3_eyes.png');
 
     main.load.image('talking4-1_eyes', 'assets/kuri/speech/talking4-1_eyes.png');
     main.load.image('talking4-2_eyes', 'assets/kuri/speech/talking4-2_eyes.png');
     main.load.image('talking4-3_eyes', 'assets/kuri/speech/talking4-3_eyes.png');
-
-    main.load.image('talking5-1_eyes', 'assets/kuri/speech/talking5-1_eyes.png');
-    main.load.image('talking5-2_eyes', 'assets/kuri/speech/talking5-2_eyes.png');
-    main.load.image('talking5-3_eyes', 'assets/kuri/speech/talking5-3_eyes.png');
 }
 
 function loadBreathing() {
@@ -299,79 +319,81 @@ function loadText() {
     main.load.json('teasetext', 'assets/text/default/teasetext.json');
     main.load.json('teasetext2', 'assets/text/default/teasetext2.json');
     main.load.json('teasetext3', 'assets/text/default/teasetext3.json');
-    main.load.json('massageteasetext', 'assets/text/massage/massageteasetext.json');
+    main.load.json('teasetext1c', 'assets/text/default/teasetext1c.json');
 
     main.load.json('tiredtext', 'assets/text/default/tiredtext.json');
     main.load.json('tiredtext2', 'assets/text/default/tiredtext2.json');
-
-    main.load.json('laughtext1', 'assets/text/hands/laughtext1.json');
-    main.load.json('laughtext2', 'assets/text/hands/laughtext2.json');
-    main.load.json('laughtext3', 'assets/text/hands/laughtext3.json');
-    main.load.json('laughtext4', 'assets/text/hands/laughtext4.json');
-    main.load.json('massagetext', 'assets/text/massage/massagetext.json');
-
-    main.load.json('reactiontext1', 'assets/text/hands/reactiontext1.json');
-    main.load.json('reactiontext2', 'assets/text/hands/reactiontext2.json');
-    main.load.json('reactiontext3', 'assets/text/hands/reactiontext3.json');
-    main.load.json('reactiontext4', 'assets/text/hands/reactiontext4.json');
-    main.load.json('calmreactiontext1', 'assets/text/massage/calmreactiontext1.json');
-    main.load.json('massagereactiontext', 'assets/text/massage/massagereactiontext.json');
-    main.load.json('massagereactiontext2', 'assets/text/massage/massagereactiontext2.json');
-    main.load.json('massagereactiontext3', 'assets/text/massage/massagereactiontext3.json');
 
     main.load.json('idletext1', 'assets/text/idle/idletext1.json');
     main.load.json('idletext2', 'assets/text/idle/idletext2.json');
     main.load.json('idletext3', 'assets/text/idle/idletext3.json');
     main.load.json('idletext4', 'assets/text/idle/idletext4.json');
-    main.load.json('idletext5', 'assets/text/idle/idletext5.json');
-    main.load.json('massageidletext', 'assets/text/massage/massageidletext.json');
 
     main.load.json('starttext', 'assets/text/default/starttext.json');
-    main.load.json('toetiedtext', 'assets/text/default/toetiedtext.json');
-    main.load.json('releasetoetext', 'assets/text/default/toereleasetext.json')
 
-    main.load.json('oiledtext', 'assets/text/default/oiledtext.json');
-    main.load.json('oiledremovetext', 'assets/text/default/oiledremovetext.json')
+    main.load.json('toetiedtext', 'assets/text/tool-reaction/toetiedtext.json');
+    main.load.json('releasetoetext', 'assets/text/tool-reaction/toereleasetext.json')
+    main.load.json('oiledtext', 'assets/text/tool-reaction/oiledtext.json');
+    main.load.json('oiledremovetext', 'assets/text/tool-reaction/oiledremovetext.json')
+    main.load.json('blindfoldontext', 'assets/text/tool-reaction/blindfoldontext.json');
+    main.load.json('blindfoldofftext', 'assets/text/tool-reaction/blindfoldofftext.json');
+    main.load.json('gaggedtext', 'assets/text/tool-reaction/gaggedtext.json');
+    main.load.json('ungaggedtext', 'assets/text/tool-reaction/ungaggedtext.json');
+    main.load.json('usetoothbrushtext', 'assets/text/tool-reaction/usetoothbrushtext.json');
 
-    main.load.json('blindfoldontext', 'assets/text/default/blindfoldontext.json');
-    main.load.json('blindfoldofftext', 'assets/text/default/blindfoldofftext.json');
+    main.load.json('laughtext1', 'assets/text/tickle/hands/laughtext1.json');
+    main.load.json('laughtext2', 'assets/text/tickle/hands/laughtext2.json');
+    main.load.json('laughtext3', 'assets/text/tickle/hands/laughtext3.json');
+    main.load.json('laughtext4', 'assets/text/tickle/hands/laughtext4.json');
+    main.load.json('reactiontext1', 'assets/text/tickle/hands/reactiontext1.json');
+    main.load.json('reactiontext2', 'assets/text/tickle/hands/reactiontext2.json');
+    main.load.json('reactiontext3', 'assets/text/tickle/hands/reactiontext3.json');
+    main.load.json('reactiontext4', 'assets/text/tickle/hands/reactiontext4.json');
 
-    main.load.json('gaggedtext', 'assets/text/default/gaggedtext.json');
-    main.load.json('ungaggedtext', 'assets/text/default/ungaggedtext.json');
+    main.load.json('brush_laughtext1', 'assets/text/tickle/brush/laughtext1.json');
+    main.load.json('brush_laughtext2', 'assets/text/tickle/brush/laughtext2.json');
+    main.load.json('brush_laughtext3', 'assets/text/tickle/brush/laughtext3.json');
+    main.load.json('brush_laughtext4', 'assets/text/tickle/brush/laughtext4.json');
+    main.load.json('brush_reactiontext1', 'assets/text/tickle/brush/reactiontext1.json');
+    main.load.json('brush_reactiontext2', 'assets/text/tickle/brush/reactiontext2.json');
+    main.load.json('brush_reactiontext3', 'assets/text/tickle/brush/reactiontext3.json');
+    main.load.json('brush_reactiontext4', 'assets/text/tickle/brush/reactiontext4.json');
 
-    main.load.json('usetoothbrushtext', 'assets/text/default/usetoothbrushtext.json');
+    main.load.json('feather_laughtext1', 'assets/text/tickle/feather/laughtext1.json');
+    main.load.json('feather_laughtext2', 'assets/text/tickle/feather/laughtext2.json');
+    main.load.json('feather_laughtext3', 'assets/text/tickle/feather/laughtext3.json');
+    main.load.json('feather_laughtext4', 'assets/text/tickle/feather/laughtext4.json');
+    main.load.json('feather_reactiontext1', 'assets/text/tickle/feather/reactiontext1.json');
+    main.load.json('feather_reactiontext2', 'assets/text/tickle/feather/reactiontext2.json');
+    main.load.json('feather_reactiontext3', 'assets/text/tickle/feather/reactiontext3.json');
+    main.load.json('feather_reactiontext4', 'assets/text/tickle/feather/reactiontext4.json');
 
-    main.load.json('brush_laughtext1', 'assets/text/brush/laughtext1.json');
-    main.load.json('brush_laughtext2', 'assets/text/brush/laughtext2.json');
-    main.load.json('brush_laughtext3', 'assets/text/brush/laughtext3.json');
-    main.load.json('brush_laughtext4', 'assets/text/brush/laughtext4.json');
-    main.load.json('brush_reactiontext1', 'assets/text/brush/reactiontext1.json');
-    main.load.json('brush_reactiontext2', 'assets/text/brush/reactiontext2.json');
-    main.load.json('brush_reactiontext3', 'assets/text/brush/reactiontext3.json');
-    main.load.json('brush_reactiontext4', 'assets/text/brush/reactiontext4.json');
+    main.load.json('toothbrush_laughtext1', 'assets/text/tickle/toothbrush/laughtext1.json');
+    main.load.json('toothbrush_laughtext2', 'assets/text/tickle/toothbrush/laughtext2.json');
+    main.load.json('toothbrush_laughtext3', 'assets/text/tickle/toothbrush/laughtext3.json');
+    main.load.json('toothbrush_laughtext4', 'assets/text/tickle/toothbrush/laughtext4.json');
+    main.load.json('toothbrush_reactiontext1', 'assets/text/tickle/toothbrush/reactiontext1.json');
+    main.load.json('toothbrush_reactiontext2', 'assets/text/tickle/toothbrush/reactiontext2.json');
+    main.load.json('toothbrush_reactiontext3', 'assets/text/tickle/toothbrush/reactiontext3.json');
+    main.load.json('toothbrush_reactiontext4', 'assets/text/tickle/toothbrush/reactiontext4.json');
 
-    main.load.json('feather_laughtext1', 'assets/text/feather/laughtext1.json');
-    main.load.json('feather_laughtext2', 'assets/text/feather/laughtext2.json');
-    main.load.json('feather_laughtext3', 'assets/text/feather/laughtext3.json');
-    main.load.json('feather_laughtext4', 'assets/text/feather/laughtext4.json');
-    main.load.json('feather_reactiontext1', 'assets/text/feather/reactiontext1.json');
-    main.load.json('feather_reactiontext2', 'assets/text/feather/reactiontext2.json');
-    main.load.json('feather_reactiontext3', 'assets/text/feather/reactiontext3.json');
-    main.load.json('feather_reactiontext4', 'assets/text/feather/reactiontext4.json');
+    //Arousal mode text:
+    main.load.json('idletext1c', 'assets/text/idle/idletext1c.json');
+    main.load.json('idletext2c', 'assets/text/idle/idletext2c.json');
+    main.load.json('idletext3c', 'assets/text/idle/idletext3c.json');
 
-    main.load.json('toothbrush_laughtext1', 'assets/text/toothbrush/laughtext1.json');
-    main.load.json('toothbrush_laughtext2', 'assets/text/toothbrush/laughtext2.json');
-    main.load.json('toothbrush_laughtext3', 'assets/text/toothbrush/laughtext3.json');
-    main.load.json('toothbrush_laughtext4', 'assets/text/toothbrush/laughtext4.json');
-    main.load.json('toothbrush_reactiontext1', 'assets/text/toothbrush/reactiontext1.json');
-    main.load.json('toothbrush_reactiontext2', 'assets/text/toothbrush/reactiontext2.json');
-    main.load.json('toothbrush_reactiontext3', 'assets/text/toothbrush/reactiontext3.json');
-    main.load.json('toothbrush_reactiontext4', 'assets/text/toothbrush/reactiontext4.json');
+    main.load.json('massagetext1', 'assets/text/massage/hands/massagetext1.json');
+
+    main.load.json('reactiontext1c', 'assets/text/massage/hands/reactiontext1c.json');
+    main.load.json('reactiontext1cd', 'assets/text/massage/hands/reactiontext1c-desperate.json');
+    main.load.json('reactiontext1ca', 'assets/text/massage/hands/reactiontext1c-annoyed.json');
+    main.load.json('reactiontext1ct', 'assets/text/massage/tickle-reaction/reactiontext1c-tickled.json');
 }
 
 function loadTools() {
     main.load.image('brush', 'assets/tools/brush.png');
-    main.load.image('feather', 'assets/tools/feather.png');
-    main.load.image('feather2', 'assets/tools/feather2.png');
+    main.load.spritesheet('feather', 'assets/tools/feather.png', {frameWidth: 100, frameHeight: 200});
     main.load.spritesheet('toothbrush', 'assets/tools/toothbrush.png', {frameWidth: 85, frameHeight: 225});
+    main.load.spritesheet('wand', 'assets/tools/wand.png', {frameWidth: 95, frameHeight: 215});
+    main.load.spritesheet('tongue', 'assets/tools/tongue.png', {frameWidth: 55, frameHeight: 55});
 }

@@ -77,15 +77,9 @@ function tickleUpdate() {
       if (broken && desperation > 1300) {
         speechText.setText(currBreathe);
         if (desperation >= 1300 && desperation <= 1302) {
-          speechText.setText(getRandomText(reactiontext3));
+          setTickleReactionText();
           setReactionTimer();
-          //Load next speech text to be displayed when massaged/tickled
-          if (mode == 'massage') {
-            currLaugh = getRandomLaugh(massagetext);
-          }
-          else {
-            currLaugh = getRandomLaugh(laughtext4);
-          }
+          updateLaugh();
         }
         if (!breatheAnimPlaying) {
           if ( tool === 'toothbrush') {
@@ -103,15 +97,9 @@ function tickleUpdate() {
       else if (aroused && desperation > 1300) {
         speechText.setText(currBreathe);
         if (desperation >= 1300 && desperation <= 1302) {
-          speechText.setText(getRandomText(massagereactiontext3));
+          setTickleReactionText();
           setReactionTimer();
-          //Load next speech text to be displayed when massaged/tickled
-          if (mode == 'massage') {
-            currLaugh = getRandomLaugh(massagetext);
-          }
-          else {
-            currLaugh = getRandomLaugh(laughtext4);
-          }
+          updateLaugh();
         }
         if (!breatheAnimPlaying) {
           if ( tool === 'hands') {
@@ -136,13 +124,7 @@ function tickleUpdate() {
       else if (desperation > 3000) {
         speechText.setText(currBreathe);
         if (desperation >= 3000 && desperation <= 3002) {
-          if (mode == 'massage') {
-            currLaugh = getRandomLaugh(massagetext);
-          }
-          else {
-            currLaugh = getRandomLaugh(laughtext3);
-          }
-          //Set breathing speech line
+          updateLaugh();
           currBreathe = getRandomText(tiredtext);
           reactionTimerSet = false;
         }
@@ -165,31 +147,9 @@ function tickleUpdate() {
       else if (desperation > 1300) {
         speechText.setText(currBreathe);
         if (desperation >= 1300 && desperation <= 1302) {
-          if (broken) {
-            speechText.setText(getRandomText(reactiontext4));
-          }
-          else if (maxDesperation > 3200) {
-            speechText.setText(getRandomText(reactiontext3));
-          }
-          else if (maxDesperation > 1500) {
-            speechText.setText(getRandomText(reactiontext2));
-          }
-          else {
-            if (maxPleasure > 750) {
-              speechText.setText(getRandomText(calmreactiontext1));
-            }
-            else {
-              speechText.setText(getRandomText(reactiontext1));
-            }
-          }
+          setTickleReactionText();
           setReactionTimer();
-          //Load next speech text to be displayed when massaged/tickled
-          if (mode == 'massage') {
-            currLaugh = getRandomLaugh(massagetext);
-          }
-          else {
-            currLaugh = getRandomLaugh(laughtext1);
-          }
+          updateLaugh();
         }
         if ( !breatheAnimPlaying ) {
           removeFaceAnims();
@@ -211,45 +171,40 @@ function tickleUpdate() {
           breatheAnimPlaying = false;
           idleUpperSet = false;
         }
-
+        // Set reaction text
+        if (!reactionTimerSet) {
+          setTickleReactionText();
+          setReactionTimer();
+        }
         if (broken) {
           if (!idleAnimPlaying && !idleUpperSet) {
             playReactionChainedBoth('reaction4_begin_transition', 'reaction4_end_transition', 'reaction4_eyes', 'reaction4_mouth');
             idleUpperSet = true;
             wasTired = false;
           }
-          if (!reactionTimerSet) {
-            speechText.setText(getRandomText(reactiontext4));
-            setReactionTimer();
-          }
         }
         else if (aroused) {
           if (!idleAnimPlaying && !idleUpperSet) {
-            let talkingAnim = 'talking5-' + Phaser.Math.Between(1,3) + '_mouth';
             if (wasTired) {
-              playReactionChainedStart('reaction1a_transition', 'talking5-3_eyes', talkingAnim)
+              playReactionChainedStart('reaction1a_transition', 'talking3c-3_eyes', 'talking3c-1_mouth')
             }
             else if (tool === 'hands') {
-              playReversedReactionChainedStart('laughing1a_transition', 'talking5-3_eyes', talkingAnim);
+              playReversedReactionChainedStart('laughing1a_transition', 'talking3c-3_eyes', 'talking3c-2_mouth');
             }
             else if (tool === 'brush') {
-              playReversedReactionChainedStart('laughing1ba_transition', 'talking5-3_eyes', talkingAnim);
+              playReversedReactionChainedStart('laughing1ba_transition', 'talking3c-3_eyes', 'talking3c-3_mouth');
             }
             else if (tool === 'feather') {
-              playReversedReactionChainedStart('laughing1fa_transition', 'talking5-3_eyes', talkingAnim);
+              playReversedReactionChainedStart('laughing1fa_transition', 'talking3c-3_eyes', 'talking3c-2_mouth');
             }
             else if (tool === 'toothbrush') {
-              playReversedReactionChainedStart('laughing1fa_transition', 'talking5-3_eyes', talkingAnim);
+              playReversedReactionChainedStart('laughing1fa_transition', 'talking3c-3_eyes', 'talking3c-1_mouth');
             }
             else {
-              playReactionExpression('talking5-3_eyes', talkingAnim);
+              playReactionExpression('talking3c-3_eyes', 'talking3c-1_mouth');
             }
             idleUpperSet = true;
             wasTired = false;
-          }
-          if (!reactionTimerSet) {
-            speechText.setText(getRandomText(massagereactiontext3));
-            setReactionTimer();
           }
         }
         //Idle condition 1 when maxDesperation < 1500
@@ -287,17 +242,6 @@ function tickleUpdate() {
             idleUpperSet = true;
             wasTired = false;
           }
-          //Timer to play reaction speech directly after being tickled/massaged
-          if (!reactionTimerSet) {
-            if (maxPleasure > 750) {
-              speechText.setText(getRandomText(calmreactiontext1));
-            }
-            else {
-              speechText.setText(getRandomText(reactiontext1));
-            }
-            //Reset speech after 3 seconds
-            setReactionTimer();
-          }
         }
         //Idle condition 2 when maxDesperation > 1500
         else if (maxDesperation < 3200)  {
@@ -318,11 +262,6 @@ function tickleUpdate() {
             }
             wasTired = false;
             idleUpperSet = true;
-          }
-          //Timer to play reaction speech directly after being tickled/massaged
-          if (!reactionTimerSet) {
-            speechText.setText(getRandomText(reactiontext2));
-            setReactionTimer();
           }
         }
         //Idle condition 3 when maxDesperation > 3200
@@ -345,10 +284,6 @@ function tickleUpdate() {
             wasTired = false;
             idleUpperSet = true;
           }
-          if (!reactionTimerSet) {
-            speechText.setText(getRandomText(reactiontext3));
-            setReactionTimer();
-          }
         }
         //Start playing idle speech if no reaction speech being played
         if (!(reactionTimer.getProgress() < 1)) {
@@ -366,9 +301,10 @@ function tickleUpdate() {
         rotateObject(leftFoot, leftCenter, .0003, idleCollided, leftFootIdleDirection, 5, 100);
         rotateObject(rightFoot, rightCenter, .0003, idleCollided, rightFootIdleDirection, 5, 100);
       }
-      reactionTimerSet = true;
+
       laughTimer.remove();
       laughTimerSet = false;
+      reactionTimerSet = true;
     }
     //Update max desperation
     if (desperation > maxDesperation) {
@@ -379,11 +315,11 @@ function tickleUpdate() {
 //Function to update game when in 'massage' mode
 function massageUpdate() {
   //If pointer on foot and is moving, play massage reaction animation and set appropriate speech text
-  if (leftTickled && ( Math.abs(dx) > 1 || Math.abs(dy) > 1 )) {
+  if (leftTickled && (( Math.abs(dx) > 1 || Math.abs(dy) > 1 ) || tool === 'wand')) {
     const feetAnims = getMassageFeetAnims('rubLeft', 'rubLeftScrunch');    
     massageFoot(leftFoot, leftCenter, rightFoot, rightCenter, rightFootIdleDirection, feetAnims[0], feetAnims[1]);
   }
-  else if (rightTickled && ( Math.abs(dx) > 1 || Math.abs(dy) > 1 )) {
+  else if (rightTickled && (( Math.abs(dx) > 1 || Math.abs(dy) > 1 ) || tool === 'wand')) {
     const feetAnims = getMassageFeetAnims('rubRight', 'rubRightScrunch');    
     massageFoot(rightFoot, rightCenter, leftFoot, leftCenter, leftFootIdleDirection, feetAnims[0], feetAnims[1]);
   }
@@ -418,26 +354,22 @@ function massageUpdate() {
     if (pleasure > 0) {
       pleasure -= 2;
     }
+    if (!reactionTimerSet) {
+      setMassageReactionText();
+      setReactionTimer();
+    }
     if (broken) {
       if (!idleUpperSet && !idleAnimPlaying) {
         playReactionChainedBoth('reaction4c_begin_transition', 'reaction4c_end_transition', 'reaction4c_eyes', 'reaction4c_mouth');
         idleUpperSet = true;
         idleAnimPlaying = true;
       }
-      if (!reactionTimerSet) {
-        speechText.setText('... ...');
-        setReactionTimer();
-      }
     }
     else if (aroused) {
       if (!idleUpperSet && !idleAnimPlaying) {
-        playReactionExpression('talking5-3_eyes', 'talking5-2_mouth');
+        playReactionExpression('talking3c-3_eyes', 'talking3c-2_mouth');
         idleUpperSet = true;
         idleAnimPlaying = true;
-      }
-      if (!reactionTimerSet) {
-        speechText.setText(getRandomText(massagereactiontext));
-        setReactionTimer();
       }
     }
     //Idle reaction 1 when maxDesperation < 1500
@@ -456,16 +388,6 @@ function massageUpdate() {
         idleUpperSet = true;
         idleAnimPlaying = true;
       }
-      //Play reaction text immediately after being massaged
-      if (!reactionTimerSet) {
-        if (maxPleasure > 750) {
-          speechText.setText(getRandomText(massagereactiontext));
-        }
-        else {
-          speechText.setText(getRandomText(massagereactiontext3));
-        }
-        setReactionTimer();
-      }
     }
     //Idle reaction 2 when maxDesperation > 1500
     else if (maxDesperation < 3200)  {
@@ -474,11 +396,6 @@ function massageUpdate() {
         idleUpperSet = true;
         idleAnimPlaying = true;
       }
-      //Play reaction text immediately after being massaged
-      if (!reactionTimerSet) {
-        speechText.setText(getRandomText(massagereactiontext2));
-        setReactionTimer();
-      }
     }
     //Idle reaction 3 when maxDesperation > 3200
     else {
@@ -486,11 +403,6 @@ function massageUpdate() {
         playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
         idleUpperSet = true;
         idleAnimPlaying = true;
-      }
-      //Play reaction text immediately after being massaged
-      if (!reactionTimerSet) {
-        speechText.setText(getRandomText(massagereactiontext2));
-        setReactionTimer();
       }
     }
     //If no reaction text being played, start displaying idle speech
@@ -572,6 +484,55 @@ function getMassageFeetAnims(rubAnim, scrunchAnim) {
   }
 
   return [rubAnim, scrunchAnim];
+}
+
+function setTickleReactionText() {
+  if (broken) {
+    speechText.setText(getRandomText(reactiontext4));
+  }
+  else if (aroused) {
+    speechText.setText('reaction5')
+  }
+  else if (maxDesperation > 3200) {
+    speechText.setText(getRandomText(reactiontext3));
+  }
+  else if (maxDesperation > 1500) {
+    speechText.setText(getRandomText(reactiontext2));
+  }
+  else {
+    if (maxPleasure > 1500) {
+      speechText.setText('reactiontext2ct');
+    }
+    else if (maxPleasure > 750) {
+      speechText.setText(getRandomText(reactiontext1ct));
+    }
+    else {
+      speechText.setText(getRandomText(reactiontext1));
+    }
+  }
+}
+
+function setMassageReactionText() {
+  if (broken) {
+    speechText.setText('... ...');
+  }
+  else if (aroused) {
+    speechText.setText('reactiontext3c');
+  }
+  else if (maxPleasure > 1500) {
+    speechText.setText('reactiontext2c');
+  }
+  else if (maxPleasure > 750) {
+    speechText.setText(getRandomText(reactiontext1c));
+  }
+  else {
+    if (maxDesperation > 1500) {
+      speechText.setText(getRandomText(reactiontext1cd));
+    }
+    else {
+      speechText.setText(getRandomText(reactiontext1ca));
+    }
+  }
 }
 
 

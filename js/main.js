@@ -88,7 +88,7 @@ function create ()
       delay: 500,
       callback: function() {
         givenBreak = true;
-        updateText();
+        updateLaugh();
       },
       callbackScope: scene
     });
@@ -125,7 +125,7 @@ function create ()
       delay: 500,
       callback: function() {
         givenBreak = true;
-        updateText();
+        updateLaugh();
       },
       callbackScope: scene
     });

@@ -170,18 +170,18 @@ function createTimers() {
           playTalkingExpression(4, Phaser.Math.Between(1,3));
       }
       else if (aroused) {
-        currQuote = getRandomText(idletext5);
+        currQuote = getRandomText(idletext3c);
         if ( !breatheAnimPlaying )
-          playTalkingExpression(5, Phaser.Math.Between(1,3));
+          playTalkingExpression('3c', Phaser.Math.Between(1,3));
+      }
+      else if (maxPleasure > 1500) {
+        currQuote = getRandomText(idletext2c);
+        if ( !breatheAnimPlaying )
+          playTalkingExpression('2c', Phaser.Math.Between(1,3));
       }
       else if (maxDesperation < 1500) {
-        if (maxPleasure > 1500) {
-          currQuote = getRandomText(massageidletext);
-          if ( !breatheAnimPlaying )
-            playTalkingExpression('2c', Phaser.Math.Between(1,3));
-        }
-        else if (maxPleasure > 750) {
-          currQuote = getRandomText(massageidletext);
+        if (maxPleasure > 750) {
+          currQuote = getRandomText(idletext1c);
           if ( !breatheAnimPlaying )
             playTalkingExpression('1c', Phaser.Math.Between(1,3));
         }
@@ -213,23 +213,7 @@ function createTimers() {
   laughTimerParameters = {
     delay: 3000,
     callback: function() {
-      if (mode == 'massage') {
-        currLaugh = getRandomLaugh(massagetext);
-      }
-      else {
-        if (broken) {
-          currLaugh = getRandomLaugh(laughtext4);
-        }
-        else if (desperation < 1300) {
-          currLaugh = getRandomLaugh(laughtext1);
-        }
-        else if (desperation < 3000) {
-          currLaugh = getRandomLaugh(laughtext2);
-        }
-        else {
-          currLaugh = getRandomLaugh(laughtext3);
-        }
-      }
+      updateLaugh(); 
     },
     callbackScope: main,
     loop: true
