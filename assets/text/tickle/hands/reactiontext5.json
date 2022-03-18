@@ -1,0 +1,14 @@
+{
+	"defaultSpeech": [
+		"reactiontext 5 (hands)"
+	],
+	
+	"toetiedSpeech": [
+		"reactiontext 5 (hands)"
+	],
+	
+	"oiledSpeech": [
+		"reactiontext 5 (hands)"
+	]
+
+}

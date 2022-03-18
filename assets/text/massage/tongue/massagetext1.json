@@ -1,0 +1,9 @@
+{
+	"defaultSpeech": [
+		"massagetext1 (tongue)"
+	],
+	
+	"surprisedSpeech": [
+		"massagetext2 (tongue)"
+	]
+}

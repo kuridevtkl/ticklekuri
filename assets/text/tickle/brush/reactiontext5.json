@@ -1,0 +1,14 @@
+{
+	"defaultSpeech": [
+		"reactiontext 5 (brush)"
+	],
+	
+	"toetiedSpeech": [
+		"reactiontext 5 (brush)"
+	],
+	
+	"oiledSpeech": [
+		"reactiontext 5 (brush)"
+	]
+
+}

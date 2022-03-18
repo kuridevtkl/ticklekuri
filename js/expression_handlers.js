@@ -259,6 +259,19 @@ function playReactionChainedBoth(eyesTransition1, eyesTransition2, eyesImage, mo
   })
 }
 
+function playTeaseAnim(eyesTransition, eyesImage, mouthImage, reverse = false) {
+  if (reverse) {
+    eyes.anims.playReverse(eyesTransition).on('animationcomplete', () => {
+      setStaticExpression(eyesImage, mouthImage);
+    });
+  }
+  else {
+    eyes.anims.play(eyesTransition).on('animationcomplete', () => {
+      setStaticExpression(eyesImage, mouthImage);
+    });
+  }
+}
+
 function removeFaceAnims() {
   upper.anims.remove();
   hairFront.anims.remove();

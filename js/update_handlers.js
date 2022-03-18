@@ -363,6 +363,8 @@ function massageUpdate() {
       removeFaceAnims();
       laughAnimPlaying = false;
     }
+    speechText.setFontSize(21);
+    speechText.setColor('#960018');
     wasTeased = false;
     teaseTimer.remove();
     //Decrease desperation over time
@@ -380,47 +382,58 @@ function massageUpdate() {
       if (!idleUpperSet && !idleAnimPlaying) {
         playReactionChainedBoth('reaction4c_begin_transition', 'reaction4c_end_transition', 'reaction4c_eyes', 'reaction4c_mouth');
         idleUpperSet = true;
-        idleAnimPlaying = true;
       }
     }
     else if (aroused) {
       if (!idleUpperSet && !idleAnimPlaying) {
         playReactionExpression('talking3c-3_eyes', 'talking3c-2_mouth');
         idleUpperSet = true;
-        idleAnimPlaying = true;
+      }
+    }
+    else if (maxPleasure > 1500) {
+      if (!idleUpperSet && !idleAnimPlaying) {
+        playReactionChainedStart('reaction2c_begin_transition', 'reaction2c_eyes', 'talking2c-1_mouth');
+        idleUpperSet = true;
       }
     }
     //Idle reaction 1 when maxDesperation < 1500
-    else if( maxDesperation < 1500 ) {
+    else {
       if (!idleUpperSet && !idleAnimPlaying) {
-        if (maxPleasure > 1500) {
-          playReactionExpression('reaction2c_eyes', 'talking2c-3_mouth');
+        if (maxPleasure > 750) {
+          if (tool === 'wand') {
+            playReversedReactionChainedStart('massage1w_transition', 'reaction1c_eyes', 'reaction1c_mouth');
+          }
+          else if (tool === 'tongue') {
+            playReversedReactionChainedStart('massage1t_transition', 'reaction1c_eyes', 'reaction1c_mouth');
+          }
+          else {
+            playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
+          }
         }
-        else if (maxPleasure > 750) {
-          playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
+        else if (maxDesperation >= 1500) {
+          if (tool === 'wand') {
+            playReversedReactionChainedStart('massage1w_transition', 'reaction1c_eyes', 'reaction1c_mouth');
+          }
+          else if (tool === 'tongue') {
+            playReversedReactionChainedStart('massage1t_transition', 'reaction1c_eyes', 'reaction1c_mouth');
+          }
+          else {
+            playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
+          }
         }
         else {
-          playReactionChainedEnd('reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
+          if (tool === 'wand') {
+            playReactionChainedBoth('massage1w_tease_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
+          }
+          else if (tool === 'tongue') {
+            playReactionChainedBoth('massage1t_tease_transition', 'reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
+          }
+          else {
+            playReactionChainedEnd('reaction1_end_transition', 'reaction1_eyes', 'reaction1_mouth');
+          }
           annoyed.visible = true;
         }
         idleUpperSet = true;
-        idleAnimPlaying = true;
-      }
-    }
-    //Idle reaction 2 when maxDesperation > 1500
-    else if (maxDesperation < 3200)  {
-      if (!idleUpperSet && !idleAnimPlaying) {
-        playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
-        idleUpperSet = true;
-        idleAnimPlaying = true;
-      }
-    }
-    //Idle reaction 3 when maxDesperation > 3200
-    else {
-      if (!idleUpperSet && !idleAnimPlaying) {
-        playReactionChainedStart('reaction1c_begin_transition', 'reaction1c_eyes', 'reaction1c_mouth');
-        idleUpperSet = true;
-        idleAnimPlaying = true;
       }
     }
     //If no reaction text being played, start displaying idle speech
@@ -509,17 +522,17 @@ function setTickleReactionText() {
     speechText.setText(getRandomText(reactiontext4));
   }
   else if (aroused) {
-    speechText.setText('reaction5')
+    speechText.setText(getRandomText(reactiontext5));
   }
-  else if (maxDesperation > 3200) {
+  else if (maxDesperation >= 3200) {
     speechText.setText(getRandomText(reactiontext3));
   }
-  else if (maxDesperation > 1500) {
+  else if (maxDesperation >= 1500) {
     speechText.setText(getRandomText(reactiontext2));
   }
   else {
-    if (maxPleasure > 1500) {
-      speechText.setText('reactiontext2ct');
+    if (maxPleasure >= 1500) {
+      speechText.setText(getRandomText(reactiontext2ct));
     }
     else if (maxPleasure > 750) {
       speechText.setText(getRandomText(reactiontext1ct));
@@ -535,16 +548,16 @@ function setMassageReactionText() {
     speechText.setText('... ...');
   }
   else if (aroused) {
-    speechText.setText('reactiontext3c');
+    speechText.setText(getRandomText(reactiontext3c));
   }
   else if (maxPleasure > 1500) {
-    speechText.setText('reactiontext2c');
+    speechText.setText(getRandomText(reactiontext2c));
   }
   else if (maxPleasure > 750) {
     speechText.setText(getRandomText(reactiontext1c));
   }
   else {
-    if (maxDesperation > 1500) {
+    if (maxDesperation >= 1500) {
       speechText.setText(getRandomText(reactiontext1cd));
     }
     else {

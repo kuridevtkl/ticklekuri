@@ -126,7 +126,7 @@ function updateLaugh() {
       currLaugh = getRandomLaugh(laughtext4);
     }
     else if (aroused) {
-      currLaugh = 'laughtext5';
+      currLaugh = getRandomLaugh(laughtext5);
     }
     else if (desperation < 1500) {
       currLaugh = getRandomLaugh(laughtext1);
@@ -140,10 +140,10 @@ function updateLaugh() {
   }
   else {
     if (aroused) {
-      currLaugh = 'massagetext3';
+      currLaugh = getRandomLaugh(massagetext3);
     }
     else if (maxPleasure > 1500) {
-      currLaugh = 'massagetext2';
+      currLaugh = getRandomLaugh(massagetext2);
     } 
     else {
       currLaugh = getRandomLaugh(massagetext1);

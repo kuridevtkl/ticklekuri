@@ -19,11 +19,22 @@ function setCurrentTool() {
     reactiontext2 = scene.cache.json.get('reactiontext2');
     reactiontext3 = scene.cache.json.get('reactiontext3');
     reactiontext4 = scene.cache.json.get('reactiontext4');
+    reactiontext5 = scene.cache.json.get('reactiontext5');
     laughtext1 = scene.cache.json.get('laughtext1');
     laughtext2 = scene.cache.json.get('laughtext2');
     laughtext3 = scene.cache.json.get('laughtext3');
     laughtext4 = scene.cache.json.get('laughtext4');
-    updateLaugh()
+    laughtext5 = scene.cache.json.get('laughtext5');
+
+    reactiontext1c = scene.cache.json.get('reactiontext1c');
+    reactiontext2c = scene.cache.json.get('reactiontext2c');
+    reactiontext3c = scene.cache.json.get('reactiontext3c');
+    reactiontext1ca = scene.cache.json.get('reactiontext1ca');
+    reactiontext1cd = scene.cache.json.get('reactiontext1cd');
+    massagetext1 = scene.cache.json.get('massagetext1');
+    massagetext2 = scene.cache.json.get('massagetext2');
+    massagetext3 = scene.cache.json.get('massagetext3');
+    updateLaugh();
   }
 
   else if (tool === 'brush') {
@@ -31,11 +42,13 @@ function setCurrentTool() {
     reactiontext2 = scene.cache.json.get('brush_reactiontext2');
     reactiontext3 = scene.cache.json.get('brush_reactiontext3');
     reactiontext4 = scene.cache.json.get('brush_reactiontext4');
+    reactiontext5 = scene.cache.json.get('brush_reactiontext5');
     laughtext1 = scene.cache.json.get('brush_laughtext1');
     laughtext2 = scene.cache.json.get('brush_laughtext2');
     laughtext3 = scene.cache.json.get('brush_laughtext3');
     laughtext4 = scene.cache.json.get('brush_laughtext4');
-    updateLaugh()
+    laughtext5 = scene.cache.json.get('brush_laughtext5');
+    updateLaugh();
   }
 
   else if (tool === 'feather') {
@@ -43,11 +56,13 @@ function setCurrentTool() {
     reactiontext2 = scene.cache.json.get('feather_reactiontext2');
     reactiontext3 = scene.cache.json.get('feather_reactiontext3');
     reactiontext4 = scene.cache.json.get('feather_reactiontext4');
+    reactiontext5 = scene.cache.json.get('feather_reactiontext5');
     laughtext1 = scene.cache.json.get('feather_laughtext1');
     laughtext2 = scene.cache.json.get('feather_laughtext2');
     laughtext3 = scene.cache.json.get('feather_laughtext3');
     laughtext4 = scene.cache.json.get('feather_laughtext4');
-    updateLaugh()
+    laughtext5 = scene.cache.json.get('feather_laughtext5');
+    updateLaugh();
   }
 
   else if (tool === 'toothbrush') {
@@ -55,11 +70,37 @@ function setCurrentTool() {
     reactiontext2 = scene.cache.json.get('toothbrush_reactiontext2');
     reactiontext3 = scene.cache.json.get('toothbrush_reactiontext3');
     reactiontext4 = scene.cache.json.get('toothbrush_reactiontext4');
+    reactiontext5 = scene.cache.json.get('toothbrush_reactiontext5');
     laughtext1 = scene.cache.json.get('toothbrush_laughtext1');
     laughtext2 = scene.cache.json.get('toothbrush_laughtext2');
     laughtext3 = scene.cache.json.get('toothbrush_laughtext3');
     laughtext4 = scene.cache.json.get('toothbrush_laughtext4');
-    updateLaugh()
+    laughtext5 = scene.cache.json.get('toothbrush_laughtext5');
+    updateLaugh();
+  }
+  
+  else if (tool === 'tongue') {
+    reactiontext1c = scene.cache.json.get('tongue_reactiontext1c');
+    reactiontext2c = scene.cache.json.get('tongue_reactiontext2c');
+    reactiontext3c = scene.cache.json.get('tongue_reactiontext3c');
+    reactiontext1ca = scene.cache.json.get('tongue_reactiontext1ca');
+    reactiontext1cd = scene.cache.json.get('tongue_reactiontext1cd');
+    massagetext1 = scene.cache.json.get('tongue_massagetext1');
+    massagetext2 = scene.cache.json.get('tongue_massagetext2');
+    massagetext3 = scene.cache.json.get('tongue_massagetext3');
+    updateLaugh();
+  }
+
+  else if (tool === 'wand') {
+    reactiontext1c = scene.cache.json.get('wand_reactiontext1c');
+    reactiontext2c = scene.cache.json.get('wand_reactiontext2c');
+    reactiontext3c = scene.cache.json.get('wand_reactiontext3c');
+    reactiontext1ca = scene.cache.json.get('wand_reactiontext1ca');
+    reactiontext1cd = scene.cache.json.get('wand_reactiontext1cd');
+    massagetext1 = scene.cache.json.get('wand_massagetext1');
+    massagetext2 = scene.cache.json.get('wand_massagetext2');
+    massagetext3 = scene.cache.json.get('wand_massagetext3');
+    updateLaugh();
   }
 }
 
@@ -175,7 +216,7 @@ function toggleTongue() {
     tool = 'tongue';
     $('.toolButton').css('background-color', '#960018')
     $('#tongueButton').css('background-color', '#5A000E');
-    //setCurrentTool();
+    setCurrentTool();
     toggleButtonUse('#modeButton', false);
     if (selectedTool != 'tongue' && selectedTool != 'hands') {
       selectedTool.destroy();
@@ -187,7 +228,7 @@ function toggleTongue() {
     tool = 'hands';
     $('#tongueButton').css('background-color', '#960018');
     toggleButtonUse('#modeButton', true);
-    //setCurrentTool();
+    setCurrentTool();
     if (selectedTool != 'hands') {
       selectedTool.destroy();
     }
@@ -201,7 +242,7 @@ function toggleWand() {
     tool = 'wand';
     $('.toolButton').css('background-color', '#960018')
     $('#wandButton').css('background-color', '#5A000E');
-    //setCurrentTool();
+    setCurrentTool();
     toggleButtonUse('#modeButton', false);
     if (selectedTool != 'wand' && selectedTool != 'hands') {
       selectedTool.destroy();
@@ -214,7 +255,7 @@ function toggleWand() {
     tool = 'hands';
     $('#wandButton').css('background-color', '#960018');
     toggleButtonUse('#modeButton', true);
-    //setCurrentTool();
+    setCurrentTool();
     if (selectedTool != 'hands') {
       selectedTool.destroy();
     }
