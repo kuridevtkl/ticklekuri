@@ -165,8 +165,8 @@ function loadMassage() {
     main.load.spritesheet('massage3t_mouth', 'assets/kuri/massage/massage3t_mouth.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('massage3w_mouth', 'assets/kuri/massage/massage3w_mouth.png', {frameWidth: 200, frameHeight: 200});
 
-    main.load.spritesheet('massage1_gagged', 'assets/kuri/massage/massage1_gagged.png', {frameWidth: 200, frameHeight: 200});
-
+    main.load.spritesheet('massage1t_broken_eyes', 'assets/kuri/massage/massage1t_broken_eyes.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage1w_broken_eyes', 'assets/kuri/massage/massage1w_broken_eyes.png', {frameWidth: 200, frameHeight: 200});
 }
 
 function loadTeasing() {
@@ -319,6 +319,14 @@ function loadTransitions() {
     main.load.spritesheet('massage2_transition', 'assets/kuri/massage-transition/massage2_transition.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('massage2t_transition', 'assets/kuri/massage-transition/massage2t_transition.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('massage2w_transition', 'assets/kuri/massage-transition/massage2w_transition.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage3_transition', 'assets/kuri/massage-transition/massage3_transition.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage3t_transition', 'assets/kuri/massage-transition/massage3t_transition.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage3w_transition', 'assets/kuri/massage-transition/massage3w_transition.png', {frameWidth: 200, frameHeight: 200});
+
+    main.load.spritesheet('massage1t_broken_transition', 'assets/kuri/massage-transition/massage1t_broken_transition.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage1w_broken_transition', 'assets/kuri/massage-transition/massage1w_broken_transition.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage2_between_transition', 'assets/kuri/massage-transition/massage2_between_transition.png', {frameWidth: 200, frameHeight: 200});
+
 }
 
 function loadText() {

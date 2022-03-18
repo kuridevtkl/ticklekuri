@@ -365,6 +365,8 @@ function massageUpdate() {
     }
     speechText.setFontSize(21);
     speechText.setColor('#960018');
+    massageState1 = false;
+    massageState2 = false;
     wasTeased = false;
     teaseTimer.remove();
     //Decrease desperation over time

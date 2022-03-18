@@ -45,6 +45,8 @@ let textSet = false;
 let tickleState1 = false;
 let tickleState2 = false;
 let tickleState3 = false;
+let massageState1 = false;
+let massageState2 = false;
 let broken = false;
 let aroused = false;
 

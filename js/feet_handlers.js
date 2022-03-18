@@ -498,11 +498,27 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   //Set and display speech for foot rub
   if (broken) {
     if (!laughAnimPlaying) {
-      if (wasTeased || (!wasMassaged && idleAnimPlaying)) {
-        playFullExpression('massage1_eyes', 'massage1_mouth', 10);
+      if (wasTeased || idleAnimPlaying) {
+        if (tool === 'wand') {
+          playChainedExpression('massage1w_broken_tease_transition', 'massage1w_broken_eyes', 'massage1w_mouth', 14);
+        }
+        else if (tool === 'tongue') {
+          playChainedExpression('massage1t_broken_tease_transition', 'massage1t_broken_eyes', 'massage1t_mouth', 12);
+        }
+        else {
+          playFullExpression('massage1_eyes', 'massage1_mouth', 10);
+        }
       }
       else {
-        playChainedExpression('broken_massage_transition', 'massage1_eyes', 'massage1_mouth', 10);
+        if (tool === 'wand') {
+          playChainedExpression('massage1w_broken_transition', 'massage1w_broken_eyes', 'massage1w_mouth', 14);
+        }
+        else if (tool === 'tongue') {
+          playChainedExpression('massage1t_broken_transition', 'massage1t_broken_eyes', 'massage1t_mouth', 12);
+        }
+        else if (tool === 'hands') {
+          playChainedExpression('broken_massage_transition', 'massage1_eyes', 'massage1_mouth', 10);
+        }
       }
       laughAnimPlaying = true;
     }
@@ -512,18 +528,37 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
     speechText.setColor('#f725e1');
     if (!laughAnimPlaying) {
       if (tool === 'wand') {
-        playFullExpression('massage3w_eyes', 'massage3w_mouth', 18);
+        if (wasTeased || massageState2) {
+          playChainedExpression('massage3w_tease_transition', 'massage3w_eyes', 'massage3w_mouth', 18);
+        }
+        else {
+          playChainedExpression('massage3w_transition', 'massage3w_eyes', 'massage3w_mouth', 18);
+        }
       }
       else if (tool === 'tongue') {
-        playFullExpression('massage3t_eyes', 'massage3t_mouth', 16);
+        if (wasTeased || massageState2) {
+          playChainedExpression('massage3t_tease_transition', 'massage3t_eyes', 'massage3t_mouth', 16);
+        }
+        else {
+          playChainedExpression('massage3t_transition', 'massage3t_eyes', 'massage3t_mouth', 16);
+        }
       }
       else {
-        playFullExpression('massage3_eyes', 'massage3_mouth', 14);
+        if (wasTeased) {
+          playChainedExpression('massage3_tease_transition', 'massage3_eyes', 'massage3_mouth', 14);
+        }
+        else if (massageState2) {
+          playChainedExpression('massage2_between_transition', 'massage3_eyes', 'massage3_mouth', 14);
+        }
+        else {
+          playChainedExpression('massage3_transition', 'massage3_eyes', 'massage3_mouth', 14);
+        }
       }
       laughAnimPlaying = true;
     }
   } 
   else if (maxPleasure > 1500) {
+    massageState2 = true;
     if (!laughAnimPlaying) {
       if (tool === 'wand') {
         playChainedExpression('massage2w_transition', 'massage2w_eyes', 'massage2w_mouth', 16);
@@ -532,12 +567,15 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
         if (wasTeased || idleAnimPlaying) {
           playFullExpression('massage2t_eyes', 'massage2t_mouth', 14);
         }
+        else if (massageState1) {
+          playChainedExpression('massage2t_tease_transition', 'massage2t_eyes', 'massage2t_mouth', 14);
+        }
         else {
           playChainedExpression('massage2t_transition', 'massage2t_eyes', 'massage2t_mouth', 14);
         }
       }
       else {
-        if (wasTeased) {
+        if (wasTeased || massageState1) {
           playChainedExpression('massage2_tease_transition', 'massage2_eyes', 'massage2_mouth', 12);
         }
         else if (idleAnimPlaying) {
@@ -551,6 +589,7 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
     }
   }
   else if (maxPleasure > 750) {
+    massageState1 = true;
     if (!laughAnimPlaying) {
       if (wasTeased) {
         if (tool === 'wand') {
@@ -578,9 +617,9 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
     }
   }
   else {
+    massageState1 = true;
     if (!laughAnimPlaying) {
       if (wasTeased || idleAnimPlaying) {
-        console.log(wasTeased);
         if (tool === 'wand') {
           playChainedExpression('massage1w_tease_transition', 'massage1w_eyes', 'massage1w_mouth', 14);
         }
@@ -618,13 +657,13 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   if (
     !broken &&
     !aroused &&
-    (pleasure === 1499 ||
-      pleasure === 1500 ||
-      pleasure === 2999 ||
-      pleasure === 3000)
+    (pleasure === 1501 ||
+      pleasure === 1502 ||
+      pleasure === 2998 ||
+      pleasure === 2999)
   ) {
     laughAnimPlaying = false;
-    desperation += 1;
+    pleasure += 1;
   }
   
   if (pleasure < 3005 && !broken) {
@@ -651,8 +690,21 @@ function scrunchFootMassage(leftAnim, rightAnim) {
       removeFaceAnims();
       laughAnimPlaying = false;
       if (!teaseAnimPlaying) {
-        if (aroused) {
-          setStaticExpression('tease3c_eyes', 'tease3c_mouth');
+        if (broken) {
+          if (tool === 'tongue'){
+            playTeaseAnim('massage1t_broken_tease_transition', 'tease1c_eyes', 'tease1c_mouth');
+          }
+          else {
+            setStaticExpression('tease1c_eyes', 'tease1c_mouth');
+          }
+        }
+        else if (aroused) {
+          if (tool === 'tongue') {
+            playTeaseAnim('massage3t_tease_transition', 'tease3c_eyes', 'tease3c_mouth', true);
+          }
+          else {
+            playTeaseAnim('massage3_tease_transition', 'tease3c_eyes', 'tease3c_mouth');
+          }
         }
         else if (maxPleasure > 1500) {
           if (tool === 'tongue') {
@@ -686,6 +738,8 @@ function scrunchFootMassage(leftAnim, rightAnim) {
     },
     callbackScope: this
   });
+  massageState1 = false;
+  massageState2 = false;
   teaseTimerSet = true;
   reactionTimerSet = false;
 }

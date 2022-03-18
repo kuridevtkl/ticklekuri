@@ -1580,6 +1580,20 @@ function createMassageAnims() {
   });
 
   main.anims.create({
+    key: 'massage1w_broken_eyes',
+    frames: main.anims.generateFrameNumbers('massage1w_broken_eyes', { frames: centerLoopFrames }),
+    frameRate: 14,
+    repeat: -1,
+  });
+
+  main.anims.create({
+    key: 'massage1t_broken_eyes',
+    frames: main.anims.generateFrameNumbers('massage1t_broken_eyes', { frames: centerLoopFrames }),
+    frameRate: 12,
+    repeat: -1,
+  });
+
+  main.anims.create({
     key: 'massage1w_eyes',
     frames: main.anims.generateFrameNumbers('massage1w_eyes', { frames: centerLoopFrames }),
     frameRate: 14,
@@ -1840,6 +1854,30 @@ function createMassageAnims() {
   });
 
   main.anims.create({
+    key: 'massage1t_broken_transition',
+    frames: main.anims.generateFrameNumbers('massage1t_broken_transition', { start: 0, end: 3 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage1t_broken_tease_transition',
+    frames: main.anims.generateFrameNumbers('massage1t_broken_transition', { start: 3, end: 3 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage1w_broken_transition',
+    frames: main.anims.generateFrameNumbers('massage1w_broken_transition', { start: 0, end: 3 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage1w_broken_tease_transition',
+    frames: main.anims.generateFrameNumbers('massage1w_broken_transition', { start: 3, end: 3 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
     key: 'massage2_transition',
     frames: main.anims.generateFrameNumbers('massage2_transition', { start: 0, end: 4 }),
     frameRate: 40,
@@ -1873,5 +1911,47 @@ function createMassageAnims() {
     key: 'massage2w_tease_transition',
     frames: main.anims.generateFrameNumbers('massage2w_transition', { start: 3, end: 4 }),
     frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage3_transition',
+    frames: main.anims.generateFrameNumbers('massage3_transition', { start: 0, end: 3 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage3_tease_transition',
+    frames: main.anims.generateFrameNumbers('massage3_transition', { start: 3, end: 3 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage3t_transition',
+    frames: main.anims.generateFrameNumbers('massage3t_transition', { start: 0, end: 4 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage3t_tease_transition',
+    frames: main.anims.generateFrameNumbers('massage3t_transition', { start: 3, end: 4 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage3w_transition',
+    frames: main.anims.generateFrameNumbers('massage3w_transition', { start: 0, end: 3 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage3w_tease_transition',
+    frames: main.anims.generateFrameNumbers('massage3w_transition', { start: 3, end: 3 }),
+    frameRate: 40,
+  });
+
+  main.anims.create({
+    key: 'massage2_between_transition',
+    frames: main.anims.generateFrameNumbers('massage2_between_transition', { start: 0, end: 3 }),
+    frameRate: 35,
   });
 }
