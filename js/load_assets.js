@@ -156,6 +156,7 @@ function loadMassage() {
     main.load.spritesheet('massage1_mouth', 'assets/kuri/massage/massage1_mouth.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('massage1t_mouth', 'assets/kuri/massage/massage1t_mouth.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('massage1w_mouth', 'assets/kuri/massage/massage1w_mouth.png', {frameWidth: 200, frameHeight: 200});
+    main.load.spritesheet('massage1_gagged', 'assets/kuri/massage/massage1_gagged.png', {frameWidth: 200, frameHeight: 200});
 
     main.load.spritesheet('massage2_mouth', 'assets/kuri/massage/massage2_mouth.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('massage2t_mouth', 'assets/kuri/massage/massage2t_mouth.png', {frameWidth: 200, frameHeight: 200});
