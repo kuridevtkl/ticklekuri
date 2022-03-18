@@ -1,5 +1,22 @@
 changelog :
 
+v0.8 (3/18/2021)
+Expanded "Tease" mode:
+- 2 new tools: "Tongue" and "Vibrator".
+- New animations sets and speechlines for "Tease" tools.
+- Pleasuring Kuri for enough time will trigger arousal.
+Added new customizable clothing and hairstyle options:
+- Three clothing choices: "Schoolgirl", "Bra", and "Bandaids".
+- Three hairstyle choices: "Twintails", "Bangs" and "Braids".
+Added wearables:
+- 2 new wearables: "Blindfold" and "Ballgag".
+- Toggling these options will enable alternative animations and speechlines.
+Complete sprite overhaul:
+- Kuri has a newer and cuter look...
+- ... and her feet look softer than ever!
+- Redid main body and feet assets.
+
+
 v0.7 (10/14/2021)
 Two new tools added: Toothbrush and baby oil
 - New animation set for using toothbrush
