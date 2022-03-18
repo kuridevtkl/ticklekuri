@@ -354,6 +354,7 @@ function loadText() {
     main.load.json('gaggedtext', 'assets/text/tool-reaction/gaggedtext.json');
     main.load.json('ungaggedtext', 'assets/text/tool-reaction/ungaggedtext.json');
     main.load.json('usetoothbrushtext', 'assets/text/tool-reaction/usetoothbrushtext.json');
+    main.load.json('usewandtext', 'assets/text/tool-reaction/usewandtext.json');
 
     main.load.json('laughtext1', 'assets/text/tickle/hands/laughtext1.json');
     main.load.json('laughtext2', 'assets/text/tickle/hands/laughtext2.json');

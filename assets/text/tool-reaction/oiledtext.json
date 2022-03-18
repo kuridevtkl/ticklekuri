@@ -12,5 +12,24 @@
 		"E~ewww... St~stop that!",
 		"W~wait! D~don't rub that on my feet!!",
 		"St~stop that! Get it off!"
+	],
+	"flusteredSpeech": [
+		"Wh~whats the oil going to do...?",
+		"J~just be a bit more gentle with that stuff...",
+		"D~Don't overdo it!",
+		"Haaaah! They feel more sensitive now...",
+		"W~wait! Don't put too much!",
+		"Ahh... I don't know if I'll like this...",
+		"F~feels a little slimy...",
+		"Hnn! It's a little cold..."
+	],
+	"arousedSpeech": [
+		"Th~that feels really nice...",
+		"Mmmm... really getting it between my toes...",
+		"Nnnn... N~now they're really sensitive...",
+		"Ahh! It's still really cold!",
+		"I~I might not be able to control myself now...",
+		"They're so shiny and oily now...",
+		"Do you see your reflection now?"
 	]
 }

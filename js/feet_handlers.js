@@ -491,7 +491,7 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
     shakeSpeed = Phaser.Math.Between(1,2) / 5000;
   }
 
-  if (pleasure >= 3000 && !broken) {
+  if (pleasure >= 3500 && !broken) {
     aroused = true;
     broken = false;
   }
@@ -657,16 +657,15 @@ function massageFoot(foot, footCenter, altFoot, altFootCenter, altRotationDirect
   if (
     !broken &&
     !aroused &&
-    (pleasure === 1501 ||
-      pleasure === 1502 ||
-      pleasure === 2998 ||
-      pleasure === 2999)
+    (((pleasure === 1501 || pleasure === 1502) && massageState1) ||
+      pleasure === 3498 ||
+      pleasure === 3499)
   ) {
     laughAnimPlaying = false;
     pleasure += 1;
   }
   
-  if (pleasure < 3005 && !broken) {
+  if (pleasure < 3505 && !broken) {
     pleasure++;
   }
   //If pleasure reaches 1000, reset maxDesperation

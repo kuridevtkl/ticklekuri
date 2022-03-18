@@ -197,6 +197,7 @@ function toggleToothbrush() {
     speechText.setText(currQuote);
 
     playSurprisedReaction();
+    toolReaction = true;
   }
   else {
     tool = 'hands';
@@ -250,6 +251,14 @@ function toggleWand() {
     selectedTool = scene.add.sprite(x2, y2, 'wand', 1);
     selectedTool.anims.play('vibrateWand');
     document.body.style.cursor = 'none';
+
+    idleSpeechTimer.remove()
+    currQuote = getRandomText(usewandtext);
+    idleSpeechTimer = scene.time.addEvent(idleSpeechTimerParameters1);
+    idleSpeechTimerSet = true;
+    speechText.setText(currQuote);
+
+    playSurprisedReaction();
   }
   else {
     tool = 'hands';
@@ -262,6 +271,7 @@ function toggleWand() {
     selectedTool = 'hands';
     document.body.style.cursor = 'auto';
   }
+  toolReaction = true;
 }
 
 function toggleTies() {

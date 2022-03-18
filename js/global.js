@@ -151,6 +151,8 @@ let blindfoldontext;
 let blindfoldofftext;
 let gaggedtext;
 let ungaggedtext;
+let usetoothbrushtext;
+let usewandtext;
 
 //Desperation and pleasure score
 let desperation = 0;

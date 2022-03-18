@@ -82,4 +82,5 @@ function createAssets() {
   gaggedtext = main.cache.json.get('gaggedtext');
   ungaggedtext = main.cache.json.get('ungaggedtext');
   usetoothbrushtext = main.cache.json.get('usetoothbrushtext');
+  usewandtext = main.cache.json.get('usewandtext');
 }

@@ -7,5 +7,19 @@
 		"N~no! I'm afraid of the dark!!",
 		"Qu~quit it! Now I can't see anything!",
 		"Take this thing off my eyes! Please!!"
+	],
+	"flusteredSpeech": [
+		"Oh! Wh~what are you planning!?",
+		"W~wait! D~don't try anything funny!",
+		"C~can't see what you're going to do to me...",
+		"Y~you're not planning anything bad are you?",
+		"Ah! Now my heart is pounding a little..."
+	],
+	"arousedSpeech": [
+		"Ohh... really kinky <3...",
+		"I~I wonder what dirty acts you're planning to do...",
+		"S~surprise me...",
+		"N~now I'm getting really excited...",
+		"Ahhhh...! I'm a little nervous now...!"
 	]
 }

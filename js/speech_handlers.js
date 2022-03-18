@@ -80,7 +80,15 @@ function getRandomLaugh(laughType) {
 //Function for returning a random line of speech from speech arrays
 function getRandomText(textType) {
   let selectedText = '';
-  if (toetied && textType.hasOwnProperty('toetiedSpeech') && Phaser.Math.Between(0, 100) >= 50) {
+  if (aroused && textType.hasOwnProperty('arousedSpeech')) {
+    let index = Phaser.Math.Between(0, textType.arousedSpeech.length - 1);
+    selectedText = textType.arousedSpeech[index];
+  }
+  else if (maxPleasure > 1500 && textType.hasOwnProperty('flusteredSpeech')) {
+    let index = Phaser.Math.Between(0, textType.flusteredSpeech.length - 1);
+    selectedText = textType.flusteredSpeech[index];
+  }
+  else if (toetied && textType.hasOwnProperty('toetiedSpeech') && Phaser.Math.Between(0, 100) >= 50) {
     let index = Phaser.Math.Between(0, textType.toetiedSpeech.length - 1);
     selectedText = textType.toetiedSpeech[index];
   }
