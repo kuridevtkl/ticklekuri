@@ -62,10 +62,13 @@ button:focus {
 
 #moreInfo {
   visibility: hidden;
+  padding: 5px;
   font-size: .75em;
   left: .5em;
   display: inline-block;
   vertical-align: middle;
+  border: 2px dotted black;
+  background-color: white;
 }
 
 #moreInfo a {
