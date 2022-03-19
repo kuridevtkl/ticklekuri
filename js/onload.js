@@ -64,7 +64,7 @@ function sizeButtons() {
 
   $('#name').css({'font-size': .075 * bodyHeight + 'px'});
   $('#version').css({'font-size': .02 * bodyHeight + 'px'});
-  $('#moreInfo').css({'font-size': .02 * bodyHeight + 'px'});
+  $('#moreInfo').css({'font-size': .0175 * bodyHeight + 'px'});
   $('#infoButton').width(.02 * bodyHeight + 'px');
   $('#infoButton').height(.02 * bodyHeight + 'px');
   $('#infoButton').css({'font-size': .015 * bodyHeight + 'px'});
