@@ -957,7 +957,7 @@ function createTalkingAnims() {
 
   main.anims.create({
     key: 'talking1c-1_mouth',
-    frames: main.anims.generateFrameNumbers('talking2_mouth', { frames: [4, 5, 1, 2, 0] }),
+    frames: main.anims.generateFrameNumbers('talking2_mouth', { frames: [4, 3, 1, 4, 0] }),
     frameRate: 7,
     repeat: 3,
   });
