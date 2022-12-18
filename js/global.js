@@ -6,10 +6,12 @@ let leftFoot;
 let rightFoot;
 let leftCenter = {x: 410, y: 655};
 let rightCenter = {x: 710, y: 655};
+
+let stocks;
 let stockTiesLeft;
 let stockTiesRight;
 
-//Upperbody sprite declaration and rotate point
+//Feet view upperbody sprite declaration and rotate point
 let hairstyleOptions = ['twintails', 'bangs', 'braids'];
 let clothingOptions = ['uniform', 'bra', 'bandaids'];
 let upper;
@@ -31,7 +33,13 @@ let willBreatheTransition = false;
 let wasTired = false;
 let toolReaction = false;
 
+//Upperbody view sprite declaration
+let upperbodyContainer;
+let testupper;
+let testright;
+
 //Mode conditional
+let view = 'feet';
 let mode = 'tickle';
 let tool = 'hands';
 let selectedTool = 'hands';

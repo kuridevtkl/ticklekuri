@@ -41,19 +41,19 @@ function sizeButtons() {
 
   $('.menuButton').width(.1 * bodyHeight);
   $('.menuButton').height(.1 * bodyHeight);
-  $('#speechButton').width(.2 * bodyHeight);
-  $('#speechButton').height(.05 * bodyHeight);
-  $('#modeButton').width(.2 * bodyHeight);
-  $('#modeButton').height(.05 * bodyHeight);
-
+  $('#speechButton, #modeButton, #viewButton').width(.2 * bodyHeight).height(.05 * bodyHeight);;
   $('.menuButton').css({'font-size': scaledFontSize + 'px'});
 
   let margin = (($(window).width() - bodyWidth)) / 2;
   let leftOffset = bodyWidth + (1.5 * margin) - (.2 * bodyHeight);
   $('#modeButton').css({'top': .05 * bodyHeight, 'left': leftOffset + 10});
   $('#modeButton').css('transform', 'translateX(-25%)')
-  $('#speechButton').css({'top': .13 * bodyHeight, 'left': leftOffset + 10});
+  $('#speechButton').css({'top': .11 * bodyHeight, 'left': leftOffset + 10});
   $('#speechButton').css('transform', 'translateX(-25%)')
+
+  $('#viewButton').css({'position': 'absolute', 'top': .17 * bodyHeight, 'left': leftOffset + 10});
+  $('#viewButton').css('transform', 'translateX(-25%)')
+
   $('#tickleToolButtons, #teaseToolButtons').css({'top': .25 * bodyHeight, 'left': leftOffset});
   $('#tickleToolButtons, #teaseToolButtons').css({'font-size': scaledFontSize + 'px'});
   $('.toolIcon').width(.08 * bodyHeight);

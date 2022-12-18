@@ -1,4 +1,12 @@
 function createAssets() {
+  createUpperContainer();
+  createFeet();
+  createUpperbody(); 
+  createSpeechBubble();
+  createText();
+}
+
+function createUpperContainer() {
   upperContainer = main.add.container(560, 275);
 
   const upperScale = 0.72;
@@ -26,17 +34,36 @@ function createAssets() {
 
   blindfold.visible = false;
   annoyed.visible = false;
+}
 
-  textbox = main.add.image(555, 50, 'textbox').setAlpha(0.95);
-  textboxTriangle = main.add.image(555, 91.5, 'textboxtriangle').setScale(.75).setAlpha(0.95);
+function createFeet() {
   stockTiesLeft = main.add.image(413, 510, 'stockTiesLeft');
   stockTiesRight = main.add.image(707, 510, 'stockTiesRight');
   stockTiesLeft.visible = false;
   stockTiesRight.visible = false;
-  main.add.image(560, 580, 'stocks').setScale(1.1);
+  stocks = main.add.image(560, 580, 'stocks').setScale(1.1);
   leftFoot = main.add.sprite(410, 555, 'leftFoot', 0);
   rightFoot = main.add.sprite(710, 555, 'rightFoot', 0);
+}
 
+function createUpperbody() {
+  upperbodyContainer = main.add.container(550, 350);
+
+  testupper = main.add.sprite(0, 0, 'testupperidle', 0).setScale(0.5);
+  testright = main.add.arc(125, 140, 45, 260, 115, true);
+  testright.setStrokeStyle(2, 0x34aeeb);
+  main.add.arc()
+  upperbodyContainer.add(testupper);
+  upperbodyContainer.add(testright);
+  upperbodyContainer.visible = false;
+}
+
+function createSpeechBubble() {
+  textbox = main.add.image(555, 50, 'textbox').setAlpha(0.95);
+  textboxTriangle = main.add.image(555, 91.5, 'textboxtriangle').setScale(.75).setAlpha(0.95);
+}
+
+function createText() {
   teasetext = main.cache.json.get('teasetext');
   teasetext2 = main.cache.json.get('teasetext2');
   teasetext3 = main.cache.json.get('teasetext3');

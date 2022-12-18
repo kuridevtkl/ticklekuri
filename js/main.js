@@ -130,10 +130,21 @@ function create ()
       callbackScope: scene
     });
   });
+
+  testright.on('pointerover', function() {
+    testupper.anims.play('tickleRightArm');
+  });
+
+  testright.on('pointerout', function() {
+    testupper.anims.remove();
+    testupper.setTexture('testupperidle')
+  })
 }
 
 function update()
 {
+
+  testright.setInteractive();
   //Get position and rate of change of mouse coordinates
   x1 = x2;
   y1 = y2;

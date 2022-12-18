@@ -15,6 +15,8 @@ function loadAssets() {
     loadFeet();
     loadText();
     loadTools();
+
+    loadUpperbody();
 }
 
 function loadBase() {
@@ -447,4 +449,9 @@ function loadTools() {
     main.load.spritesheet('toothbrush', 'assets/tools/toothbrush.png', {frameWidth: 85, frameHeight: 225});
     main.load.spritesheet('wand', 'assets/tools/wand.png', {frameWidth: 95, frameHeight: 215});
     main.load.spritesheet('tongue', 'assets/tools/tongue.png', {frameWidth: 55, frameHeight: 55});
+}
+
+function loadUpperbody() {
+    main.load.image('testupperidle', 'assets/upperbody/idle.png');
+    main.load.spritesheet('testrightarmtickle', 'assets/upperbody/ticklearmpitright.png', {frameWidth: 980, frameHeight: 1520});
 }

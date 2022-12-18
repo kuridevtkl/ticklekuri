@@ -1,7 +1,7 @@
 const centerLoopFrames = [2, 3, 4, 3, 2, 1, 0 ,1];
 
 function createAnimations() {
-  createUpperBodyAnims(clothingOptions[0]);
+  createUpperAnims(clothingOptions[0]);
   createHairAnims(hairstyleOptions[0] + '_front', hairstyleOptions[0] + '_back', hairstyleOptions[0] + '_shadow');
   createNoseAnims();
   createBlindfoldAnims();
@@ -16,6 +16,15 @@ function createAnimations() {
   createTransitionAnims();
   createReactionAnims();
   createToolAnims();
+
+  main.anims.create({
+    key: 'tickleRightArm',
+    frames: main.anims.generateFrameNumbers('testrightarmtickle', {start: 0, end: 4}),
+    yoyo: true,
+    frameRate: 16,
+    repeat: -1,
+    yoyo: true
+  })
 }
 
 function generateMoveAnims(key, spritesheet, performUpdate, startFramerate = 10, endFramerate = 30) {
@@ -32,7 +41,7 @@ function generateMoveAnims(key, spritesheet, performUpdate, startFramerate = 10,
   }
 }
 
-function createUpperBodyAnims(spritesheet) {
+function createUpperAnims(spritesheet) {
   generateMoveAnims('upper', spritesheet, false);
 }
 
