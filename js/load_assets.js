@@ -33,6 +33,10 @@ function loadBase() {
     main.load.spritesheet('braids_front', 'assets/kuri/hair/braids/braids_front.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('braids_back', 'assets/kuri/hair/braids/braids_back.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('braids_shadow', 'assets/kuri/hair/braids/braids_shadow.png', {frameWidth: 490, frameHeight: 760});
+
+    main.load.spritesheet('korsica_front', 'assets/kuri/hair/korsica/korsica_front.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('korsica_back', 'assets/kuri/hair/korsica/korsica_back.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('korsica_shadow', 'assets/kuri/hair/korsica/korsica_shadow.png', {frameWidth: 490, frameHeight: 760});
     
     main.load.spritesheet('kuri_nose', 'assets/kuri/base/kuri_nose.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('blindfold', 'assets/kuri/base/blindfold.png', {frameWidth: 200, frameHeight: 200});
