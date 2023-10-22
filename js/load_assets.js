@@ -453,5 +453,6 @@ function loadTools() {
 
 function loadUpperbody() {
     main.load.image('testupperidle', 'assets/upperbody/idle.png');
+    main.load.image('hitarea1', 'assets/upperbody/hitarea.png')
     main.load.spritesheet('testrightarmtickle', 'assets/upperbody/ticklearmpitright.png', {frameWidth: 980, frameHeight: 1520});
 }

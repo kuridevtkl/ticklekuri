@@ -132,6 +132,7 @@ function create ()
   });
 
   testright.on('pointerover', function() {
+    console.log('tickle right')
     testupper.anims.play('tickleRightArm');
   });
 

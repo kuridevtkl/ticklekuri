@@ -49,10 +49,8 @@ function createFeet() {
 function createUpperbody() {
   upperbodyContainer = main.add.container(550, 350);
 
-  testupper = main.add.sprite(0, 0, 'testupperidle', 0).setScale(0.5);
-  testright = main.add.arc(125, 140, 45, 260, 115, true);
-  testright.setStrokeStyle(2, 0x34aeeb);
-  main.add.arc()
+  testupper = main.add.sprite(0, 0, 'testupperidle', 0).setScale(0.53);
+  testright = main.add.image(110, 130, 'hitarea1');
   upperbodyContainer.add(testupper);
   upperbodyContainer.add(testright);
   upperbodyContainer.visible = false;
