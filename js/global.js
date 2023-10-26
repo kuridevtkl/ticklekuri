@@ -10,7 +10,7 @@ let stockTiesLeft;
 let stockTiesRight;
 
 //Upperbody sprite declaration and rotate point
-let hairstyleOptions = ['twintails', 'bangs', 'braids', 'korsica'];
+let hairstyleOptions = ['twintails', 'bangs', 'braids', 'short', 'korsica', 'maid'];
 let clothingOptions = ['uniform', 'bra', 'bandaids'];
 let upper;
 let hairFront;
