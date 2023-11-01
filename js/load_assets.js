@@ -21,6 +21,8 @@ function loadBase() {
     main.load.spritesheet('uniform', 'assets/kuri/base/kuri_uniform.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('bra', 'assets/kuri/base/kuri_bra.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('bandaids', 'assets/kuri/base/kuri_bandaids.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('naked', 'assets/kuri/base/kuri_naked.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('maid_uniform', 'assets/kuri/base/kuri_maid_uniform.png', {frameWidth: 490, frameHeight: 760});
 
     main.load.spritesheet('twintails_front', 'assets/kuri/hair/twintails/twintails_front.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('twintails_back', 'assets/kuri/hair/twintails/twintails_back.png', {frameWidth: 490, frameHeight: 760});
