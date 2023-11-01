@@ -21,6 +21,8 @@ function loadBase() {
     main.load.spritesheet('uniform', 'assets/kuri/base/kuri_uniform.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('bra', 'assets/kuri/base/kuri_bra.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('bandaids', 'assets/kuri/base/kuri_bandaids.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('naked', 'assets/kuri/base/kuri_naked.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('maid_uniform', 'assets/kuri/base/kuri_maid_uniform.png', {frameWidth: 490, frameHeight: 760});
 
     main.load.spritesheet('twintails_front', 'assets/kuri/hair/twintails/twintails_front.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('twintails_back', 'assets/kuri/hair/twintails/twintails_back.png', {frameWidth: 490, frameHeight: 760});
@@ -33,6 +35,18 @@ function loadBase() {
     main.load.spritesheet('braids_front', 'assets/kuri/hair/braids/braids_front.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('braids_back', 'assets/kuri/hair/braids/braids_back.png', {frameWidth: 490, frameHeight: 760});
     main.load.spritesheet('braids_shadow', 'assets/kuri/hair/braids/braids_shadow.png', {frameWidth: 490, frameHeight: 760});
+
+    main.load.spritesheet('short_front', 'assets/kuri/hair/short/short_front.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('short_back', 'assets/kuri/hair/short/short_back.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('short_shadow', 'assets/kuri/hair/short/short_shadow.png', {frameWidth: 490, frameHeight: 760});
+
+    main.load.spritesheet('korsica_front', 'assets/kuri/hair/korsica/korsica_front.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('korsica_back', 'assets/kuri/hair/korsica/korsica_back.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('korsica_shadow', 'assets/kuri/hair/korsica/korsica_shadow.png', {frameWidth: 490, frameHeight: 760});
+
+    main.load.spritesheet('maid_front', 'assets/kuri/hair/maid/maid_front.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('maid_back', 'assets/kuri/hair/maid/maid_back.png', {frameWidth: 490, frameHeight: 760});
+    main.load.spritesheet('maid_shadow', 'assets/kuri/hair/maid/maid_shadow.png', {frameWidth: 490, frameHeight: 760});
     
     main.load.spritesheet('kuri_nose', 'assets/kuri/base/kuri_nose.png', {frameWidth: 200, frameHeight: 200});
     main.load.spritesheet('blindfold', 'assets/kuri/base/blindfold.png', {frameWidth: 200, frameHeight: 200});

@@ -19,9 +19,9 @@ function createAssets() {
   upperContainer.add(hairShadow);
   upperContainer.add(eyes);
   upperContainer.add(blindfold);
+  upperContainer.add(nose);
   upperContainer.add(hairFront);
   upperContainer.add(mouth);
-  upperContainer.add(nose);
   upperContainer.add(annoyed);
 
   blindfold.visible = false;
