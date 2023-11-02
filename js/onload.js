@@ -1,6 +1,6 @@
 function resize() {
-  $('body').height(window.screen.height);
-  $('body').width(1.466667 * window.screen.height);
+  $('body').height('100vh');
+  $('body').css('width', 'calc(100vh * 1.466667)');
 }
 
 function removeLoadScreen() {
